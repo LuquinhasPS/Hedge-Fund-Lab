@@ -49,7 +49,7 @@ Registrar alterações de permissões, convites e remoções, mudanças de orça
 
 O desenho deve distinguir quem iniciou o trabalho, quem autorizou a despesa e qual conexão será usada. Prever limites de consumo por pessoa e por workspace, controle de execuções simultâneas e autorização separada para agendamentos. Aplicar os [limites de custo](custos.md) a cada chamada.
 
-As opções para a próxima decisão são conexão pessoal do executor, conexão do workspace e execução patrocinada com limite explícito. A [Q3](decisoes.md) ainda precisa definir o padrão, a disponibilidade de chaves para agendamentos e o escopo do patrocínio. O acesso à estratégia nunca basta para gastar com a conexão de outra pessoa.
+A [DP-59](provedores.md) define a conexão pessoal como padrão, o uso autorizado de conexão do workspace e o patrocínio limitado. Agendamentos sem sessão ativa exigem uma conexão persistente autorizada. O acesso à estratégia nunca basta para gastar com a conexão de outra pessoa.
 
 ## Critérios de aceite propostos
 

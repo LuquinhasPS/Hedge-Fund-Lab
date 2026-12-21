@@ -23,7 +23,8 @@ A pergunta central do laboratório é **o que mudou no resultado quando alterei 
 | Como montar, testar e criar fluxos por prompt | [Orquestração visual de nível 3](fluxos.md) |
 | Quem pode acessar, compartilhar e executar recursos | [Workspaces e permissões](workspaces.md) |
 | Como as partes da plataforma se relacionam | [Modelo de domínio e arquitetura](arquitetura.md) |
-| Como usar uma chave própria e adicionar provedores | [Integrações de IA](provedores.md) |
+| Como usar credenciais, contingências e notificações | [Central de Conexões](provedores.md) |
+| Como separar a API e o motor e testar a migração | [Proposta técnica em discussão](tecnica.md) |
 | O que já foi decidido e o que falta resolver | [Registro de decisões](decisoes.md) |
 
 ## Quatro níveis de personalização
@@ -39,9 +40,9 @@ Criar uma estratégia por texto é uma forma de preencher o mesmo modelo. Por ex
 
 ## Ordem de trabalho
 
-1. **Agora** — definir [credenciais, custeio e agendamentos em Q3](decisoes.md) para os espaços pessoais e de equipe.
+1. **Agora** — discutir a [arquitetura técnica](tecnica.md) e a primeira prova de migração (Q7 e Q6). A DP-59 fecha o escopo funcional das conexões.
 2. **Desenho técnico** — detalhar domínio, permissões, limites de custo, sequência de execução e histórico. Depois desenhar o banco, os contratos de API e a migração.
-3. **Validação interna** — provar os níveis 1 e 2 em uma estrutura fixa de teste, inicialmente com dados controlados e respostas simuladas. Integrar o Gemini com credenciais individuais se a proposta for aprovada.
+3. **Validação interna** — provar os níveis 1 e 2 em uma estrutura fixa de teste, inicialmente com dados controlados e respostas simuladas. Validar as autorizações de conexão com credenciais fictícias antes dos testes de integração com Gemini.
 4. **Acompanhamento** — vincular versões a carteiras, agendar ciclos e disponibilizar resultados persistidos. Preservar a consulta de replays. Planejar a interface depois de validar o motor.
 5. **Requisitos de lançamento** — validar os [workspaces colaborativos](workspaces.md) e o isolamento entre usuários. Implementar e validar o [editor de fluxo livre](fluxos.md), com subfluxos versionados, depuração visual, criação por prompt e controles obrigatórios. Usar o fluxo do TCC como referência.
 6. **Expansão** — ampliar ativos, provedores e ferramentas de criação. A programação isolada do nível 4 permanece no plano, sem data definida.

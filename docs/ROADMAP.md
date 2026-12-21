@@ -10,7 +10,7 @@ Ela define o destino do produto; este roadmap define a ordem para chegar lá.
 [Início](../INICIO.md) · [Estado atual](ESTADO_ATUAL.md) ·
 [Documentação e evidências](README.md)
 
-## Próxima versão do fork · DP-38 a DP-58
+## Próxima versão do fork · DP-38 a DP-59
 
 O [plano de produto e arquitetura](arquitetura/README.md) concentra o trabalho
 novo. O [motor de estratégias](arquitetura/motor.md) descreve as composições
@@ -30,9 +30,10 @@ As DP-55 e DP-56 definem [avaliação de desempenho e objetivos de otimização]
 A DP-57 inclui o [editor de fluxo livre](arquitetura/fluxos.md) no lançamento, com validações,
 subfluxos reutilizáveis, depuração visual e criação por prompt.
 A DP-58 inclui [workspaces colaborativos](arquitetura/workspaces.md) no lançamento, com permissões por recurso e auditoria.
-Começar pelas ações da B3. Discutir [Q3](arquitetura/decisoes.md), sobre credenciais, custos de equipe e agendamentos.
-Depois, validar o [primeiro experimento](arquitetura/experimento.md) e desenhar
-os contratos, o banco e a migração. Chaves por usuário estão em avaliação.
+A DP-59 inclui a [Central de Conexões](arquitetura/provedores.md) com Gemini no lançamento e modelos locais no futuro.
+Discutir a [primeira proposta técnica](arquitetura/tecnica.md) em Q7 e a migração em Q6.
+Começar pelas ações da B3. Validar o [primeiro experimento](arquitetura/experimento.md)
+e desenhar os contratos, o banco e a migração.
 
 ## Desempenho das consultas do laboratório
 
