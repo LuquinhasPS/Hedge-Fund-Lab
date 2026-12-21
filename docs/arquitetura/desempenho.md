@@ -2,7 +2,7 @@
 
 [Plano do laboratório](README.md) · [Decisões DP-55 e DP-56](decisoes.md) · 21/12/2026
 
-[Modelo de resultados, métricas, replays e auditoria em discussão](resultados.md) · Q27
+[Central de Resultados, métricas, replays e auditoria](resultados.md) · DP-80
 
 ## DP-55 · O que o usuário poderá avaliar
 

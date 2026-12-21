@@ -2,6 +2,8 @@
 
 **21/12/2026 · Fase de definição.** Este é o ponto de partida da próxima versão no fork. Para saber o que funciona hoje, consulte o [estado da aplicação](../ESTADO_ATUAL.md). As decisões anteriores continuam na [direção do projeto](../DIRECAO_DO_PROJETO.md).
 
+**Revisão final do planejamento** · [Arquitetura consolidada e modelo de dados](consolidacao.md) · [Plano de desenvolvimento](desenvolvimento.md) · [Decisões](decisoes.md)
+
 ## Onde queremos chegar
 
 Uma pessoa cria uma estratégia, testa versões em condições comparáveis, inspeciona as decisões e escolhe qual versão acompanhar em uma carteira. A mesma estratégia pode gerar uma opinião ou movimentar uma carteira simulada. O usuário mantém o histórico das versões anteriores e consegue explicar como cada resultado foi obtido.
@@ -55,12 +57,7 @@ Criar uma estratégia por texto é uma forma de preencher o mesmo modelo. Por ex
 
 ## Ordem de trabalho
 
-1. **Agora** — a DP-79 aprova [carteiras multiestratégia e contabilidade](carteiras.md). Discutir [resultados, replays e auditoria](resultados.md) em Q27.
-2. **Desenho técnico** — detalhar domínio, permissões, limites de custo, sequência de execução e histórico. Depois desenhar o banco, os contratos de API e eventuais importações (Q6).
-3. **Validação interna** — provar os níveis 1 e 2 em uma estrutura fixa de teste, inicialmente com dados controlados e respostas simuladas. Validar as autorizações de conexão com credenciais fictícias antes dos testes de integração com Gemini.
-4. **Acompanhamento** — vincular versões a carteiras, agendar ciclos e disponibilizar resultados persistidos. Preservar a consulta de replays. Planejar a interface depois de validar o motor.
-5. **Requisitos de lançamento** — validar os [workspaces colaborativos](workspaces.md) e o isolamento entre usuários. Implementar e validar o [editor de fluxo livre](fluxos.md), com subfluxos versionados, depuração visual, criação por prompt e controles obrigatórios. Usar o fluxo do TCC como referência.
-6. **Expansão** — ampliar ativos, provedores e ferramentas de criação. A programação isolada do nível 4 permanece no plano, sem data definida.
+A DP-80 aprova a [Central de Resultados](resultados.md). A próxima decisão é confirmar a [stack](stack.md) e o [plano de desenvolvimento](desenvolvimento.md) em Q7 e Q28. A primeira versão local valida um backtest completo sem IA. Os níveis 1 a 3, colaboração, Gemini e resultados avançados integram o lançamento. O nível 4 fica para evolução posterior.
 
 Execução de ordens reais, oferta comercial e cobrança dos usuários exigem decisões próprias. O ciclo atual, os custos já autorizados e os arquivos históricos permanecem sob as regras existentes.
 

@@ -13,7 +13,7 @@ Usar um livro de lançamentos imutáveis em partidas dobradas e manter saldos e 
 - Distinguir caixa disponível e reservado, créditos, obrigações e proventos a receber. Configurar quais saldos rendem, com opção de não remunerar, taxa fixa, percentual de referência ou série personalizada. O saldo remunerado pode ser parte do disponível. Evitar somá-lo duas vezes.
 - Permitir perfis de execução personalizados, reutilizáveis e versionados a partir dos [perfis de referência](execucao.md). Fixar preços, custos, liquidação, deslizamento, liquidez, validade e preenchimento parcial conforme a cobertura dos dados.
 
-A fórmula de divisão de execuções compartilhadas segue em [discussão sobre resultados e auditoria](resultados.md). A otimização automática da distribuição entre estratégias fica para avaliação futura.
+A [DP-80](resultados.md) permite distribuição proporcional, por prioridade, por pesos ou por parcelas independentes, com reconciliação no livro. A otimização automática da distribuição entre estratégias fica para avaliação futura.
 
 ## Modelo mínimo proposto
 

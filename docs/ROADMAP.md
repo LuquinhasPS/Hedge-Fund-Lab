@@ -10,7 +10,7 @@ Ela define o destino do produto; este roadmap define a ordem para chegar lá.
 [Início](../INICIO.md) · [Estado atual](ESTADO_ATUAL.md) ·
 [Documentação e evidências](README.md)
 
-## Próxima versão do fork · DP-38 a DP-79
+## Próxima versão do fork · DP-38 a DP-80
 
 O [plano de produto e arquitetura](arquitetura/README.md) concentra o trabalho
 novo. O [motor de estratégias](arquitetura/motor.md) descreve as composições
@@ -38,13 +38,11 @@ A DP-60 define a reconstrução do zero. A DP-61 fixa repositório novo, Docker 
 A DP-75 aprova a [biblioteca híbrida e os templates do usuário](arquitetura/componentes.md). A DP-76 aprova herança controlada, templates compostos e bancada de testes. A DP-77 aprova a [compilação híbrida e os recursos dos fluxos](arquitetura/modelo-fluxos.md).
 A DP-78 aprova o [processamento híbrido e a retenção por classificação](arquitetura/modelo-execucoes.md).
 
-1. A DP-79 aprova [carteiras multiestratégia, contabilidade e operações simuladas](arquitetura/carteiras.md).
-2. Discutir [resultados, métricas, replays e auditoria](arquitetura/resultados.md) em Q27. Validar a persistência das variantes (Q8) e a precedência das fontes (Q20).
-3. Fechar a [stack](arquitetura/stack.md) em Q7, definir contratos de API e do motor e planejar o novo repositório com Docker Compose.
-4. Implementar uma primeira simulação local sem IA, com dados fixos e média móvel. Verificar retomada sem duplicação, caixa e posições por pregão, isolamento e replay sem recálculo.
-5. Ampliar para agentes simulados, integração autorizada com Gemini e editor de nível 3 antes do lançamento. Avaliar importações antigas separadamente em Q6.
+A DP-79 aprova [carteiras multiestratégia](arquitetura/carteiras.md) e a DP-80 aprova a [Central de Resultados](arquitetura/resultados.md).
 
-Na primeira prova com ações da B3, validar o [experimento de referência](arquitetura/experimento.md) e comparar [opções de armazenamento dos replays](arquitetura/tecnica.md) por tamanho, tempo de consulta e fidelidade das evidências.
+1. Confirmar a [arquitetura consolidada](arquitetura/consolidacao.md), a stack (Q7) e o [plano de desenvolvimento](arquitetura/desenvolvimento.md) em Q28.
+2. Validar localmente o primeiro backtest sem IA com fechamento reconciliado, interrupção, retomada e replay.
+3. Ampliar a implementação até os níveis 1 a 3 e homologar antes de publicar. Tratar Q8 e Q20 nas provas técnicas e Q6 separadamente.
 
 ## Desempenho das consultas do laboratório
 
