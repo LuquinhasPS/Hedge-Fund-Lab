@@ -10,7 +10,7 @@ Usar um repositório novo, Docker Compose e armazenamento local nesta primeira e
 
 ## Organização proposta
 
-Organizar o [backend em módulos](backend.md) em Python. Separar o atendimento HTTP da execução de tarefas em dois processos que compartilham os mesmos módulos e o mesmo esquema de dados. O editor visual consome a API. A definição publicada de um fluxo é versionada e validada também no servidor.
+A DP-62 define a [divisão do backend](backend.md) e a DP-63 define a [representação híbrida das estratégias](estrategias.md). Python continua como proposta. Separar o atendimento HTTP da execução de tarefas em dois processos que compartilham os mesmos módulos e o mesmo esquema de dados. O editor visual consome a API. A definição publicada de um fluxo é versionada e validada também no servidor.
 
 Hoje o [servidor](../../dashboard/server.py) inicia o ciclo diário e o processamento de ordens junto com o serviço HTTP. O [ciclo diário](../../dashboard/daily_cycle.py) usa uma thread do processo. O [catálogo de carteiras](../../dashboard/manual_portfolio_api.py) reconstrói as carteiras com eventos do SQLite. Essa organização acopla reinícios da interface às rotinas em andamento e repete trabalho nas consultas.
 

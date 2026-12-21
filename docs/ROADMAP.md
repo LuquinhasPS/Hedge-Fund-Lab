@@ -10,7 +10,7 @@ Ela define o destino do produto; este roadmap define a ordem para chegar lá.
 [Início](../INICIO.md) · [Estado atual](ESTADO_ATUAL.md) ·
 [Documentação e evidências](README.md)
 
-## Próxima versão do fork · DP-38 a DP-61
+## Próxima versão do fork · DP-38 a DP-63
 
 O [plano de produto e arquitetura](arquitetura/README.md) concentra o trabalho
 novo. O [motor de estratégias](arquitetura/motor.md) descreve as composições
@@ -31,7 +31,7 @@ A DP-57 inclui o [editor de fluxo livre](arquitetura/fluxos.md) no lançamento, 
 subfluxos reutilizáveis, depuração visual e criação por prompt.
 A DP-58 inclui [workspaces colaborativos](arquitetura/workspaces.md) no lançamento, com permissões por recurso e auditoria.
 A DP-59 inclui a [Central de Conexões](arquitetura/provedores.md) com Gemini no lançamento e modelos locais no futuro.
-A DP-60 define a reconstrução do zero. A DP-61 fixa repositório novo, Docker Compose e armazenamento local. Discutir a [divisão do backend](arquitetura/backend.md) em Q7 e eventuais importações em Q6.
+A DP-60 define a reconstrução do zero. A DP-61 fixa repositório novo, Docker Compose e armazenamento local. A DP-62 define a [divisão do backend](arquitetura/backend.md) e a DP-63 aprova a [representação híbrida](arquitetura/estrategias.md). Detalhar publicação e variações em Q8. Tecnologias e importações seguem em Q7 e Q6.
 Depois, comparar [opções de armazenamento dos replays](arquitetura/tecnica.md) por tamanho, tempo de consulta e fidelidade das evidências.
 Começar pelas ações da B3. Validar o [primeiro experimento](arquitetura/experimento.md)
 e desenhar os contratos, o banco e a migração.

@@ -1,6 +1,6 @@
 # Como dividir o backend do laboratório
 
-[Plano](README.md) · [Ambiente local](tecnica.md) · [Q7](decisoes.md) · Proposta em discussão
+[Plano](README.md) · [Ambiente local](tecnica.md) · [DP-62](decisoes.md) · Divisão aprovada · [Estratégias híbridas](estrategias.md)
 
 Começar com um monólito modular. A API recebe comandos e consultas. O worker executa tarefas e agendamentos. Ambos carregam os mesmos módulos de negócio. Cada módulo é responsável pela escrita de seus dados e oferece operações públicas aos demais. Um módulo pode começar como um pacote pequeno dentro do backend.
 

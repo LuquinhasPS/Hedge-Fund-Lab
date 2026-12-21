@@ -39,18 +39,7 @@ Um experimento ou um agendamento pode iniciar uma execução. O diagrama resume 
 
 ## Limites do sistema
 
-Proposta inicial de um monólito modular em Python. O frontend acessa uma API. Um processo de trabalho executa tarefas longas fora da requisição web. A seleção de FastAPI, PostgreSQL, ferramentas de fila, cache e frontend permanece aberta até o desenho dos contratos e a avaliação de operação e custo.
-
-| Módulo | De que cuida |
-|---|---|
-| Identidade e acesso | [Workspaces pessoais e colaborativos](workspaces.md), perfis, propriedade, permissões por recurso, auditoria e vínculos de credenciais |
-| Dados de mercado | Universos, pregões, preços, eventos corporativos, indicadores e versões dos dados. Separar as [convenções de mercado](execucao.md) e iniciar com ações da B3 |
-| Estratégias | Rascunhos, validação, componentes e publicação de versões |
-| Agentes e provedores | Prompts, capacidades de modelos, inferência, limites e medição de uso |
-| Motor | Executar uma versão, validar risco, transformar decisões em propostas e registrar os motivos |
-| Experimentos | Organizar simulações, repetições, cancelamento, evolução e retomada |
-| Carteiras | Lançamentos, posições, caixa, conciliação e ciclos diários |
-| Desempenho e auditoria | Resultados pré-calculados, [métricas, rankings e objetivos de otimização](desempenho.md), comparações e reprodução das decisões |
+A DP-62 aprova o [monólito com oito módulos](backend.md). A DP-63 define [como representar as estratégias](estrategias.md). As tecnologias específicas continuam em avaliação na [proposta técnica](tecnica.md).
 
 ## Até onde vai a configuração
 
