@@ -24,3 +24,10 @@ hedgefundlab.db
 # Materiais acadêmicos locais ficam fora da imagem.
 tcc2/
 defesa/
+# Fontes de regressão histórica. O manifesto, calendário e dados de mercado ficam na imagem.
+docs/evidence/cal_a*/
+docs/evidence/sequential_dev*/
+docs/evidence/stress*/
+docs/evidence/h2/
+docs/evidence/h2_v[23456]/
+docs/evidence/h2_v6_provisional/

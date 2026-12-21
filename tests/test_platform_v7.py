@@ -78,7 +78,7 @@ class PlatformChecks(unittest.TestCase):
         h = {
             "Origin": f"http://127.0.0.1:{self.port}",
             "Content-Type": "application/json",
-            "X-CSRF-Token": api.forward_jobs.JOBS.csrf,
+            "X-CSRF-Token": api.CSRF_TOKEN,
         }
         if headers:
             h.update(headers)
@@ -118,15 +118,9 @@ class PlatformChecks(unittest.TestCase):
     def test_navigation_and_head_compatibility(self):
         for path in (
             "/",
-            "/paper",
-            "/paper.html",
-            "/paper/",
             "/radar?tickers=PETR4",
             "/portfolio?analysis=v7-" + "a" * 32,
-            "/h2",
             "/logs",
-            "/legacy",
-            "/index.html",
         ):
             with self.subTest(path=path):
                 status, body, h = self.request("GET", path)
@@ -135,7 +129,7 @@ class PlatformChecks(unittest.TestCase):
                 # V7.6.2 (HFL-UX-001): "Pesquisa e Auditoria" became two areas of the
                 # unified navigation; the shell must still be on every page.
                 self.assertIn('aria-label="Navegação principal"'.encode(), body)
-                self.assertIn(b">Legacy</a>", body)
+                self.assertNotIn(b">Legacy</a>", body)
                 self.assertIn(b">Auditoria</a>", body)
                 head, empty, hh = self.request("HEAD", path)
                 self.assertEqual(head, 200)
@@ -187,7 +181,7 @@ class PlatformChecks(unittest.TestCase):
                 headers = {
                     "Host": f"127.0.0.1:{self.port}",
                     "Origin": f"http://127.0.0.1:{self.port}",
-                    "X-CSRF-Token": api.forward_jobs.JOBS.csrf,
+                    "X-CSRF-Token": api.CSRF_TOKEN,
                     "Content-Type": "application/json",
                     "Content-Length": "0",
                 }
@@ -253,8 +247,6 @@ class PlatformChecks(unittest.TestCase):
     def test_complete_fake_flow_duplicate_and_replay(self):
         with patch.object(
             api.radar, "run", side_effect=AssertionError("RADAR_CASCADE")
-        ), patch.object(
-            api.forward.fwd, "run", side_effect=AssertionError("FORWARD_CASCADE")
         ), patch.object(
             api.b.Store,
             "append",
@@ -407,13 +399,9 @@ class PlatformChecks(unittest.TestCase):
         ]
         before = [inventory(root) for root in roots]
         with patch.object(Path, "open", guarded):
-            d = api.overview()
+            d = api.active_overview()
             self.assertTrue(d["read_only"])
             self.assertEqual(d["provider_calls"], 0)
-            self.assertEqual(len(d["wallets"]["data"]["wallets"]), 5)
-            self.assertTrue(d["integrity"]["data"]["ok"])
-            self.assertTrue(d["supervision"]["data"]["audit"]["ok"])
-            self.assertEqual(d["decision"]["data"]["session"], "2026-10-09")
             self.assertFalse(d["execution_multiasset_available"])
             self.assertEqual(self.request("GET", "/api/platform/overview")[0], 200)
         self.assertEqual(before, [inventory(root) for root in roots])
@@ -427,12 +415,6 @@ class PlatformChecks(unittest.TestCase):
         ):
             self.assertEqual(self.request("GET", path)[0], 400)
         self.assertEqual(api.public_global(self.payload()["id"])["state"], "NOT_PREPARED")
-        with patch.object(api.forward, "portfolios", side_effect=ValueError("private")):
-            d = api.overview()
-            self.assertFalse(d["wallets"]["available"])
-            self.assertNotIn("private", json.dumps(d))
-        with patch.object(api.forward, "decision", return_value=None):
-            self.assertIsNone(api.overview()["decision"]["data"])
 
     def test_radar_readiness_explains_each_missing_opinion(self):
         import pandas as pd
@@ -550,66 +532,6 @@ class PlatformChecks(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertEqual(self.request("GET", path)[0], 200)
         self.assertEqual(before, [inventory(root) for root in roots])
-        import check_platform
-
-        text = check_platform.summary(api.overview())
-        for title in (
-            "[H2 original]",
-            "[Supervisão]",
-            "[Carteiras e benchmarks]",
-            "[Radar oficial",
-            "[Global PM]",
-            "[Mercado]",
-            "[Jobs incompletos, incertos ou bloqueados]",
-            "[Integridade]",
-            "[Ações manuais pendentes]",
-        ):
-            self.assertIn(title, text)
-        self.assertEqual(before, [inventory(root) for root in roots])
-
-    def test_attention_is_derived_and_ordered(self):
-        import pandas as pd
-
-        at = pd.Timestamp("2026-10-14 09:00", tz="America/Sao_Paulo")
-        ok = lambda data: {"available": True, "data": data}  # noqa: E731
-        d = {
-            "decision": ok(
-                {
-                    "status": "DECIDED",
-                    "session": "2026-10-09",
-                    "target_session": "2026-10-13",
-                }
-            ),
-            "supervision": ok({"selected": None}),
-            "integrity": {"available": False},
-            "official_selection": ok({"items": [], "missing": []}),
-            "jobs": ok([]),
-            "calendar": {"next_session": "2026-10-14", "expected_open": None},
-            "last_observed_session": "2026-10-09",
-            "last_closed_session": "2026-10-13",
-            "global_records": [
-                {
-                    "id": "v7-" + "a" * 32,
-                    "state": "PREPARED",
-                    # 13/10 23:30 UTC is still 13/10 in BRT: earlier than ``at``.
-                    "expires_at": "2026-10-13T23:30:00+00:00",
-                    "href": "/portfolio",
-                }
-            ],
-        }
-        a = api.attention(d, at)
-        self.assertEqual(a["level"], "blocked")
-        self.assertIn("Integridade", a["next_action"])
-        self.assertEqual([i["level"] for i in a["items"]], ["blocked", "action", "info"])
-        self.assertIn("13/10/2026", a["items"][1]["text"])  # stale close to prepare
-        self.assertIn("expirou", a["items"][2]["text"])
-        self.assertFalse(a["data"]["current"])
-        d["global_records"][0]["expires_at"] = "2026-10-14T12:30:00+00:00"  # 09:30 BRT
-        self.assertNotIn("expirou", json.dumps(api.attention(d, at), ensure_ascii=False))
-
-
-if __name__ == "__main__":
-    unittest.main()
 
 
 def test_gemini_key_from_env_file_never_overrides_or_logs(tmp_path, monkeypatch, caplog):

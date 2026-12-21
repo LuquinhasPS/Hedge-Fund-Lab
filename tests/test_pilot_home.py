@@ -17,7 +17,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts"), str(ROOT / "dashboard")]
 
-import pilot_api as api  # noqa: E402
+import comparison_api as api  # noqa: E402
 import prepare_pilot_demo as prepare  # noqa: E402
 import server  # noqa: E402
 
@@ -308,9 +308,9 @@ class HomeChecks(unittest.TestCase):
             self.assertEqual(json.loads(body)["classification"], "SYNTHETIC_TEST")
             self.assertEqual(request("/api/portfolio/pilot?demo=1&demo=1")[0], 400)
             self.assertEqual(request("/api/portfolio/pilot?demo=1&path=x")[0], 400)
-            for path in ("/", "/?demo=1", "/portfolio", "/paper", "/vendor/chart.umd.js"):
+            for path in ("/", "/?demo=1", "/portfolio", "/laboratory", "/vendor/chart.umd.js"):
                 self.assertEqual(request(path)[0], 200)
-            self.assertEqual(request("/pilot_api.py")[0], 404)
+            self.assertEqual(request("/comparison_api.py")[0], 404)
             self.assertEqual(self.path.read_bytes(), before)
         finally:
             httpd.shutdown()

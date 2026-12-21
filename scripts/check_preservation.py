@@ -54,12 +54,12 @@ POLICY = (
     (
         "LEDGER",
         "data/forward/h2_v6_paper/state.json",
-        "Ledger H2 + Buy & Hold; conferir com scripts/check_platform.py (integridade H2).",
+        "Ledger H2 + Buy & Hold; registro histórico fora do painel.",
     ),
     (
         "LEDGER",
         "data/forward/h2_v6_supervised/state.json",
-        "Ledger supervisionado; conferir com scripts/run_h2_v6_supervised.py verify.",
+        "Ledger supervisionado; registro histórico fora do painel.",
     ),
     (
         "LEDGER",

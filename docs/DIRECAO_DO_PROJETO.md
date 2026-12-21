@@ -6,6 +6,13 @@ caminho e o [estado atual](ESTADO_ATUAL.md) registra o que já existe.
 
 [Início](../INICIO.md) · [Documentação](README.md).
 
+## Revisão da DP-16 no fork
+
+O experimento independente H2/PETR4 sai da aplicação junto com a pesquisa e
+os backtests históricos. PETR4 continua no universo multiativos. Permanecem
+as carteiras, o ciclo diário, o simulador de regras e os replays V1–V3.
+As entradas anteriores sobre a navegação Legacy registram a decisão histórica.
+
 ## Onde queremos chegar
 
 **Uma plataforma com experiência de carteira de investimentos, que acompanha

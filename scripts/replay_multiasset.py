@@ -30,7 +30,7 @@ import radar_analysis_api as analysis
 import stock_history_api as stock
 import wallet_manager_api as wm
 
-from src.experiments.h2_evaluation_offline import no_network
+from src.agent_runtime import no_network
 
 IDENTITY = "HFL-MULTIASSET-HISTORICAL-REPLAY-V1"
 OUTPUT = PROJECT / "data/cache/historical-replay"

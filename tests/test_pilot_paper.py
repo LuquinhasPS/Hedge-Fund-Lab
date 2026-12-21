@@ -24,6 +24,7 @@ class PilotPaperChecks(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.stack = ExitStack()
+        cls.addClassCleanup(cls.stack.close)
         q.offline(cls.stack)
         cls.root = Path(
             cls.stack.enter_context(tempfile.TemporaryDirectory(prefix="hfl-paper-base-"))
@@ -32,7 +33,6 @@ class PilotPaperChecks(unittest.TestCase):
         store = p.Store.create(cls.root / "ledger.sqlite3")
         for pid, strategy in zip(q.WALLETS, (p.AGENTS, p.REFERENCE), strict=True):
             q.initialize(store, pid, strategy, cls.calendar, cls.bundles[D0])
-        cls.addClassCleanup(cls.stack.close)
 
     def setUp(self):
         self.stack = ExitStack()

@@ -156,7 +156,7 @@ def test_web_refresh_requires_local_origin_csrf_and_strict_json(history, monkeyp
 
         try:
             payload = json.dumps({"wallet": "wallet"})
-            csrf = {"X-CSRF-Token": server.forward_jobs.JOBS.csrf}
+            csrf = {"X-CSRF-Token": server.platform_api.CSRF_TOKEN}
             assert post(payload) == 403
             assert post(payload, Origin="https://example.com", **csrf) == 403
             assert post('{"wallet":"a","wallet":"b"}', **csrf) == 400

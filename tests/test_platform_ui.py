@@ -26,7 +26,7 @@ const selection={mode:'SYNTHETIC_DEMO',session:'2026-10-09',selected:symbols,mis
 const detail={id:'v7-'+'b'.repeat(32),native_state:'AWAITING_PREFLIGHT',state:'PREPARED',mode:'SYNTHETIC_DEMO',valuation_session:'2026-10-09',portfolio:{equity:'100000',cash:{available:'100000'},initial_capital:'100000'},opinions:Object.fromEntries(symbols.map(t=>[t,{}])),created_at:'2026-10-11T20:00:00Z',expires_at:'2026-10-12T20:00:00Z',context_sha256:'c'.repeat(64)};
 const preflight={ready:true,state:'READY',paid:false,confirmation_token:'token',context_sha256:'c'.repeat(64),expires_at:detail.expires_at,errors:[],max_usd:'0.25'};
 (async()=>{
- take('/api/forward/status').reply({csrf_token:'csrf'});await tick();
+ take('/api/platform/session').reply({csrf_token:'csrf'});await tick();
  take('/api/radar/status').reply({last_closed_session:'2026-10-09'});await tick();
  take('/api/platform/jobs').reply({jobs:[],global_records:[]});await tick();
  take('/api/global-pm/selection').reply(selection);await tick();

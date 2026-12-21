@@ -13,10 +13,7 @@ export const PAGES = [
   ["home", "/"],
   ["radar", `/radar?run=${RUN}`],
   ["portfolio", `/portfolio?run=${RUN}`],
-  ["paper", "/paper"],
-  ["h2", "/h2"],
   ["logs", "/logs"],
-  ["legacy", "/legacy"],
 ];
 export const VIEWPORTS = {
   desktop: { width: 1440, height: 900, mobile: false },

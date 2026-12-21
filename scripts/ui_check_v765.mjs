@@ -29,7 +29,6 @@ try{
     await check('official:cash_compact_no_doughnut',`document.querySelector('#monitor-composition').hidden&&!Chart.getChart('monitor-composition')&&document.querySelector('#monitor-summary').textContent.includes('100.000,00')`);
     await check('official:no_positions_and_no_performance_curve',`document.querySelectorAll('#monitor-positions tbody tr').length===0&&document.querySelector('#monitor-curve').hidden`);
     await check('identity:multiasset_selector_excludes_h2',`[...document.querySelectorAll('#monitor-wallet option')].every(o=>!o.value.startsWith('h2:'))&&!document.querySelector('#monitor-demo').checked`);
-    await check('identity:explicit_cross_line_link',`document.querySelector('a[href^="/paper?wallet="]').textContent.includes('linha experimental H2')`);
     await shot('official-all-cash');
     await page.eval(`document.querySelector('#monitor-demo').focus()`);await page.key(' ');await ready();
     await wait(`document.querySelector('#monitor-identity').textContent.includes('SYNTHETIC_TEST')`);
@@ -65,9 +64,6 @@ try{
     await check('help:escape_returns_focus',`document.querySelector('#ds-help-popover').hidden&&document.activeElement.dataset.help==='patrimonio'`);
     await page.click('a[href="#global-workflow"]');
     await check('decisions:v1_rejected_v2_valid_preserved',`document.querySelector('#decision-list').textContent.includes('REJECTED_BY_VALIDATOR')&&document.querySelector('#decision-list').textContent.includes('VALID_PROPOSAL')`);
-    await page.go(base+'/portfolio?wallet=h2%3Aai#posicoes',2200);await ready();
-    await check('deep_link:h2_migrates_identity_to_paper',`location.pathname==='/paper'&&new URLSearchParams(location.search).get('wallet')==='h2:ai'&&document.querySelectorAll('#monitor-wallet option').length===5`);
-    await shot('h2-separate-line');
     for(const [name,v] of Object.entries(VIEWPORTS)){
       await page.viewport(v);await page.go(base+'/portfolio?demo=1&wallet=synthetic-v765#posicoes',2500);await ready();
       await check('layout:'+name,`document.documentElement.scrollWidth<=innerWidth+1&&document.querySelector('#monitor-wallet').getBoundingClientRect().width<=innerWidth`);

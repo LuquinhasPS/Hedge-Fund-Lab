@@ -6,16 +6,13 @@ Never calls reconciliation, order approval, market downloads or shell commands.
 import math
 import os
 import re
+import secrets
 import sqlite3
 import threading
 from datetime import date, timedelta
 from pathlib import Path
 
-import forward_api as forward
-import forward_jobs
 import global_pm_api as global_api
-import h2_api
-import market_api
 import market_base_api as market_base
 import network_scope
 import portfolio_api
@@ -25,7 +22,18 @@ import run_global_pm_v2 as cli2
 
 b, pm, cli, radar = global_api.b, global_api.pm, global_api.cli, global_api.radar
 committee_outcome = runs.committee_outcome
-ROOT = forward.ROOT
+CSRF_TOKEN = secrets.token_urlsafe(32)
+
+
+class Conflict(ValueError):
+    """The requested operation would overwrite or duplicate an existing job."""
+
+
+def pick(value, *keys):
+    return {key: (value or {}).get(key) for key in keys}
+
+
+ROOT = Path(__file__).resolve().parents[1]
 OPERATIONS = ROOT / "data/platform/v7"
 RADAR_DISPATCH_LOCK = threading.RLock()
 ID = re.compile(r"v7-[0-9a-f]{32}")
@@ -113,39 +121,6 @@ def attempt(call):
             "state": "BLOCKED",
             "error": "local_record_unavailable_or_integrity_failed",
         }
-
-
-def forward_integrity(root):
-    """Check recorded references, without opening any reserved scientific data."""
-    radar.frozen_sources()
-    manifest = forward.fwd.CANDIDATE.with_suffix(".sha256").read_text().strip()
-    state = forward.fwd.load_state(root, manifest)
-    if not (root / "state.json").exists():
-        return {"ok": False, "state": "NOT_PREPARED", "scope": "recorded_references"}
-    count = 0
-    for entry in state["decisions"]:
-        folder = root / "sessions" / forward.session_name(entry["session"])
-        d = forward.read(folder / "decision.json")
-        if not d or b.sha_file(folder / "decision.json") != entry["decision_sha256"]:
-            raise ValueError("original_decision_changed")
-        data = forward.read(folder / "input.json")
-        if (
-            b.sha_file(folder / "input.json") != d["input_sha256"]
-            or b.sha_file(folder / "bars.csv") != data["history"]["sha256"]
-            or b.sha_file(folder / "llm_trace.jsonl") != d["llm_trace_sha256"]
-            or b.sha_file(folder / "provider_journal.jsonl")
-            != d["provider_journal_sha256"]
-            or d["manifest_sha256"] != manifest
-            or d["participant_sha256"] != forward.fwd.PARTICIPANT_SHA256
-        ):
-            raise ValueError("original_references_changed")
-        count += 1
-    return {
-        "ok": True,
-        "decisions": count,
-        "manifest_sha256": manifest,
-        "scope": "identity_and_recorded_input_bars_trace_journal_hashes",
-    }
 
 
 PREPARE_COMMAND = (
@@ -653,39 +628,10 @@ def authorize_radar_budget(payload, headers):
     }
 
 
-def jobs_status(*, include_legacy=True):
+def jobs_status():
     result = []
     # ponytail: local JSON jobs are scanned on demand; archive/index if this grows
     # beyond a local laboratory. Existing runners remain the state authority.
-    for path in sorted(
-        forward_jobs.JOBS.root.glob("job-*.json") if include_legacy else (),
-        key=lambda p: p.stat().st_mtime_ns,
-        reverse=True,
-    ):
-        job = forward_jobs.JOBS.status(path.stem.removeprefix("job-"))["job"]
-        if not job:
-            continue
-        native = job["state"]
-        if native == "RUNNING" and job["id"] not in forward_jobs.JOBS.active:
-            native = "RECOVERY_REQUIRED"
-        progress = job.get("progress") or {}
-        result.append(
-            {
-                "module": "H2",
-                **forward.pick(
-                    job, "id", "command", "session", "stage", "started_at", "finished_at"
-                ),
-                **visual_state(native),
-                "native_state": job["state"],
-                "error": "runner_failed_consult_local_diagnostics"
-                if job.get("error")
-                else None,
-                "calls_reserved": progress.get("reserved"),
-                "calls_recorded": progress.get("recorded"),
-                "cost_usd": None,
-                "href": "/paper#sala",
-            }
-        )
     rjob, owner = radar_job(), runner()
     if rjob:
         outcome = rjob.get("outcome") or {}
@@ -693,7 +639,7 @@ def jobs_status(*, include_legacy=True):
             {
                 "module": "Radar",
                 "run": owner["id"] if owner else None,
-                **forward.pick(rjob, "id", "command", "started_at", "finished_at"),
+                **pick(rjob, "id", "command", "started_at", "finished_at"),
                 **visual_state(rjob["status"]),
                 **(
                     {
@@ -738,277 +684,9 @@ def active_overview():
         "official_selection": selection,
         "global_records": global_records(),
         "synthetic_v5": attempt(lambda: portfolio_api.get("status", {})),
-        "jobs": attempt(lambda: jobs_status(include_legacy=False)),
+        "jobs": attempt(lambda: jobs_status()),
         "execution_multiasset_available": False,
         "provider_calls": 0,
-    }
-
-
-def overview(at=None):
-    at = at or forward.fwd.now()
-    wallets = attempt(forward.portfolios)
-    decision = attempt(forward.decision)
-    supervision = attempt(lambda: forward.supervision(clock=lambda: at))
-    integrity = attempt(lambda: forward_integrity(forward.OUTPUT))
-    radar_runs = attempt(runs.overview)
-    chosen = next(
-        (r for r in (radar_runs.get("data") or {}).get("runs", []) if r["selected"]), None
-    )
-    # Registry unavailable: show the legacy official root read-only; never a runner.
-    radar_root = runs.root_of(chosen) if chosen else global_api.OFFICIAL_RADAR
-    live_radar = attempt(lambda: radar.status(radar_root))
-    day = str(forward.fwd.last_closed_session(at).date())
-    universe = (
-        (chosen or {}).get("universe")
-        or (live_radar.get("data") or {}).get("universe")
-        or list(radar.EXAMPLES)
-    )
-    selection = attempt(
-        lambda: radar_readiness(
-            chosen["session"] if chosen else day,
-            universe,
-            radar_root,
-            chosen["mode"] if chosen else "CONSULTATIVE_SANDBOX",
-            (chosen or {}).get("id"),
-        )
-    )
-    v5 = attempt(lambda: portfolio_api.get("status", {}))
-    v6 = attempt(lambda: global_api.get("status", {}))
-    science = attempt(h2_api.status)
-    selected = (supervision.get("data") or {}).get("selected") or {}
-    current = decision.get("data") or {}
-    records = global_records()
-    processes = attempt(jobs_status)
-    alerts = []
-    for name, value in [
-        ("Carteiras", wallets),
-        ("Decisão H2", decision),
-        ("Supervisão", supervision),
-        ("Integridade H2", integrity),
-        ("Radar", live_radar),
-        ("Execuções Radar (registry)", radar_runs),
-        ("Global PM", v6),
-    ]:
-        if not value["available"]:
-            alerts.append(name + ": registro indisponível ou integridade divergente.")
-    if selected.get("order_state") == "AGUARDANDO_APROVACAO":
-        alerts.append("Supervisão aguarda ação humana até " + selected["deadline"] + ".")
-    missing = (selection.get("data") or {}).get("missing")
-    if missing:
-        alerts.append(
-            "Pareceres oficiais completos ausentes: " + ", ".join(missing) + "."
-        )
-    if (integrity.get("data") or {}).get("ok") is False:
-        alerts.append("H2 sem ledger inicializado; consulta não cria carteira.")
-    for job in processes.get("data") or []:
-        if job["state"] in ("RUNNING", "FAILED", "RECOVERY_REQUIRED", "BLOCKED"):
-            alerts.append(job["module"] + ": " + job["state"] + "; consultar processo.")
-    observations = [
-        w.get("mark", {}).get("session")
-        for w in (wallets.get("data") or {}).get("wallets", [])
-        if w.get("mark")
-    ]
-    inputs = sorted((forward.OUTPUT / "sessions").glob("????-??-??/input.json"))
-    latest_input = forward.read(inputs[-1]) if inputs else None
-    report = {
-        "identity": "HFL-PLATFORM-V7",
-        "observed_at": at.isoformat(),
-        "read_only": True,
-        "state": "BLOCKED"
-        if not integrity["available"]
-        else "COMPLETED"
-        if current.get("status") == "DECIDED"
-        else "NOT_PREPARED",
-        "wallets": wallets,
-        "decision": decision,
-        "supervision": supervision,
-        "integrity": integrity,
-        "radar": live_radar,
-        "radar_runs": radar_runs,
-        "radar_run_selected": (chosen or {}).get("id"),
-        "official_selection": selection,
-        "global_records": records,
-        "synthetic_v5": v5,
-        "synthetic_v6": v6,
-        "jobs": processes,
-        "calendar": market_api.session_clock(at),
-        "last_observed_session": max(observations) if observations else None,
-        "last_input_observed_at": (latest_input or {}).get("fetched_at"),
-        "last_closed_session": day,
-        "intraday": {
-            "available": False,
-            "reason": "Consulta local sem provider intradiário; verificar Mercado.",
-        },
-        "alerts": alerts,
-        "scientific": {
-            "validation": "Validation OA-1 provisória · "
-            + (
-                (science.get("data") or {})
-                .get("phases", {})
-                .get("VALIDATION", {})
-                .get("provisional", "indisponível")
-            ),
-            "academic": ((science.get("data") or {}).get("governance") or {}).get(
-                "academic", "Governança indisponível"
-            ),
-            "final_test": ((science.get("data") or {}).get("phases") or {}).get(
-                "FINAL_TEST", "Final Test bloqueado"
-            ),
-            "interpretation": "Resultados descritivos, não confirmatórios",
-        },
-        "manual_next_steps": [
-            "Consultar a decisão de 09/10; não repetir sua inferência.",
-            "Revisar a supervisão antes de 13/10 às 10h BRT; não há aprovação automática.",
-            "Após dados oficiais de 13/10 disponíveis, preparar e conferir reconciliação no runner original; cada nova inferência exige autorização.",
-            "Conferir SMA/Bollinger e supervisionada com os mesmos inputs observados, mediante ação explícita.",
-            "Autorizar comitês Radar separadamente; só depois preparar contexto Global PM dentro de sua validade de 24 h.",
-        ],
-        "execution_multiasset_available": False,
-        "provider_calls": 0,
-    }
-    report["attention"] = attention(report, at)
-    return report
-
-
-def attention(d, at):
-    """Compact "Atenção necessária": derived only from the records read above."""
-    br = lambda day: "/".join(reversed(day.split("-")))  # noqa: E731
-    data = lambda key: d[key].get("data") if d[key]["available"] else None  # noqa: E731
-    decision, sup = data("decision"), (data("supervision") or {}).get("selected")
-    readiness, cal = data("official_selection"), d["calendar"]
-    observed, closed = d["last_observed_session"], d["last_closed_session"]
-    items = []
-    if not (data("integrity") or {}).get("ok"):
-        items.append(
-            (
-                "blocked",
-                "Integridade H2 indisponível ou divergente: investigar antes de qualquer ação.",
-                "/#audit",
-            )
-        )
-    for job in (d["jobs"].get("data") or []) if d["jobs"]["available"] else []:
-        if job["state"] in ("RUNNING", "FAILED", "RECOVERY_REQUIRED", "BLOCKED"):
-            items.append(
-                (
-                    "blocked",
-                    f"{job['module']} · {job.get('command')}: {job['state']}; consultar o registro, sem nova chamada.",
-                    job["href"],
-                )
-            )
-    pending = sup and sup.get("order_state") == "AGUARDANDO_APROVACAO"
-    if pending:
-        items.append(
-            (
-                "action",
-                "Aprovar ou rejeitar a supervisionada até "
-                + br(sup["deadline"][:10])
-                + " "
-                + sup["deadline"][11:16]
-                + " BRT.",
-                "/paper#supervisao",
-            )
-        )
-    if observed and observed < closed:
-        items.append(
-            (
-                "action",
-                f"Preparar o fechamento oficial de {br(closed)} no runner original (grava; sem inferência).",
-                "/paper#sala",
-            )
-        )
-    target = (decision or {}).get("target_session")
-    if target and cal.get("next_session") and target >= cal["next_session"]:
-        items.append(
-            (
-                "info",
-                f"Após o COTAHIST de {br(target)}: preparar o novo fechamento e conferir a reconciliação da intenção.",
-                "/paper#sala",
-            )
-        )
-    for run in ((d.get("radar_runs") or {}).get("data") or {}).get("runs", []):
-        if run["incident"]:
-            items.append(
-                (
-                    "info",
-                    f"Radar {run['id']}: {run['incident']['classification']} ({run['incident']['id']})",
-                    "/radar?run=" + run["id"],
-                )
-            )
-        elif run["state"] in ("INTEGRITY_ERROR", "RECOVERY_REQUIRED", "PARTIAL"):
-            items.append(
-                (
-                    "blocked",
-                    f"Radar {run['id']}: {run['state']}; consultar a execução, sem nova chamada.",
-                    "/radar?run=" + run["id"],
-                )
-            )
-    if readiness and readiness["missing"]:
-        blocked = [
-            i["ticker"]
-            for i in readiness["items"]
-            if i["state"] in ("INPUT_BLOCKED", "INTEGRITY_ERROR", "RECOVERY_REQUIRED")
-        ]
-        items.append(
-            (
-                "lab",
-                f"Radar {d.get('radar_run_selected') or 'oficial'}: {readiness['summary']}"
-                + (f"; bloqueados: {', '.join(blocked)}" if blocked else "")
-                + ". Global PM aguarda os pareceres de todos.",
-                "/radar?run=" + d["radar_run_selected"]
-                if d.get("radar_run_selected")
-                else "/radar",
-            )
-        )
-    for record in d["global_records"]:
-        if record["state"] in ("PREPARED", "READY") and b.instant(
-            record["expires_at"]
-        ) < b.instant(at.isoformat()):
-            items.append(
-                (
-                    "info",
-                    f"Contexto Global {record['id'][:11]}… expirou; preparar outro ID quando for usar.",
-                    record["href"],
-                )
-            )
-    rank = {"blocked": 0, "action": 1, "info": 2, "lab": 3}
-    items.sort(key=lambda x: rank[x[0]])
-    return {
-        "next_action": items[0][1] if items else "Nenhuma ação pendente nos registros.",
-        "level": items[0][0] if items else "ok",
-        "items": [{"level": a, "text": b, "href": c} for a, b, c in items],
-        "decision": None
-        if not decision
-        else {
-            "label": f"{(decision.get('portfolio') or {}).get('decision') or decision['status']} {decision.get('ticker', 'PETR4').removesuffix('.SA')}",
-            "session": decision["session"],
-            "target_session": target,
-            "status": decision["status"],
-            "votes": "{}/{}".format(
-                (decision.get("committee") or {}).get("responded", "N/D"),
-                (decision.get("committee") or {}).get("analyst_count", "N/D"),
-            ),
-            "order": (decision.get("order") or {}).get("label"),
-        },
-        "approval": None
-        if not sup
-        else {
-            "state": sup["order_state"],
-            "deadline": sup.get("deadline"),
-            "pending": bool(pending),
-        },
-        "next_session": {
-            "day": cal.get("next_session"),
-            "expected_open": cal.get("expected_open"),
-        },
-        "data": {
-            "last_observed_session": observed,
-            "last_closed_session": closed,
-            "current": bool(observed) and observed >= closed,
-            "radar_eligible": None
-            if not readiness
-            else len(readiness["items"]) - len(readiness["missing"]),
-            "radar_selected": None if not readiness else len(readiness["items"]),
-        },
     }
 
 
@@ -1121,7 +799,7 @@ def radar_view(run_id):
         "mode_view": entry["mode"],
         "job": radar_job(root),
         "network_isolation": network_scope.qualified(),
-        "csrf_token": forward_jobs.JOBS.csrf,
+        "csrf_token": CSRF_TOKEN,
         "read_only": True,
         # Writes go only to the server's runner, and only when it accepts new calls.
         "mutation_available": runner_run and entry["accepts_new_calls"],
@@ -1204,7 +882,7 @@ class GlobalJobs:
                 native = "RECOVERY_REQUIRED"
             result.append(
                 {
-                    **forward.pick(
+                    **pick(
                         job,
                         "module",
                         "job_id",
@@ -1248,7 +926,7 @@ class GlobalJobs:
             ) <= b.dec("1000000000"):
                 raise ValueError("invalid_hypothetical_capital")
             if root.exists():
-                raise forward_jobs.Conflict("analysis_already_prepared_no_overwrite")
+                raise Conflict("analysis_already_prepared_no_overwrite")
             # Eligibility is checked together, not merely one ticker at a time.
             checked_opinions(payload, pm.now())
         elif payload["confirm"] is not True:
@@ -1290,7 +968,7 @@ class GlobalJobs:
         path = self.root / (job_id + ".json")
         with self.mutex:
             if self.active or path.exists():
-                raise forward_jobs.Conflict("global_job_exists_or_busy_consult_recovery")
+                raise Conflict("global_job_exists_or_busy_consult_recovery")
             job = {
                 "module": "Global PM",
                 "job_id": job_id,
@@ -1389,13 +1067,13 @@ GLOBAL_JOBS = GlobalJobs()
 
 
 def get(command, query):
+    if command == "session" and not query:
+        return {"csrf_token": CSRF_TOKEN}
     if command == "overview" and not query:
         return active_overview()
-    if command in ("legacy-overview", "readiness") and not query:
-        return overview()
     if command == "jobs" and not query:
         return {
-            "jobs": jobs_status(include_legacy=False),
+            "jobs": jobs_status(),
             "global_records": global_records(),
             "read_only": True,
         }
@@ -1436,7 +1114,7 @@ def get(command, query):
             # False in a server started without network_scope.install(): an offline
             # check there can block (or stay installed against) the paid worker.
             "network_isolation": network_scope.qualified(),
-            "csrf_token": forward_jobs.JOBS.csrf,
+            "csrf_token": CSRF_TOKEN,
             "read_only": True,
             "mutation_available": mutable,
         }

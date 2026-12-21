@@ -146,20 +146,30 @@ def routes():
         for p in re.findall(r'"([^"]+)"', paths):
             found[p] = page
     tree = ast.parse(source)
-    assigned = {
-        t.id: ast.literal_eval(n.value)
-        for n in tree.body
-        if isinstance(n, ast.Assign)
-        for t in n.targets
-        if getattr(t, "id", "") in ("SHELL_LINKS", "AREAS")
+    constants = {}
+
+    class ResolveRoutes(ast.NodeTransformer):
+        def visit_Name(self, node):
+            return constants.get(node.id, node)
+
+    for node in tree.body:
+        if not isinstance(node, ast.Assign) or not isinstance(node.targets[0], ast.Name):
+            continue
+        name = node.targets[0].id
+        if name == "PRODUCT_PAGES":
+            found.update(ast.literal_eval(node.value))
+        elif name.startswith("REPLAY") and name.endswith("_ROUTE"):
+            value = ResolveRoutes().visit(node.value)
+            if isinstance(value, ast.BinOp) and isinstance(value.op, ast.Add):
+                value = ast.Constant(ast.literal_eval(value.left) + ast.literal_eval(value.right))
+            constants[name] = value
+            found[ast.literal_eval(value)] = "replay_explorer.html"
+        elif name == "AREAS":
+            areas = ast.literal_eval(ResolveRoutes().visit(node.value))
+    shell = {
+        area: [(href, label), *sections]
+        for area, label, href, _, sections in areas
     }
-    if "AREAS" in assigned:  # V7.6.2: (id, label, href, environment, sections)
-        shell = {
-            area: [(href, label), *sections]
-            for area, label, href, _, sections in assigned["AREAS"]
-        }
-    else:  # V7.6.1 and earlier
-        shell = assigned["SHELL_LINKS"]
     return found, shell
 
 

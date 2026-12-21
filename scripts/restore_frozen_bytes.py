@@ -25,12 +25,16 @@ def restore(root=ROOT):
     restore_file(candidate, candidate.with_suffix(".sha256").read_text().strip())
     for name, expected in json.loads(candidate.read_bytes())["sources_sha256"].items():
         restore_file(root / name, expected)
-    import pilot_observed_data as observed
+    import market_dataset
+    import observed_market_data
 
-    catalog = root / CATALOG
-    restore_file(catalog, observed.EVIDENCE_SHA)
-    for name, record in json.loads(catalog.read_bytes())["documents"].items():
-        restore_file(catalog.parent / name, record["sha256"])
+    for catalog, expected in (
+        (root / CATALOG, observed_market_data.EVIDENCE_SHA),
+        ((root / CATALOG).parents[1] / "sources.json", market_dataset.EVIDENCE_SHA),
+    ):
+        restore_file(catalog, expected)
+        for name, record in json.loads(catalog.read_bytes())["documents"].items():
+            restore_file(catalog.parent / name, record["sha256"])
 
 
 if __name__ == "__main__":

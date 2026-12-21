@@ -33,10 +33,9 @@ from contextlib import contextmanager
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from src.experiments import h2_evaluation_offline as sealed
+from src.agent_runtime import no_network as SEALED
 
 MESSAGE = "offline qualification forbids network"
-SEALED = sealed.no_network
 _OFFLINE = contextvars.ContextVar("hfl_offline_scope", default=False)
 
 

@@ -161,7 +161,7 @@ def test_loader_parses_only_calendar_prefix_without_t_plus_one(tmp_path, monkeyp
 def test_audit_adapter_on_existing_development_records(tmp_path, monkeypatch):
     # Exercise the real structured/legacy audit bridge without recalculating any
     # CAL-B4 feature. This input is already-public v6 Stress development evidence.
-    run = next((cb.ROOT / "docs/evidence/stress_v6/run_20261008T025207Z/runs").iterdir())
+    run = cb.ROOT / "tests/experiments/fixtures/technical_audit"
     decisions = [json.loads(s) for s in (run / "decisions.jsonl").read_text(encoding="utf-8").splitlines()]
     decision = next(d for d in decisions if d["risk_source"] == "LLM")
     anchor = decision["decision_session"]

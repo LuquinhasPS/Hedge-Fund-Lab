@@ -1,7 +1,7 @@
 """DP-37 / REPLAY-02: continuous exploratory replay v2 with 4 bottleneck fixes.
 
 Preserves frozen v1 files and outputs intact. Reuses frozen v1 inputs/market
-and existing accounting/ledger/runtime modules via ``pilot_paper.bind``.
+and existing accounting/ledger/runtime modules via ``strategy_binding.bind``.
 """
 
 # ruff: noqa: E402
@@ -22,9 +22,6 @@ from types import SimpleNamespace
 PROJECT = Path(__file__).resolve().parents[1]
 ROOT = PROJECT / "data/cache/continuous-replay/april-november-2026-flash-v2"
 RUN_ROOT = ROOT
-WORKTREE_V1_CACHE = Path(
-    "C:/Users/LUCAS/.codex/worktrees/b507/Hedge-Fund-Lab/data/cache/continuous-replay/april-november-2026-flash"
-)
 LOCAL_V1_CACHE = PROJECT / "data/cache/continuous-replay/april-november-2026-flash"
 EXPLORER_EXPORT = PROJECT / "data/replays/april-november-2026-flash/exports/explorer.json"
 sys.path[:0] = [str(PROJECT), str(PROJECT / "scripts"), str(PROJECT / "dashboard")]
@@ -45,12 +42,11 @@ from continuous_replay_dividends import install as install_dividends
 from continuous_replay_runtime import (
     CAP as BUDGET_CAP_USD,
     Budget,
-    BudgetStop,
     RecoveryStop,
     Transport,
     recording_retry,
 )
-from pilot_paper import bind
+from strategy_binding import bind
 from src.agents.features import canonical_prompt_json
 from src.agents.llm_client import LLMCallMetadata
 from src.agents.llm_trace import STAGE_TECHNICAL_ANALYST
@@ -64,8 +60,7 @@ from src.agents.technical_evidence import (
 )
 from src.agents.technical_prompt_v5 import TECHNICAL_SYSTEM_PROMPT_V5
 from src.backtesting.portfolio import EqualWeightPortfolio, MinVariancePortfolio
-from src.experiments.h2_evaluation_offline import no_network
-from src.experiments.h2_evaluation_production import JournalIntegrityError
+from src.agent_runtime import JournalIntegrityError, no_network
 
 IDENTITY = "HFL-CONTINUOUS-EXPLORATORY-REPLAY-V2"
 
@@ -979,25 +974,25 @@ def _explorer_bundle(explorer_path):
 
 
 def resolve_inputs():
-    """Locate frozen v1 inputs/market (worktree -> local cache -> explorer.json)."""
-    for candidate in (WORKTREE_V1_CACHE, LOCAL_V1_CACHE):
-        manifest_path = candidate / "inputs/manifest.json"
-        market_path = candidate / "inputs/market.json"
-        if manifest_path.exists() and market_path.exists():
-            m = checked(manifest_path)
-            if b.sha_file(market_path) != m["market_sha256"]:
-                raise RecoveryStop("frozen_market_changed")
-            assets = checked(market_path)["assets"]
-            return {
-                "kind": "frozen_inputs",
-                "source": str(candidate),
-                "manifest": m,
-                "assets": assets,
-                "market_root": candidate / "inputs/market",
-                "get_input": lambda day, ticker, ref, c=candidate: radar.checked_input(
-                    c / "inputs/sessions" / day / "radar", ticker, ref
-                ),
-            }
+    """Locate frozen v1 inputs/market (explicit cache or local cache, then explorer.json)."""
+    candidate = Path(os.environ.get("HFL_REPLAY_V1_CACHE", LOCAL_V1_CACHE))
+    manifest_path = candidate / "inputs/manifest.json"
+    market_path = candidate / "inputs/market.json"
+    if manifest_path.exists() and market_path.exists():
+        m = checked(manifest_path)
+        if b.sha_file(market_path) != m["market_sha256"]:
+            raise RecoveryStop("frozen_market_changed")
+        assets = checked(market_path)["assets"]
+        return {
+            "kind": "frozen_inputs",
+            "source": str(candidate),
+            "manifest": m,
+            "assets": assets,
+            "market_root": candidate / "inputs/market",
+            "get_input": lambda day, ticker, ref, c=candidate: radar.checked_input(
+                c / "inputs/sessions" / day / "radar", ticker, ref
+            ),
+        }
     if EXPLORER_EXPORT.exists():
         return _explorer_bundle(EXPLORER_EXPORT)
     raise RecoveryStop("frozen_inputs_and_explorer_missing")

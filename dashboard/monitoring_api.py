@@ -2,7 +2,6 @@
 
 from datetime import datetime, timezone
 
-import forward_api as forward
 import platform_api as platform
 
 
@@ -18,10 +17,6 @@ def catalog():
             }
             for r in official
             if r.get("identity", "").endswith("-V2")
-        ]
-        + [
-            {"id": "h2:" + key, "label": label, "classification": "H2_PAPER_LEDGER"}
-            for key, label in forward.STRATEGIES.items()
         ],
         "records": official,
         "read_only": True,
@@ -148,183 +143,6 @@ def global_snapshot(record_id):
     }
 
 
-def h2_wallet(key):
-    data = forward.portfolios()
-    w = next((w for w in data["wallets"] if w["key"] == key), None)
-    source = "/api/forward/portfolios"
-    if not w or not w.get("available"):
-        return {
-            "id": "h2:" + key,
-            "label": forward.STRATEGIES[key],
-            "available": False,
-            "classification": "H2_PAPER_LEDGER",
-            "source": source,
-            "limitation": (w or {}).get("reason", "Ledger H2 não disponível."),
-        }
-    if w.get("comparable") is False:
-        return {
-            "id": "h2:" + key,
-            "label": w["label"],
-            "available": False,
-            "classification": "H2_PAPER_LEDGER",
-            "source": source,
-            "limitation": "Identidade, início ou preços incompatíveis com a linha H2. "
-            "Consulte os registros de origem antes de comparar patrimônios.",
-        }
-    integrity = platform.forward_integrity(forward.OUTPUT)
-    if not integrity["ok"]:
-        raise ValueError("h2_integrity_unavailable")
-    supervised = key == forward.sup.STRATEGY
-    sup = forward.supervision() if supervised else None
-    if sup and not sup["audit"]["ok"]:
-        raise ValueError("supervised_integrity_failed")
-    latest = w.get("last_decision")
-    session = latest and latest.get("session")
-    d = (
-        forward.decision(session)
-        if session and key in ("ai", forward.sup.STRATEGY)
-        else None
-    )
-    selected = (sup or {}).get("selected")
-    status = (
-        selected["order_state"]
-        if selected
-        else (
-            d["order"]["state"]
-            if d and d.get("order")
-            else "PENDENTE"
-            if w["pending"]
-            else "SEM_PENDENCIA"
-        )
-    )
-    timeline = []
-    if latest:
-        timeline.append(
-            event(
-                "Decisão registrada",
-                session,
-                latest.get("generated_at"),
-                latest["status"],
-                "/api/forward/decision?session=" + session if d else source,
-            )
-        )
-    if selected:
-        ref = "/api/forward/supervision?session=" + selected["decision_session"]
-        for kind, record in (
-            ("Autorização humana", selected["approval"]),
-            ("Cancelamento", selected["cancel"]),
-            ("Reconciliação", selected["outcome"]),
-        ):
-            if record:
-                timeline.append(
-                    event(
-                        kind,
-                        selected["decision_session"],
-                        record.get("created_at"),
-                        record.get("action", status),
-                        ref,
-                    )
-                )
-        if status == "EXPIRADA":
-            timeline.append(
-                event(
-                    "Expiração do prazo (derivada na consulta)",
-                    selected["decision_session"],
-                    selected["deadline"],
-                    status,
-                    ref,
-                )
-            )
-    trades = [
-        {
-            **t,
-            "ticker": t["asset"],
-            "status": "EXECUCAO_PAPER_REGISTRADA",
-            "settlement": None,
-            "source": source,
-        }
-        for t in w["trades"]
-    ]
-    for t in trades:
-        timeline.append(event("Execução paper", t["session"], None, t["status"], source))
-    for point in w["curve"]:
-        timeline.append(
-            event(
-                "Fechamento reconciliado", point["session"], None, "RECONCILIADO", source
-            )
-        )
-    mark = w["mark"]
-    position = next(p for p in w["composition"] if p["asset"] == "PETR4")
-    future = []
-    if w["pending"]:
-        future.append({"kind": "Intenção pendente de reconciliação", **w["pending"]})
-    if selected and status == "AGUARDANDO_APROVACAO":
-        future.append(
-            {
-                "kind": "Aguardando autorização humana",
-                "deadline": selected["deadline"],
-                "target_session": selected["target_session"],
-            }
-        )
-    return {
-        "id": "h2:" + key,
-        "label": w["label"],
-        "identity": "H2_V6/" + key,
-        "classification": "H2_PAPER_LEDGER",
-        "available": True,
-        "persistent_execution": True,
-        "source": source,
-        "limitation": "Ledger H2 independente. Preços ajustados do ledger; sem D+2, "
-        "reservas, custo médio ou decomposição de PnL publicados. "
-        "Consulta não atualiza preços nem reconcilia. Patrimônios não se somam.",
-        "summary": {
-            "initial_capital": w["initial_capital"],
-            "equity": w["equity"],
-            "cash": w["cash"],
-            "reserved": None,
-            "receivable": None,
-            "exposure": w["exposure"],
-            "realized_pnl": None,
-            "unrealized_pnl": None,
-            "costs": w["costs"],
-            "pnl": w["pnl"],
-            "drawdown": w["max_drawdown"],
-            "volatility": None,
-            "invested": w["marked_value"],
-        },
-        "positions": [
-            {
-                "ticker": "PETR4",
-                "quantity": position["units"],
-                "available": None,
-                "reserved": None,
-                "unsettled": None,
-                "average_cost": None,
-                "raw_mark": mark["close"] if mark else None,
-                "market_value": position["value"],
-                "weight": position["weight"],
-                "unrealized_pnl": None,
-            }
-        ]
-        if position["units"] > 0
-        else [],
-        "allocation": w["composition"],
-        "mark": mark,
-        "curve": w["curve"],
-        "trades": trades,
-        "timeline": timeline,
-        "future": future,
-        "decision": d or latest,
-        "supervision": selected,
-        "operation_status": status,
-        "authorization_status": (selected["approval"] or {}).get(
-            "action", "Sem aprovação registrada"
-        )
-        if selected
-        else "Não se aplica a esta estratégia",
-    }
-
-
 def get(query):
     if not query:
         return catalog()
@@ -333,9 +151,7 @@ def get(query):
     wallet = query["wallet"]
     if not isinstance(wallet, str) or len(wallet) > 100:
         raise ValueError("invalid_wallet")
-    if wallet.startswith("h2:") and wallet[3:] in forward.STRATEGIES:
-        result = h2_wallet(wallet[3:])
-    elif wallet.startswith("global:") and platform.ID2.fullmatch(wallet[7:]):
+    if wallet.startswith("global:") and platform.ID2.fullmatch(wallet[7:]):
         result = global_snapshot(wallet[7:])
     else:
         raise ValueError("invalid_wallet")

@@ -4,20 +4,9 @@ Hedge-fund-lab · Servidor HTTP para o Dashboard
 Uso:
     python dashboard/server.py [porta]
 
-Acessar: http://localhost:8080 (ou porta especificada)
+Acessar: http://localhost:8081 (ou porta especificada)
 
-Endpoints (somente leitura; servidor escuta apenas em 127.0.0.1):
-    /h2                  — Dashboard H2 v6 (Validation, comparações, auditoria)
-    /api/h2/status       — identidade, governança e estado das fases
-    /api/h2/validation   — métricas, curvas, progresso e custos (?source=provisional|official|demo)
-    /api/h2/run          — decisões e trades de um run (?source&run)
-    /api/h2/trace        — chamadas LLM de uma sessão (?source&run&session)
-    /api/h2/analysis     — preço x decisões, ciclos, exposição, multiagente (?source)
-    /api/h2/decision     — Technical → Risk → Portfolio → execução de uma sessão (?source&run&session)
-    /api/h2/artifact     — download de artifact selado (?source&run&name)
     /                    — Carteiras multiativos
-    /legacy              — Acervo histórico somente consulta
-    /legacy/backtests    — Dashboard de backtests antigos (Chart.js)
     /logs                — Visualizador de logs em tempo real (SSE)
     /api/logs            — SSE stream do arquivo de logs
 """
@@ -38,17 +27,13 @@ from urllib.parse import parse_qs, urlsplit
 
 import backtest_api
 import daily_cycle
-import forward_api
-import forward_jobs
 import global_pm_api
-import h2_api
 import manual_portfolio_api
-import market_api
 import market_base_api
 import monitoring_api
 import network_scope
 import paper_ledger_api
-import pilot_api
+import comparison_api
 import platform_api
 import portfolio_api
 import portfolio_history_api
@@ -79,7 +64,7 @@ REPLAY_FILES = {
 }
 
 
-#: Active areas plus a separate secondary Legacy entry (DP-16).
+#: Primary and secondary navigation.
 #: (id, label, href, environment strip, ((href, label), ...) section links)
 AREAS = (
     ("inicio", "Carteira", "/", "REGISTRO LOCAL · SEM ENVIO DE ORDENS", ()),
@@ -105,18 +90,6 @@ AREAS = (
         "/laboratory",
         "HIPOTÉTICA · CONSULTIVA · SEM EXECUÇÃO",
         (),
-    ),
-    (
-        "legacy",
-        "Legacy",
-        "/legacy",
-        "ETAPA ANTERIOR · SOMENTE CONSULTA · DOCUMENTAÇÃO DO TCC",
-        (
-            ("/legacy", "Acervo histórico"),
-            ("/legacy/paper#visao", "Piloto PETR4"),
-            ("/legacy/h2", "Pesquisa H2"),
-            ("/legacy/backtests", "Backtests anteriores"),
-        ),
     ),
     (
         "auditoria",
@@ -152,10 +125,6 @@ PAGE_AREA = {
     "data.html": "auditoria",
     "market.html": "agentes",
     "portfolio.html": "carteira",
-    "legacy.html": "legacy",
-    "paper.html": "legacy",
-    "h2.html": "legacy",
-    "index.html": "legacy",
     "logs.html": "auditoria",
 }
 
@@ -174,18 +143,6 @@ def strict_json(body):
         object_pairs_hook=unique,
         parse_constant=lambda _: (_ for _ in ()).throw(ValueError("nonfinite")),
     )
-
-
-LEGACY_PAGES = {
-    "/legacy": "legacy.html",
-    "/legacy/": "legacy.html",
-    "/legacy/paper": "paper.html",
-    "/legacy/paper/": "paper.html",
-    "/legacy/h2": "h2.html",
-    "/legacy/h2/": "h2.html",
-    "/legacy/backtests": "index.html",
-    "/legacy/backtests/": "index.html",
-}
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -217,8 +174,6 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
         if not self._local_request():
             return self._send_json({"error": "local_origin_required"}, 403)
-        if self.path.startswith("/api/forward/"):
-            return self._handle_forward()
         if self.path.startswith("/api/radar/"):
             return self._handle_radar()
         if self.path.startswith("/api/portfolio/"):
@@ -231,8 +186,6 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return self._handle_backtest()
         if self.path == "/api/logs":
             return self._handle_logs_sse()
-        if self.path.startswith("/api/h2/"):
-            return self._handle_h2()
         path = urlsplit(self.path).path
         if path == REPLAY_ROUTE[:-1] or path.startswith(REPLAY_ROUTE):
             return self._serve_replay(path)
@@ -240,24 +193,16 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return self._serve_static(PRODUCT_PAGES[path])
         if path == "/":
             return self._serve_static("platform.html")
-        if path in LEGACY_PAGES:
-            return self._serve_static(LEGACY_PAGES[path])
         if path in ("/logs", "/logs.html"):
             return self._serve_static("logs.html")
         if path in ("/agents", "/agents/", "/agents.html"):
             return self._serve_static("agents.html")
-        if path in ("/h2", "/h2/", "/h2.html"):
-            return self._serve_static("h2.html")
-        if path in ("/paper", "/paper/", "/paper.html"):
-            return self._serve_static("paper.html")
         if path in ("/radar", "/radar/", "/radar.html"):
             return self._serve_static("radar.html")
         if path in ("/market", "/market/", "/market.html"):
             return self._serve_static("market.html")
         if path in ("/portfolio", "/portfolio/", "/portfolio.html"):
             return self._serve_static("portfolio.html")
-        if path == "/index.html":
-            return self._serve_static("index.html")
         if self._static_allowed():
             return super().do_GET()
         return self._send_json(None, 404)
@@ -291,7 +236,6 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 and self.headers.get("Sec-Fetch-Dest") == "document"
                 and urlsplit(self.path).path
                 in (
-                    *LEGACY_PAGES,
                     REPLAY_ROUTE[:-1],
                     REPLAY_ROUTE,
                     REPLAY_V2_ROUTE[:-1],
@@ -299,12 +243,6 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                     REPLAY_V3_ROUTE[:-1],
                     REPLAY_V3_ROUTE,
                     "/",
-                    "/h2",
-                    "/h2/",
-                    "/h2.html",
-                    "/paper",
-                    "/paper/",
-                    "/paper.html",
                     "/radar",
                     "/radar/",
                     "/radar.html",
@@ -316,9 +254,6 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                     "/portfolio.html",
                     "/logs",
                     "/logs.html",
-                    "/index.html",
-                    "/legacy",
-                    "/legacy/",
                 )
             )
         return True
@@ -327,15 +262,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         path = urlsplit(self.path).path
         allowed = {
             "/",
-            "/index.html",
-            "/h2.html",
-            "/paper.html",
             "/logs.html",
-            "/style.css",
-            "/app.js",
-            "/h2.js",
-            "/paper.js",
-            "/paper.css",
             "/radar.html",
             "/radar.css",
             "/radar.js",
@@ -365,7 +292,6 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             "/design-system.css",
             "/glossary.js",
             "/ui.js",
-            "/data.json",
             "/vendor/chart.umd.js",
         }
         return (
@@ -383,10 +309,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         pages = {
             "/": "platform.html",
             **PRODUCT_PAGES,
-            **LEGACY_PAGES,
-            "/index.html": "index.html",
         }
-        for name in ("h2", "paper", "radar", "market", "portfolio", "logs", "agents"):
+        for name in ("radar", "market", "portfolio", "logs", "agents"):
             pages.update(
                 {
                     f"/{name}": f"{name}.html",
@@ -399,39 +323,6 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if not self._static_allowed():
             return self.send_error(404)
         return super().do_HEAD()
-
-    def _handle_forward(self):
-        url = urlsplit(self.path)
-        q = parse_qs(url.query, keep_blank_values=True)
-        allowed = (
-            {"job"}
-            if url.path == "/api/forward/status"
-            else {"session"}
-            if url.path in ("/api/forward/decision", "/api/forward/supervision")
-            else set()
-        )
-        if set(q) - allowed or any(len(v) != 1 for v in q.values()):
-            return self._send_json({"error": "invalid_query"}, 400)
-        try:
-            if url.path == "/api/forward/status":
-                return self._send_json(forward_jobs.JOBS.status(q.get("job", [None])[0]))
-            if url.path == "/api/forward/history" and not q:
-                return self._send_json(forward_api.history())
-            if url.path == "/api/forward/decision":
-                return self._send_json(forward_api.decision(q.get("session", [None])[0]))
-            if url.path == "/api/forward/portfolios" and not q:
-                return self._send_json(forward_api.portfolios())
-            if url.path == "/api/forward/agents" and not q:
-                return self._send_json(forward_api.agents())
-            if url.path == "/api/forward/market" and not q:
-                return self._send_json(market_api.market())
-            if url.path == "/api/forward/supervision":
-                return self._send_json(
-                    forward_api.supervision(q.get("session", [None])[0])
-                )
-        except (ValueError, KeyError, OSError):
-            return self._send_json({"error": "invalid_or_incomplete_record"}, 400)
-        return self._send_json(None, 404)
 
     def do_POST(self):
         lengths = self.headers.get_all("Content-Length", [])
@@ -452,16 +343,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if not self._local_request(post=True):
             return self._send_json({"error": "local_origin_required"}, 403)
         url = urlsplit(self.path)
-        # Entire namespaces are exclusive to the independent PETR4/H2 experiment.
-        # Refuse before CSRF, runner dispatch, approval or reconciliation writes.
-        if url.path.startswith(("/api/forward/", "/api/h2/")):
-            return self._send_json({"error": "legacy_read_only"}, 403)
-        jobs = forward_jobs.JOBS
         tokens = self.headers.get_all("X-CSRF-Token", [])
         import hmac
 
         if len(tokens) != 1 or not hmac.compare_digest(
-            tokens[0].encode("utf-8"), jobs.csrf.encode("utf-8")
+            tokens[0].encode("utf-8"), platform_api.CSRF_TOKEN.encode("utf-8")
         ):
             return self._send_json({"error": "invalid_csrf"}, 403)
         if url.path.startswith("/api/radar/"):
@@ -512,7 +398,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                     paper_ledger_api.get({k: v[0] for k, v in query.items()})
                 )
             if url.path == "/api/portfolio/pilot":
-                return self._send_json(pilot_api.get({k: v[0] for k, v in query.items()}))
+                return self._send_json(comparison_api.get({k: v[0] for k, v in query.items()}))
             if url.path == "/api/portfolio/history":
                 return self._send_json(
                     portfolio_history_api.get({k: v[0] for k, v in query.items()})
@@ -523,7 +409,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 )
             if url.path == "/api/portfolio/stock-history":
                 result = stock_history_api.get({k: v[0] for k, v in query.items()})
-                result["csrf_token"] = forward_jobs.JOBS.csrf
+                result["csrf_token"] = platform_api.CSRF_TOKEN
                 return self._send_json(result)
             return self._send_json(
                 portfolio_api.get(
@@ -542,7 +428,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 if any(len(v) != 1 for v in query.values()):
                     raise ValueError("invalid_query")
                 result = manual_portfolio_api.get({k: v[0] for k, v in query.items()})
-                result["csrf_token"] = forward_jobs.JOBS.csrf
+                result["csrf_token"] = platform_api.CSRF_TOKEN
                 return self._send_json(result)
             if (
                 url.query
@@ -584,7 +470,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                     return self._send_json(
                         {
                             **market_base_api.status(),
-                            "csrf_token": forward_jobs.JOBS.csrf,
+                            "csrf_token": platform_api.CSRF_TOKEN,
                             "daily_cycle": daily_cycle.latest(),  # DP-34 records
                         }
                     )
@@ -645,7 +531,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 ),
                 202,
             )
-        except forward_jobs.Conflict:
+        except platform_api.Conflict:
             return self._send_json(
                 {"error": "global_job_exists_or_busy_consult_recovery"}, 409
             )
@@ -705,7 +591,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                     radar_api.get(
                         command,
                         {k: v[0] for k, v in query.items()},
-                        forward_jobs.JOBS.csrf,
+                        platform_api.CSRF_TOKEN,
                     )
                 )
             if (
@@ -742,46 +628,6 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             )
             return self._send_json({"error": code}, 400)
 
-    def _handle_h2(self) -> None:
-        """Read-only H2 v6 API; every parameter is checked against a fixed set."""
-        url = urlsplit(self.path)
-        q = {k: v[0] for k, v in parse_qs(url.query).items()}
-        source, slot, session = (
-            q.get("source", "provisional"),
-            q.get("run"),
-            q.get("session"),
-        )
-        if source not in (*h2_api.SOURCES, "demo") or (
-            slot is not None and slot not in (*h2_api.LLM, *h2_api.BENCHMARKS, "_root")
-        ):
-            return self._send_json(None, 400)
-        if url.path == "/api/h2/status":
-            return self._send_json(h2_api.status())
-        if url.path == "/api/h2/validation":
-            return self._send_json(h2_api.validation(source))
-        if url.path == "/api/h2/run" and slot:
-            return self._send_json(h2_api.run_detail(source, slot))
-        if url.path == "/api/h2/analysis":
-            return self._send_json(h2_api.analysis(source))
-        is_session = re.fullmatch(r"\d{4}-\d{2}-\d{2}", session or "")
-        if url.path == "/api/h2/trace" and slot and is_session:
-            return self._send_json(h2_api.trace(source, slot, session))
-        if url.path == "/api/h2/decision" and slot and is_session:
-            return self._send_json(h2_api.decision(source, slot, session))
-        if url.path == "/api/h2/artifact" and slot:
-            path = h2_api.artifact_path(source, slot, q.get("name", ""))
-            if path is None:
-                return self._send_json(None, 404)
-            data = path.read_bytes()
-            self.send_response(200)
-            self.send_header("Content-Type", "application/octet-stream")
-            self.send_header("Content-Disposition", f'attachment; filename="{path.name}"')
-            self.send_header("Content-Length", str(len(data)))
-            self.end_headers()
-            self.wfile.write(data)
-            return None
-        return self._send_json(None, 404)
-
     def _send_json(self, value, code=200) -> None:
         code = 404 if value is None and code == 200 else code
         body = json.dumps(
@@ -812,7 +658,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             f'<a href="{html.escape(href)}" data-area="{key}" data-env="{html.escape(env)}"'
             f"{marks[key][0]}>{html.escape(label)}</a>"
             for key, label, href, env, _ in AREAS
-            if key not in {"legacy", "carteira", "auditoria"}
+            if key not in {"carteira", "auditoria"}
         )
         links = "".join(
             f'<a href="{html.escape(href)}" data-area="{key}"{marks[key][1]}>{html.escape(label)}</a>'
@@ -824,11 +670,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             .read_text(encoding="utf-8")
             .replace("{{areas}}", areas)
             .replace(
-                "{{legacy}}",
+                "{{secondary}}",
                 "".join(
                     f'<a href="{href}" data-area="{key}" data-env="{env}"{marks[key][0]}>{label}</a>'
                     for key, label, href, env, _ in AREAS
-                    if key in {"legacy", "carteira", "auditoria"}
+                    if key in {"carteira", "auditoria"}
                 ),
             )
             .replace("{{links}}", links)
@@ -1054,10 +900,7 @@ def main():
 
     with ReusableTCPServer((host, port), Handler) as httpd:
         logger.info("Servidor iniciado em http://localhost:%d", port)
-        logger.info("  H2 v6     : http://localhost:%d/h2", port)
-        logger.info("  Paper     : http://localhost:%d/paper", port)
         logger.info("  Plataforma: http://localhost:%d/", port)
-        logger.info("  Legado    : http://localhost:%d/legacy", port)
         logger.info("  Logs      : http://localhost:%d/logs", port)
         logger.info("  Ctrl+C para parar")
         # DP-27: refresh the local market base in the background (plain thread, so

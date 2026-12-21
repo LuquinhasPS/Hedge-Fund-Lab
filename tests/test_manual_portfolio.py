@@ -343,7 +343,7 @@ class ManualCheck(unittest.TestCase):
                 payload = confirmation(r, "web-trade", p["preview_token"])
                 self.assertEqual(call("POST", url, payload, headers)[0], 200)
                 self.assertTrue(call("POST", url, payload, headers)[1]["replayed"])
-                self.assertEqual(call("POST", "/api/forward/run", {}, headers)[0], 403)
+                self.assertEqual(call("POST", "/api/forward/run", {}, headers)[0], 404)
                 self.assertEqual(
                     call("GET", "/api/portfolio/manual?wallet=h2:ai")[0], 400
                 )

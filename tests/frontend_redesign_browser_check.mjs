@@ -37,10 +37,7 @@ await session(async page=>{
    }
    await page.eval('window.scrollTo(0,0)');await page.shot(out+'/'+size+'-'+name+'.png',size==='desktop');
   }
-  await page.go(base+'/legacy/paper?wallet=h2%3Aai');
-  assert.equal(await page.eval(`document.querySelector('#product-wallet').disabled`),true);
-  assert.equal(await page.eval(`new URLSearchParams(location.search).get('wallet')`),'h2:ai');
  }
  assert.deepEqual(blocked,[]);assert.deepEqual(page.console,[]);
- console.log('PASS: five areas, shared wallet links, visible analysis stages, buy/sell keyboard, independent Legacy context; desktop/phone; GET-only');
+ console.log('PASS: five areas, shared wallet links, visible analysis stages, buy/sell keyboard, multiasset context; desktop/phone; GET-only');
 });

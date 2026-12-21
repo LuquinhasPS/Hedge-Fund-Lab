@@ -129,11 +129,7 @@ await session(async page=>{
   assert.equal(await page.eval('document.querySelector("#pilot-demo").hidden'),false);
   await page.go(base+'/portfolio');
   assert.match(await page.eval('document.querySelector("h1").textContent'),/Propostas e demonstrações/);
-  await page.go(base+'/legacy');
-  assert.match(await page.eval('document.body.innerText'),/somente consulta/i);
-  await page.go(base+'/#audit');await page.go(base+'/#wallets');
-  await wait('location.pathname==="/legacy/paper"');
-  assert.equal(await page.eval('location.hash'),'#carteiras');
+  assert.equal(await page.eval('document.querySelectorAll(\'a[href^="/legacy"]\').length'),0);
   assert.deepEqual(blocked,[]);assert.deepEqual(page.console,[]);
   console.log('PASS: real creation/buy/partial sell/history/correction/error/reload/selection, desktop+phone+keyboard, no external traffic or other writes');
 });

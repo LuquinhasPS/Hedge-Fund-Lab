@@ -3,13 +3,6 @@
   const el=id=>document.getElementById(id),esc=v=>String(v??'N/D').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const money=v=>v==null?'N/D':Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),pct=v=>v==null?'N/D':(Number(v)*100).toLocaleString('pt-BR',{maximumFractionDigits:2})+'%',stamp=v=>v?new Date(v).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'}):'N/D',day=v=>v?v.slice(0,10).split('-').reverse().join('/'):'N/D';
   const pill=(state,text=state)=>`<span class="hfl-state" data-state="${esc(state)}">${esc(text)}</span>`,empty=text=>`<p class="hfl-empty">${esc(text)}</p>`;
-  function legacyRoute(){
-    const historical={readiness:'sala',wallets:'carteiras'}[location.hash.slice(1)];
-    if(historical)location.replace('/legacy/paper'+location.search+'#'+historical);
-    return Boolean(historical);
-  }
-  if(legacyRoute())return;
-  window.addEventListener('hashchange',legacyRoute);
   const data=x=>x?.available?x.data:null;
   // PAPER-02: presentation only. Every price, period, weight and base100 value
   // comes from the verified Python read model, never a second financial engine.

@@ -43,11 +43,11 @@ export async function run(base, out, shotsDir) {
     })()`);
 
     // 1. Every page: one global navigation, no legacy menus, correct area, no overflow.
-    const expected = { home: ["inicio", null], radar: ["mercado", "Radar de comitês"], portfolio: ["carteira", "Consulta demonstrativa"], paper: ["legacy", "Piloto PETR4"], h2: ["legacy", "Pesquisa H2"], logs: ["auditoria", "Logs técnicos"], legacy: ["legacy", "Acervo histórico"] };
+    const expected = { home: ["inicio", null], radar: ["agentes", null], portfolio: ["carteira", null], logs: ["auditoria", "Atividade e registros"] };
     for (const [vname, v] of Object.entries(VIEWPORTS)) {
       await page.viewport(v);
       for (const [name, route] of PAGES) {
-        await page.go(base + route, name === "home" ? 3500 : name === "legacy" ? 5000 : 2000);
+        await page.go(base + route, name === "home" ? 3500 : 2000);
         const s = await shell();
         if (vname === "desktop") {
           check(`nav:${name}:single_global_nav`, s.navs === 1 && s.legacyNavs === 0, s);
@@ -68,11 +68,6 @@ export async function run(base, out, shotsDir) {
 
     // 2. Hash routes, deep links, reload, history.
     await page.viewport(VIEWPORTS.desktop);
-    for (const [route, area, section] of [["/paper#agentes", "legacy", "Agentes H2"], ["/paper#supervisao", "legacy", "Decisões registradas"], ["/#audit", "auditoria", "Registros e processos"], ["/#wallets", "legacy", "Carteiras independentes"], ["/h2#provisional/audit", "legacy", "Pesquisa H2"], ["/portfolio#ai-proposal", "carteira", "Simulador demonstrativo"]]) {
-      await page.go(base + route);
-      const s = await shell();
-      check(`route:${route}`, s.area === area && s.section === section, s);
-    }
     await page.go(base + `/radar?run=${RUN}`, 2500);
     const deep = await page.eval(`({ search: location.search, select: document.getElementById('radar-run')?.value, carteira: document.querySelector('.hfl-primary a[data-area=carteira]').getAttribute('href') })`);
     check("deeplink:radar_run_kept", deep.search.includes(RUN) && deep.select === RUN, deep);
@@ -84,14 +79,6 @@ export async function run(base, out, shotsDir) {
     await page.go(base + `/portfolio?run=${RUN}`, 2500);
     const pdeep = await page.eval(`({ search: location.search, mercado: document.querySelector('.hfl-primary a[data-area=mercado]').getAttribute('href'), mode: !document.getElementById('workflow-mode') })`);
     check("deeplink:portfolio_run_kept", pdeep.search.includes(RUN) && pdeep.mercado.includes("run=" + RUN) && pdeep.mode === true, pdeep);
-    await page.go(base + "/paper#sala");
-    await page.click('.hfl-secondary a[href="/legacy/paper#carteiras"]');
-    await sleep(400);
-    const afterClick = await shell();
-    await page.eval("history.back()");
-    await sleep(600);
-    const afterBack = await shell();
-    check("history:hash_navigation_and_back", afterClick.section === "Carteiras independentes" && afterBack.section === "Decisões registradas", { afterClick: afterClick.section, afterBack: afterBack.section });
 
     // 3. Keyboard: skip link first, then the global navigation with a visible focus ring.
     await page.go(base + "/");
@@ -187,16 +174,11 @@ export async function run(base, out, shotsDir) {
     const paid = act.filter((a) => a[1] === "paid"), read = act.filter((a) => a[1] === "read");
     check("actions:paid_vs_read_distinct", paid.length && read.length && paid.every((a) => a[2].includes("¤")) && read.every((a) => !a[2].includes("¤")), act);
 
-    // 8. No control can enable the H2 Final Test.
-    await page.go(base + "/h2", 2500);
-    const ft = await page.eval(`[...document.querySelectorAll('button,a')].filter(e => /final test/i.test(e.textContent) && !e.disabled).map(e => e.textContent.trim())`);
-    check("h2:no_final_test_control", ft.length === 0, ft);
-
     // Evidence screenshots (after).
     for (const [vname, vp] of [["desktop", VIEWPORTS.desktop], ["phone", VIEWPORTS.phone]]) {
       await page.viewport(vp);
       for (const [name, route] of PAGES) {
-        await page.go(base + route, name === "home" ? 3500 : name === "legacy" ? 5000 : 2000);
+        await page.go(base + route, name === "home" ? 3500 : 2000);
         await shot(page, `${name}-${vname}`);
       }
     }

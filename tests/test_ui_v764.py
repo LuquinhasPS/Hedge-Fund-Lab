@@ -21,7 +21,7 @@ def test_monitoring_get_contract():
             d = json.load(response)
         assert (
             d["read_only"]
-            and len([w for w in d["wallets"] if w["id"].startswith("h2:")]) == 5
+            and all(w["id"].startswith("global:") for w in d["wallets"])
         )
         for suffix in (
             "?wallet=../../x",

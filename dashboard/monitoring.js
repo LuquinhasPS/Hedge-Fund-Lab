@@ -1,5 +1,5 @@
 'use strict';
-// Read-only presentation shared by Portfolio and H2. Financial values come from Python.
+// Read-only presentation for the portfolio. Financial values come from Python.
 (() => {
   const root = document.querySelector('#monitoring');
   if (!root) return;
@@ -12,7 +12,6 @@
   const details = (title, data) => `<details><summary>${esc(title)}</summary><pre>${esc(JSON.stringify(data,null,2))}</pre></details>`;
   const table = (headers, rows, empty) => rows.length ? `<div class="ds-table-wrap" tabindex="0" role="region" aria-label="${esc(headers[0])}"><table><thead><tr>${headers.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : `<p class="ds-empty">${esc(empty)}</p>`;
   let catalog, revision=0, decisionRevision=0, catalogRevision=0, curveChart, allocationChart, eventPage;
-  const paper=['/paper','/paper/','/paper.html','/legacy/paper','/legacy/paper/'].includes(location.pathname);
   if(el('monitor-demo'))el('monitor-demo').checked=new URLSearchParams(location.search).get('demo')==='1';
   function timeline(rows) {
     el('monitor-timeline').innerHTML=table(['Evento','Sessão','Data / hora','Status','Evidência'],rows.map(t=>[esc(t.kind),esc(t.session),stamp(t.at),esc(t.status),`<a href="${esc(t.evidence)}">Fonte</a>${t.sha256?`<small class="monitor-hash">${esc(t.sha256)}</small>`:''}`]),'Nenhum evento comprovado.');
@@ -65,14 +64,14 @@
   function render(d) {
     curveChart?.destroy(); curveChart=null; allocationChart?.destroy(); allocationChart=null;
     el('monitor-content').hidden=!d.available;
-    el('monitor-identity').innerHTML=`<span class="ds-badge">${d.classification==='H2_PAPER_LEDGER'?'Carteira paper H2 · registros persistentes':d.classification==='SYNTHETIC_TEST'?'DEMONSTRAÇÃO — DADOS SINTÉTICOS':'Gestor Global · carteira hipotética'}</span><h2>${esc(d.label)}</h2><p><a href="${esc(d.source)}">Consultar fonte persistida</a></p><p class="ds-alert">${esc(d.limitation)}</p>${details('Identidade e classificação',{identity:d.identity,id:d.id,classification:d.classification})}`;
+    el('monitor-identity').innerHTML=`<span class="ds-badge">${d.classification==='SYNTHETIC_TEST'?'DEMONSTRAÇÃO — DADOS SINTÉTICOS':'Gestor Global · carteira hipotética'}</span><h2>${esc(d.label)}</h2><p><a href="${esc(d.source)}">Consultar fonte persistida</a></p><p class="ds-alert">${esc(d.limitation)}</p>${details('Identidade e classificação',{identity:d.identity,id:d.id,classification:d.classification})}`;
     if (!d.available) return;
     const s=d.summary;
     const metrics=[['Capital inicial',money(s.initial_capital),'capital-alocado'],['Patrimônio verificável',money(s.equity),'patrimonio'],['Caixa disponível',money(s.cash),'caixa-disponivel'],['Caixa reservado',money(s.reserved),'caixa-reservado'],['Recebíveis',money(s.receivable),'recebivel'],['Valor investido',money(s.invested ?? (d.positions.length===0?0:null)),'capital-alocado'],['Exposição',pct(s.exposure),'exposicao'],['Posições',d.positions.length,'peso-atual'],['Resultado realizado',money(s.realized_pnl),'pnl-realizado'],['Resultado não realizado',money(s.unrealized_pnl),'pnl-nao-realizado'],['Custos acumulados',money(s.costs),'custos'],['Volatilidade',pct(s.volatility),'volatilidade'],['Giro da carteira',pct(s.turnover),'turnover'],['Resultado acumulado líquido de custos',money(s.pnl),'pnl-realizado'],['Drawdown',s.drawdown==null?'Histórico insuficiente':pct(s.drawdown),'drawdown']];
     const metric=([label,value,id])=>`<article class="ds-card"><span>${esc(label)} ${help(id)}</span><strong>${esc(value)}</strong></article>`;
     el('monitor-summary').innerHTML=metrics.filter((_,i)=>[1,2,6,7].includes(i)).map(metric).join('');
     el('monitor-secondary').innerHTML=metrics.filter((_,i)=>![1,2,6,7].includes(i)).map(metric).join('');
-    el('monitor-status').innerHTML=`<p><strong>Situação operacional:</strong> <code>${esc(d.operation_status)}</code> ${help('execucao-paper')}</p><p>Autorização: ${esc(d.authorization_status)}</p><p>Última marcação: <strong>${esc(d.mark?.session)}</strong> · ${money(d.mark?.close)} ${help('marcacao-mercado')}</p><p>${d.classification==='H2_PAPER_LEDGER'?'Preço ajustado local para marcação H2; não é cotação em tempo real. Preço de execução somente no histórico de operações.':'Marcas do snapshot: '+esc(d.mark?.source)+' · '+esc(d.mark?.basis)+'. Não são cotações em tempo real.'}</p><p>Interface atualizada em ${stamp(d.observed_at)}. Consultar não avança o pregão.</p>`;
+    el('monitor-status').innerHTML=`<p><strong>Situação operacional:</strong> <code>${esc(d.operation_status)}</code> ${help('execucao-paper')}</p><p>Autorização: ${esc(d.authorization_status)}</p><p>Última marcação: <strong>${esc(d.mark?.session)}</strong> · ${money(d.mark?.close)} ${help('marcacao-mercado')}</p><p>${'Marcas do snapshot: '+esc(d.mark?.source)+' · '+esc(d.mark?.basis)+'. Não são cotações em tempo real.'}</p><p>Interface atualizada em ${stamp(d.observed_at)}. Consultar não avança o pregão.</p>`;
     el('monitor-positions').innerHTML=table(['Ticker','Total','Disponível','Reservada','Em liquidação '+help('d-mais-2'),'Preço médio '+help('custo-medio'),'Última marca','Valor','Peso atual '+help('peso-atual'),'Não realizado','Realizado','Sessão / origem'],d.positions.map(p=>[esc(p.ticker),esc(p.quantity),esc(p.available),esc(p.reserved),esc(p.unsettled),money(p.average_cost),money(p.raw_mark),money(p.market_value),pct(p.weight),money(p.unrealized_pnl),money(p.realized_pnl),esc(d.mark?.session)+' / '+esc(d.classification)]),'Esta carteira ainda não possui posições registradas.');
     el('monitor-allocation').innerHTML=table(['Alocação atual · '+(d.persistent_execution?'ledger paper':'snapshot hipotético'),'Valor','Peso'],d.allocation.filter(p=>Number(p.value)>0).map(p=>[esc(p.asset),money(p.value),pct(p.weight)]),'Sem composição verificável.');
     const allocation=d.allocation.filter(p=>Number(p.value)>0);
@@ -128,11 +127,10 @@
     el('monitor-content').hidden=true;el('monitor-error').hidden=true;
     const next=await get('/api/portfolio/monitoring');
     if(version!==catalogRevision)return;catalog=next;
-    let list=catalog.wallets.filter(w=>paper?w.id.startsWith('h2:'):w.id.startsWith('global:'));
+    let list=catalog.wallets.filter(w=>w.id.startsWith('global:'));
     if(el('monitor-demo')?.checked){const demo=await get('/api/portfolio/ledger?demo=1');if(version!==catalogRevision)return;list=demo.wallets;}
     el('monitor-wallet').innerHTML=list.map(w=>`<option value="${esc(w.id)}">${esc(w.label)}</option>`).join('');
     const requested=new URLSearchParams(location.search).get('wallet');
-    if(!paper&&requested?.startsWith('h2:')){location.replace('/paper?'+new URLSearchParams({wallet:requested})+'#acompanhamento');return;}
     if(requested&&!list.some(w=>w.id===requested))throw Error('Carteira do link não encontrada nesta linha de pesquisa. Selecione uma carteira disponível.');
     if(requested)el('monitor-wallet').value=requested;
     if(!list.length){el('monitor-identity').textContent='Nenhuma carteira disponível nesta origem. Execução paper oficial desabilitada.';return;}

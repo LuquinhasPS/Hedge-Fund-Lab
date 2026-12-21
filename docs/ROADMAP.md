@@ -10,6 +10,13 @@ Ela define o destino do produto; este roadmap define a ordem para chegar lá.
 [Início](../INICIO.md) · [Estado atual](ESTADO_ATUAL.md) ·
 [Documentação e evidências](README.md)
 
+## Limpeza do fork antes da nova arquitetura
+
+- DP-16 revisada. O painel multiativos deixou de servir a experiência H2 e seus arquivos estáticos. O controle de sessão passou à plataforma.
+- DP-01 e APP-05. O gestor usa a vinculação de estratégias independente da demonstração. O manifesto continua verificando as fontes congeladas.
+- DP-31 e DP-37. Laboratório e replays permanecem. HFL_REPLAY_SOURCE indica uma raiz de origem opcional e HFL_REPLAY_V1_CACHE aponta para a pasta da campanha V1. Por padrão, usam este clone. As entradas e exportações ficam fora do Git.
+- Antes do merge, validar em cópia do volume as carteiras, as análises que dependem de hashes da implementação e a leitura das três exportações. Não retomar campanhas congeladas com fontes diferentes. A revisão c14cd6b preserva o acervo anterior.
+
 ## Objetivo e ponto de partida
 
 **17/12/2026 — Separação do material acadêmico (TCC-02/03).** A parte de

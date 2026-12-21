@@ -42,6 +42,7 @@ class TrialChecks(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.stack = ExitStack()
+        cls.addClassCleanup(cls.stack.close)
         q.offline(cls.stack)
         t.BASE.mkdir(parents=True, exist_ok=True)
         cls.container = Path(
@@ -51,7 +52,6 @@ class TrialChecks(unittest.TestCase):
         )
         cls.template = cls.container / "template"
         cls.initial = t.initialize(cls.template)
-        cls.addClassCleanup(cls.stack.close)
 
     def setUp(self):
         self.directory = Path(

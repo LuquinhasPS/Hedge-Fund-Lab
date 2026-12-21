@@ -509,7 +509,7 @@ class GlobalPMChecks(unittest.TestCase):
                             headers={
                                 "Origin": f"http://127.0.0.1:{httpd.server_address[1]}",
                                 "Content-Type": "application/json",
-                                "X-CSRF-Token": server.forward_jobs.JOBS.csrf,
+                                "X-CSRF-Token": server.platform_api.CSRF_TOKEN,
                             },
                         )
                         self.assertEqual(connection.getresponse().status, 404)
@@ -533,9 +533,9 @@ class GlobalPMChecks(unittest.TestCase):
         self.assertEqual(changed, [])
 
     def test_32_scientific_identity_and_v5_seals(self):
-        import run_h2_v6_forward as forward
-
-        sha, _ = forward.identity(clean=False)
+        from src.experiments.h2_evaluation_manifest import CANDIDATE, sha_file, verify_manifest
+        sha = sha_file(CANDIDATE)
+        verify_manifest(CANDIDATE, sha, clean=False)
         self.assertEqual(
             sha, "dc118ce9841df612d030f40e5993858eacc6d06e41eff173706fc3a72d3acb98"
         )

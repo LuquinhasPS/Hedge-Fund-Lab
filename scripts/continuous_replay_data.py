@@ -1,15 +1,15 @@
 """Collect only required missing market data into the continuous campaign root."""
 import json
+import os
 import shutil
-import sys
 from datetime import date, timedelta
 from pathlib import Path
 
 import replay_multiasset as r
-from pilot_paper import bind
+from strategy_binding import bind
 
 ROOT = r.PROJECT / "data/cache/continuous-replay/april-november-2026-flash"
-SOURCE = Path("C:/Users/LUCAS/Meu Canto/TCC/Hedge-Fund-Lab")
+SOURCE = Path(os.environ.get("HFL_REPLAY_SOURCE", r.PROJECT)).resolve()
 START = "2026-04-06"
 
 

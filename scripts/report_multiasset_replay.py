@@ -11,7 +11,7 @@ import sqlite3
 from hashlib import sha256
 
 import replay_multiasset as r
-from pilot_paper import bind
+from strategy_binding import bind
 
 
 def usage_of(item):

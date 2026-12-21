@@ -19,7 +19,7 @@ from pathlib import Path
 PROJECT = Path(__file__).resolve().parents[1]
 ROOT = PROJECT / "data/cache/continuous-replay/april-november-2026-flash"
 RUN_ROOT = ROOT / "qualified-v2"
-SOURCE = Path("C:/Users/LUCAS/Meu Canto/TCC/Hedge-Fund-Lab")
+SOURCE = Path(os.environ.get("HFL_REPLAY_SOURCE", PROJECT)).resolve()
 sys.path[:0] = [str(PROJECT), str(PROJECT / "scripts"), str(PROJECT / "dashboard")]
 
 # Keep the common core bound to this checkout before loading the current app book.
@@ -50,10 +50,10 @@ import replay_multiasset as r
 import wallet_manager_api as wm
 import auction_orders as orders
 import radar_analysis_api as analysis
-from pilot_paper import bind
-from continuous_replay_runtime import Budget, BudgetStop, RecoveryStop, Transport, recording_retry
+from strategy_binding import bind
+from continuous_replay_runtime import Budget, RecoveryStop, Transport, recording_retry
 from continuous_replay_dividends import install as install_dividends
-from src.experiments.h2_evaluation_production import JournalIntegrityError
+from src.agent_runtime import JournalIntegrityError
 rules = module("rule_portfolios")
 from src.backtesting.portfolio import EqualWeightPortfolio, MinVariancePortfolio
 import src.backtesting.portfolio as portfolio

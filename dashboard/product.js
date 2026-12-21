@@ -4,7 +4,7 @@
   const el=id=>document.getElementById(id), picker=el('product-wallet');
   if(!picker)return;
   const params=new URLSearchParams(location.search), route=location.pathname;
-  const historical=params.get('demo')==='1'||(route==='/'&&location.hash==='#audit')||/^\/(legacy(?:\/|$)|paper(?:\.html|\/|$)|h2(?:\.html|\/|$)|index\.html$|portfolio(?:\.html|\/|$)|laboratory(?:\/|$)|logs(?:\.html|\/|$))/.test(route);
+  const historical=params.get('demo')==='1'||(route==='/'&&location.hash==='#audit')||/^\/(portfolio(?:\.html|\/|$)|laboratory(?:\/|$)|logs(?:\.html|\/|$))/.test(route);
   const esc=v=>String(v??'Indisponível').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const money=v=>v==null?'Indisponível':Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
   const view={'/operations':'operations','/comparison':'comparison','/dividends':'dividends','/wallets/new':'create','/laboratory':'laboratory'}[route]||'wallet';

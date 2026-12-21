@@ -5,7 +5,7 @@ from datetime import timedelta
 
 import manual_portfolio_api as manual
 import market_base_api as base
-import pilot_observed_data as observed
+import observed_market_data as observed
 import platform_api as platform
 import radar_api
 
@@ -117,7 +117,7 @@ def get(query):
         ],
         "examples": list(radar.EXAMPLES),
         "selected": registry["selected"],
-        "csrf_token": platform.forward_jobs.JOBS.csrf,
+        "csrf_token": platform.CSRF_TOKEN,
         "history": [
             {
                 "run": entry["id"],

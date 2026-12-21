@@ -50,7 +50,7 @@ await session(async page=>{
     assert.equal(await page.eval(`document.activeElement.id`),'hfl-market-open');
   }
   mock=false;
-  for(const route of ['/market','/radar','/portfolio','/legacy','/legacy/paper']){
+  for(const route of ['/market','/radar','/portfolio','/laboratory','/comparison']){
     await page.go(base+route);
     assert.equal(await page.eval(`document.querySelectorAll('#hfl-market-open').length`),1,route);
     assert.equal(await page.eval(`document.documentElement.scrollWidth<=innerWidth+1`),true,route);

@@ -22,7 +22,7 @@ from src.agents.technical_analyst import AnalystEnsembleConfig, create_technical
 from src.agents.technical_evidence import (
     TechnicalEvidenceResponse, EvidenceRole, EVIDENCE_CODES, allowed_evidence_codes,
     canonical_features, evidence_user_prompt, validate_technical_evidence,
-    render_technical_evidence, technical_evidence_ui,
+    render_technical_evidence,
 )
 from src.agents.technical_prompt_v5 import TECHNICAL_SYSTEM_PROMPT_V5
 from src.experiments import treatment
@@ -205,11 +205,11 @@ def test_current_fact_derivation_accepts_existing_development_corpus():
     for snapshot in synthetic_states():
         allowed_evidence_codes(json.loads(scientific_payload(snapshot))["features"])
     base = Path(__file__).resolve().parents[2] / "docs/evidence"
-    paths = [*sorted((base / "h2_v5").glob("*/traces/*.jsonl")),
-             *sorted((base / "cal_a_v5").glob("run_*/runs/*/llm_calls.jsonl")),
-             *sorted((base / "sequential_dev_v5").glob("run_*/runs/*/llm_calls.jsonl"))]
+    paths = sorted((base / "h2_v5").glob("*/traces/*.jsonl"))
     assert paths
-    seen=set()
+    seen = set(Path(__file__).with_name("technical_features.jsonl").read_text(encoding="utf8").splitlines())
+    for line in seen:
+        allowed_evidence_codes(json.loads(line))
     for path in paths:
         for record in load_trace(path.read_bytes()):
             if record.request.stage != "technical_analyst":

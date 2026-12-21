@@ -8,7 +8,7 @@ window.HFL_GLOSSARY = Object.freeze({
     short: 'Soma dos custos registrados nas operações desta carteira.',
     long: 'Vem do ledger e da política de execução. Custos financeiros são diferentes do custo da API Gemini, informado em USD no histórico do gestor.',
     caution: 'Custo de API não deve ser descontado do patrimônio sem contrato financeiro específico.',
-    ref: 'dashboard/forward_api.py; scripts/multiasset_portfolio.py',
+    ref: 'scripts/multiasset_portfolio.py',
   },
   turnover: {
     term: 'Giro da carteira',
@@ -22,7 +22,7 @@ window.HFL_GLOSSARY = Object.freeze({
     short: 'Conferência determinística do plano pelo motor financeiro.',
     long: 'Verifica caixa, quantidades, custos e risco segundo o contrato. Uma projeção aprovada não altera o ledger.',
     caution: 'Verifique sempre a identidade, origem e sessão da carteira.',
-    ref: 'dashboard/monitoring_api.py; dashboard/forward_api.py; scripts/multiasset_portfolio.py',
+    ref: 'dashboard/monitoring_api.py; scripts/multiasset_portfolio.py',
   },
 
   'proposta-consultiva': {
@@ -30,7 +30,7 @@ window.HFL_GLOSSARY = Object.freeze({
     short: 'Intenção do gestor para a alocação da carteira.',
     long: 'Pode ser validada sem autorização financeira ou execução. A watchlist contém observações, não posições.',
     caution: 'Verifique sempre a identidade, origem e sessão da carteira.',
-    ref: 'dashboard/monitoring_api.py; dashboard/forward_api.py; scripts/multiasset_portfolio.py',
+    ref: 'dashboard/monitoring_api.py; scripts/multiasset_portfolio.py',
   },
 
   'historico-reconciliado': {
@@ -38,7 +38,7 @@ window.HFL_GLOSSARY = Object.freeze({
     short: 'Sessões cujo estado financeiro foi conferido pelo runner.',
     long: 'A tela só lê as sessões existentes. Pregões ausentes não são interpolados nem reconstruídos.',
     caution: 'Verifique sempre a identidade, origem e sessão da carteira.',
-    ref: 'dashboard/monitoring_api.py; dashboard/forward_api.py; scripts/multiasset_portfolio.py',
+    ref: 'dashboard/monitoring_api.py; scripts/multiasset_portfolio.py',
   },
 
   'execucao-paper': {
@@ -46,15 +46,15 @@ window.HFL_GLOSSARY = Object.freeze({
     short: 'Operação virtual registrada pelo simulador com preço e quantidade.',
     long: 'Exige um evento persistido rastreável. Recomendação, validação e aprovação não são execução.',
     caution: 'Verifique sempre a identidade, origem e sessão da carteira.',
-    ref: 'dashboard/monitoring_api.py; dashboard/forward_api.py; scripts/multiasset_portfolio.py',
+    ref: 'dashboard/monitoring_api.py; scripts/multiasset_portfolio.py',
   },
 
   'liquidacao': {
     term: 'Liquidação',
     short: 'Conclusão financeira de uma negociação.',
-    long: 'No motor multiativos, vendas geram recebíveis D+2. O ledger H2 não publica essa decomposição; não transferir regras entre fontes.',
+    long: 'No motor multiativos, vendas geram recebíveis D+2.',
     caution: 'Verifique sempre a identidade, origem e sessão da carteira.',
-    ref: 'dashboard/monitoring_api.py; dashboard/forward_api.py; scripts/multiasset_portfolio.py',
+    ref: 'dashboard/monitoring_api.py; scripts/multiasset_portfolio.py',
   },
 
   'pnl-nao-realizado': {
@@ -62,7 +62,7 @@ window.HFL_GLOSSARY = Object.freeze({
     short: 'Diferença entre valor marcado e custo contábil da posição ainda mantida.',
     long: 'Pode variar até a venda. Não é dinheiro recebido; o backend calcula quando há base contábil disponível.',
     caution: 'Verifique sempre a identidade, origem e sessão da carteira.',
-    ref: 'dashboard/monitoring_api.py; dashboard/forward_api.py; scripts/multiasset_portfolio.py',
+    ref: 'dashboard/monitoring_api.py; scripts/multiasset_portfolio.py',
   },
 
   'pnl-realizado': {
@@ -70,7 +70,7 @@ window.HFL_GLOSSARY = Object.freeze({
     short: 'Ganho ou perda contabilizado ao encerrar parte de uma posição.',
     long: 'Consulte a política de custos da fonte. Ausência de decomposição não significa resultado zero.',
     caution: 'Verifique sempre a identidade, origem e sessão da carteira.',
-    ref: 'dashboard/monitoring_api.py; dashboard/forward_api.py; scripts/multiasset_portfolio.py',
+    ref: 'dashboard/monitoring_api.py; scripts/multiasset_portfolio.py',
   },
 
   'peso-atual': {
@@ -78,23 +78,23 @@ window.HFL_GLOSSARY = Object.freeze({
     short: 'Participação registrada de um ativo no patrimônio.',
     long: 'Deriva da posição observada, nunca do peso-alvo. Em snapshots hipotéticos descreve apenas aquele snapshot.',
     caution: 'Verifique sempre a identidade, origem e sessão da carteira.',
-    ref: 'dashboard/monitoring_api.py; dashboard/forward_api.py; scripts/multiasset_portfolio.py',
+    ref: 'dashboard/monitoring_api.py; scripts/multiasset_portfolio.py',
   },
 
   'marcacao-mercado': {
     term: 'Marcação a mercado',
     short: 'Avaliação das posições pelo preço de uma sessão identificada.',
-    long: 'Não confirma compra nem substitui preço de execução. H2 usa preços ajustados; o snapshot Global PM conserva sua origem legada de marcas.',
+    long: 'Não confirma compra nem substitui preço de execução.',
     caution: 'Verifique sempre a identidade, origem e sessão da carteira.',
-    ref: 'dashboard/monitoring_api.py; dashboard/forward_api.py; scripts/multiasset_portfolio.py',
+    ref: 'dashboard/monitoring_api.py; scripts/multiasset_portfolio.py',
   },
 
   'custo-medio': {
     term: 'Custo médio',
     short: 'Custo contábil por unidade da posição.',
-    long: 'Vem do motor financeiro, incluindo a política de custos daquela carteira. Ausente no ledger H2 publicado.',
+    long: 'Vem do motor financeiro, incluindo a política de custos daquela carteira.',
     caution: 'Verifique sempre a identidade, origem e sessão da carteira.',
-    ref: 'dashboard/monitoring_api.py; dashboard/forward_api.py; scripts/multiasset_portfolio.py',
+    ref: 'dashboard/monitoring_api.py; scripts/multiasset_portfolio.py',
   },
 
   'capital-alocado': {
@@ -102,7 +102,7 @@ window.HFL_GLOSSARY = Object.freeze({
     short: 'Valor aplicado em posições, separado do capital inicial.',
     long: 'Capital inicial é o aporte de partida. Valor investido muda com as posições e suas marcas.',
     caution: 'Verifique sempre a identidade, origem e sessão da carteira.',
-    ref: 'dashboard/monitoring_api.py; dashboard/forward_api.py; scripts/multiasset_portfolio.py',
+    ref: 'dashboard/monitoring_api.py; scripts/multiasset_portfolio.py',
   },
 
   'patrimonio': {
@@ -110,7 +110,7 @@ window.HFL_GLOSSARY = Object.freeze({
     short: 'Valor da carteira na última marcação disponível.',
     long: 'Inclui caixa, posições marcadas e recebíveis, quando a fonte os contabiliza. Consultar a tela não atualiza preços.',
     caution: 'Verifique sempre a identidade, origem e sessão da carteira.',
-    ref: 'dashboard/monitoring_api.py; dashboard/forward_api.py; scripts/multiasset_portfolio.py',
+    ref: 'dashboard/monitoring_api.py; scripts/multiasset_portfolio.py',
   },
 
   sma50: {
@@ -190,7 +190,7 @@ window.HFL_GLOSSARY = Object.freeze({
     short: 'Retorno acima da taxa livre de risco por unidade de volatilidade.',
     long: 'Média dos retornos excedentes ÷ desvio-padrão × √252; a taxa anual é convertida para diária por rf/252.',
     example: 'Sharpe 1,0: cada unidade de volatilidade foi acompanhada de uma unidade de retorno excedente.',
-    caution: 'Instável em amostras curtas e indefinido sem variação (carteira em caixa). O código H2 retorna 0,0 por convenção nesse caso; a interface deve tratar como indefinido.',
+    caution: 'Instável em amostras curtas e indefinido sem variação (carteira em caixa).',
     ref: 'src/backtesting/metrics.py · sharpe_ratio',
   },
   correlacao: {
@@ -356,10 +356,10 @@ window.HFL_GLOSSARY = Object.freeze({
   'paper-trading': {
     term: 'Paper trading',
     short: 'Carteira virtual que acompanha preços reais sem enviar ordens.',
-    long: 'Na operação diária PETR4, decisões são gravadas antes da abertura e reconciliadas com os preços oficiais; nenhuma ordem chega a uma corretora.',
+    long: 'O simulador registra decisões e operações sem enviar ordens a uma corretora.',
     example: 'Cinco carteiras virtuais com o mesmo capital inicial.',
     caution: 'Resultados de paper trading não incluem todos os custos e limitações de execução reais.',
-    ref: 'docs/H2_V6_FORWARD_PAPER.md',
+    ref: 'scripts/paper_ledger.py',
   },
   backtesting: {
     term: 'Backtesting',

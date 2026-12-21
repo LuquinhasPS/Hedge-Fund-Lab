@@ -21,17 +21,8 @@ DASH = ROOT / "dashboard"
 RUN = "radar-2026-10-09-recovery-01"
 ROUTES = (
     "/",
-    "/index.html",
-    "/legacy",
-    "/legacy/",
     "/logs",
     "/logs.html",
-    "/h2",
-    "/h2/",
-    "/h2.html",
-    "/paper",
-    "/paper/",
-    "/paper.html",
     "/radar",
     "/radar/",
     "/radar.html",
@@ -171,7 +162,6 @@ class Server(unittest.TestCase):
             f"/portfolio?run={RUN}",
             "/radar?tickers=PETR4",
             "/portfolio?analysis=v7-" + "a" * 32,
-            "/paper#sala",
         ):
             with self.subTest(route=route):
                 self.assertEqual(self.get(route)[0], 200)
@@ -191,11 +181,8 @@ class Server(unittest.TestCase):
     def test_default_area_per_page(self):
         expected = {
             "/": "inicio",
-            "/radar": "mercado",
+            "/radar": "agentes",
             "/portfolio": "carteira",
-            "/paper": "legacy",
-            "/h2": "legacy",
-            "/legacy": "legacy",
             "/logs": "auditoria",
         }
         for route, area in expected.items():

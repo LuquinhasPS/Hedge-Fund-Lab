@@ -16,11 +16,11 @@ os documentos permanecem em `docs`, sem cópias paralelas.
 - [Documentação](docs/README.md): referências técnicas, evidências e histórico.
 - [Arquitetura](docs/ARQUITETURA.md): componentes e fronteiras atuais.
 
-**V7.6.5, fotografia documental de 13/10/2026:** ledger multiativos qualificado
-offline em SQLite temporário e dados sintéticos. O dashboard lê exportação
-verificada; a execução paper oficial multiativos está desabilitada.
-H2/PETR4 e Radar/Global PM são linhas independentes. A V1 do PM foi rejeitada;
-a V2 foi validada com 100% caixa e zero operações. Validação não prova retorno.
+
+A plataforma acompanha carteiras multiativos, decisões diárias, operações e
+simulações por regras. PETR4 continua disponível como ativo. A experiência
+isolada da Petrobras e os painéis históricos foram retirados. A revisão
+`c14cd6b` preserva a versão anterior para consulta.
 
 ## Abrir o dashboard local
 
@@ -37,19 +37,15 @@ Na home: **Criar carteira → selecionar → Registrar operação → Ver prévi
 Confirmar registro**. Para corrigir/anular, use **Corrigir**, informe o motivo e
 confirme a prévia. Cadastro e operações ficam no SQLite pessoal e sobrevivem ao
 reinício. Histórico anterior a D0 é permitido desde o início da carteira.
-Sem cotações integradas, patrimônio com posições e retornos ficam indisponíveis;
-preços/proventos/ciclo dos agentes seguem pendentes, conforme o roadmap.
 
 | Área | Caminho | Natureza |
 |---|---|---|
 | Carteiras e operações | `/` | Cadastro persistente, simulação manual/real externa, posições, histórico e correções |
+| Laboratório | `/laboratory` | Simulação por regras com pesos, período, custos e rebalanceamento |
+| Replays | `/laboratory/replay/` | Campanhas V1–V3 disponíveis com os pacotes locais em data/replays |
 | Demonstração sintética | `/?demo=1` | Ensaio separado, somente consulta |
 | Mercado/Radar | `/market`, `/radar` | Análise consultiva |
 | Gestor e demonstrações | `/portfolio` | Snapshot PM, histórico e demonstração opt-in |
-| Legacy | `/legacy` | Hub histórico somente consulta: etapa anterior e documentação do TCC |
-| Piloto PETR4 histórico | `/legacy/paper` (alias `/paper`) | Carteiras H2, decisões e pendências preservadas; ações web bloqueadas |
-| Pesquisa H2 histórica | `/legacy/h2` (alias `/h2`) | Avaliação, metodologia e evidências; Final Test bloqueado |
-| Backtests históricos | `/legacy/backtests` (alias `/index.html`) | Export de backtests históricos |
 
 Para operação, conferir contrato, estado e consentimentos da ação específica.
 O [runbook V7.3/V7.4](docs/HFL_OPERATIONS_RUNBOOK.md) é referência versionada;

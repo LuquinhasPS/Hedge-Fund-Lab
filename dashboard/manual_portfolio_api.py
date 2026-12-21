@@ -10,7 +10,7 @@ from decimal import Decimal
 from pathlib import Path
 
 import multiasset_portfolio as b
-from pilot_paper import bind
+from strategy_binding import bind
 from zoneinfo import ZoneInfo
 
 IDENTITY = "HFL-MANUAL-PORTFOLIO-V1"

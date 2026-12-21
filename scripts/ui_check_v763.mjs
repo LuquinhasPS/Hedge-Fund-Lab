@@ -19,14 +19,6 @@ try {
       if(['Network.loadingFailed','Network.loadingFinished','Network.responseReceived'].includes(msg.method))transfers.push({event:msg.method,...msg.params});
       if(msg.method!=='Fetch.requestPaused')return;
       const {requestId,request}=msg.params, u=new URL(request.url);
-      // ponytail: fulfill the 16 MB legacy export byte-for-byte to avoid local
-      // Chrome TCP resets; much larger exports need a dedicated static test server.
-      if(request.method==='GET' && u.origin===base && u.pathname==='/data.json') {
-        const bytes=fs.readFileSync(new URL('../dashboard/data.json',import.meta.url));
-        mocked.push({method:'GET',path:'/data.json',source:'LOCAL_UNALTERED_EXPORT',bytes:bytes.length});
-        page.send('Fetch.fulfillRequest',{requestId,responseCode:200,responseHeaders:[{name:'Content-Type',value:'application/json'}],body:bytes.toString('base64')});
-        return;
-      }
       const mock=fixture?.(u,request);
       if(mock) {
         mocked.push({method:request.method,path:u.pathname});
@@ -40,7 +32,7 @@ try {
     };
     const wait=async expression=>{
       for(let i=0;i<600;i++){if(await page.eval(`Boolean(${expression})`))return;await sleep(50);}
-      throw Error('wait_timeout: '+expression+'; '+JSON.stringify(await page.eval(`({url:location.href,error:document.querySelector('#error-message')?.textContent,loaded:typeof STATE==='undefined'?null:!!STATE.data})`))+'; network='+JSON.stringify(transfers.filter(t=>t.response?.url?.includes('/data.json')||t.event==='Network.loadingFailed'||t.encodedDataLength>1000000)));
+      throw Error('wait_timeout: '+expression+'; '+JSON.stringify(await page.eval(`({url:location.href,error:document.querySelector('#error-message')?.textContent,loaded:typeof STATE==='undefined'?null:!!STATE.data})`))+'; network='+JSON.stringify(transfers.filter(t=>t.event==='Network.loadingFailed'||t.encodedDataLength>1000000)));
     };
     const select=async(selector,value)=>{
       // Native select is focused and operated by keyboard; no script changes its value.
@@ -51,17 +43,7 @@ try {
     };
     const shot=async(name,full=true)=>{if(shots){if(full)await page.eval('window.scrollTo(0,0)');await page.shot(path.join(shots,name+'.png'),full);}};
     await page.viewport(VIEWPORTS.desktop);
-    // Verify the large static export before installing Fetch fixtures; no API URL
-    // can be reached in this read-only legacy segment.
-    await page.send('Network.setBlockedURLs',{urls:['*/api/*','*googleapis*','*generativelanguage*']});
     await page.send('Fetch.enable',{patterns:[{urlPattern:'*',requestStage:'Request'}]});
-    await page.go(base+'/legacy',5000);
-    await wait(`window.Chart && Chart.getChart('chart-portfolio-equity')`);
-    await check('legacy:charts_still_render',`Chart.getChart('chart-portfolio-equity').data.datasets.length>0`);
-    await page.click('button[data-tab=analise]');
-    await wait(`Chart.getChart('chart-rsi')`);
-    await check('legacy:indicator_charts_preserved',`Chart.getChart('chart-price').data.datasets.length>0 && Chart.getChart('chart-rsi').data.datasets.length>0 && Chart.getChart('chart-macd').data.datasets.length>0`);
-    await page.send('Network.setBlockedURLs',{urls:[]});
     await page.go(base+'/');
     await page.click('a[href^="/market"]');
     await wait(`document.querySelectorAll('#market-assets [data-asset]').length===5`);

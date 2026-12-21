@@ -16,7 +16,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests"), str(ROOT / "dashboard")]
 
-import pilot_observed_data as d  # noqa: E402
+import observed_market_data as d  # noqa: E402
 import qualify_pilot_paper as q  # noqa: E402
 from test_pilot_market_data import cotahist_line  # noqa: E402
 
@@ -331,7 +331,7 @@ class ObservedDataChecks(unittest.TestCase):
                     "-B",
                     "-c",
                     runner,
-                    str(ROOT / "scripts/pilot_observed_data.py"),
+                    str(ROOT / "scripts/observed_market_data.py"),
                     action,
                     "--root",
                     str(self.root),
@@ -385,7 +385,7 @@ class ObservedDataChecks(unittest.TestCase):
             sys,
             "argv",
             [
-                "pilot_observed_data.py",
+                "observed_market_data.py",
                 "import",
                 "--root",
                 str(self.root),
@@ -399,7 +399,7 @@ class ObservedDataChecks(unittest.TestCase):
         self.assertIn("BLOCKED", error.getvalue())
 
     def test_existing_exports_and_durable_trial_still_read_without_writes(self):
-        import pilot_api
+        import comparison_api
         import pilot_trial
 
         path = ROOT / "data/platform/pilot-demo.json"
@@ -409,7 +409,7 @@ class ObservedDataChecks(unittest.TestCase):
                 "Existing operator artifacts are not installed in this checkout"
             )
         before = path.read_bytes()
-        artifact, states = pilot_api.read_demo(path)
+        artifact, states = comparison_api.read_demo(path)
         self.assertEqual(artifact["classification"], d.SYNTHETIC)
         self.assertEqual(len(states), 2)
         database = trial / "ledger.sqlite3"

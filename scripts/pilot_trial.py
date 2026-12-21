@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "dashboard")]
 
-import pilot_api as api  # noqa: E402
+import comparison_api as api  # noqa: E402
 import qualify_pilot_paper as q  # noqa: E402
 
 p, b = q.pilot, q.b

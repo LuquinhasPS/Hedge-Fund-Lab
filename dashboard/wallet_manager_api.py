@@ -23,7 +23,7 @@ import manual_portfolio_api as manual
 import network_scope
 import radar_analysis_api as analysis
 import run_global_pm_v2 as global_cli
-from pilot_paper import bind
+from strategy_binding import bind
 from pydantic import BaseModel, ConfigDict, Field
 
 b, radar, runs = analysis.b, analysis.radar, analysis.runs
@@ -577,7 +577,7 @@ def get(query):
             [status(entry["id"], p.parent.name) for p in root.glob("*/context.json")],
             key=lambda s: s["context"]["created_at"],
         ),
-        "csrf_token": analysis.platform.forward_jobs.JOBS.csrf,
+        "csrf_token": analysis.platform.CSRF_TOKEN,
     }
 
 

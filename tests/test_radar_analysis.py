@@ -280,7 +280,7 @@ def test_http_creation_requires_origin_csrf_and_preserves_active_dispatch(lab):
             headers = {
                 "Content-Type": "application/json",
                 "Origin": f"http://127.0.0.1:{port}",
-                "X-CSRF-Token": server.forward_jobs.JOBS.csrf,
+                "X-CSRF-Token": server.platform_api.CSRF_TOKEN,
             }
             status, raw = call(headers)
             assert (

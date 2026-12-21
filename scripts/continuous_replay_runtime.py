@@ -7,7 +7,7 @@ from decimal import Decimal
 
 from src.agents.llm_client import ProviderTransportError, RetryingLLMClient
 from src.agents.llm_trace import RecordingLLMClient
-from src.experiments.h2_evaluation_production import JournalIntegrityError, _PENDING_CALL
+from src.agent_runtime import JournalIntegrityError, PENDING_CALL
 
 CAP = Decimal("34.78")
 MAX_ATTEMPTS = 2
@@ -106,7 +106,7 @@ class Transport:
         delegate = self.delegate
 
         def dispatch(method, url, headers, body):
-            slot, sequence = _PENDING_CALL.get()
+            slot, sequence = PENDING_CALL.get()
             attempt = self.bank.attempt_count(slot, sequence)
             key = f"{self.bank_name}/{slot}/{sequence}/{attempt}"
             bound = Decimal("0.159744") if self.bank_name.endswith("manager") else Decimal("0.110592")
@@ -136,7 +136,7 @@ class Transport:
             raise
 
     def _durable_transport(self, method, url, headers, body):
-        slot, sequence = _PENDING_CALL.get()
+        slot, sequence = PENDING_CALL.get()
         row = self.bank.row(slot, sequence)
         if row is not None and row[2] is not None:
             return row[2]

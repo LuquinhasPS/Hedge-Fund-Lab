@@ -99,7 +99,7 @@ def check(version="v1"):
                     assert request(route[:-1], **cross)[0] == 308
                     assert request(route + "calls.json", **cross)[0] == 403
                     assert request(route, **{"Sec-Fetch-Site": "cross-site"})[0] == 403
-                    post = {"Origin": f"http://127.0.0.1:{port}", "X-CSRF-Token": server.forward_jobs.JOBS.csrf}
+                    post = {"Origin": f"http://127.0.0.1:{port}", "X-CSRF-Token": server.platform_api.CSRF_TOKEN}
                     assert request(route, "POST", **post)[0] == 404
                     assert request(route + "calls.json", "POST", **post)[0] == 404
                     (exports / "index.html").unlink()

@@ -852,7 +852,7 @@ class IntegrationChecks(unittest.TestCase):
                     headers = {
                         "Origin": f"http://127.0.0.1:{port}",
                         "Content-Type": "application/json",
-                        "X-CSRF-Token": server.forward_jobs.JOBS.csrf,
+                        "X-CSRF-Token": server.platform_api.CSRF_TOKEN,
                     }
                     connection.request("POST", "/api/portfolio/execute", "{}", headers)
                     response = connection.getresponse()

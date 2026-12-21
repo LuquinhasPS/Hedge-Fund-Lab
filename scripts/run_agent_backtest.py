@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from scripts.generate_dashboard_data import read_ticker_from_db
+from scripts.market_reader import read_ticker_from_db
 from src.agents import (
     AnalystEnsembleConfig,
     FinalDecision,

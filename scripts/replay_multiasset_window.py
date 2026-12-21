@@ -11,7 +11,7 @@ from pathlib import Path
 
 import replay_multiasset as r
 import report_multiasset_replay as reports
-from pilot_paper import bind
+from strategy_binding import bind
 
 START, END = "2026-04-20", "2026-05-05"
 CAP = r.b.dec("34.78")

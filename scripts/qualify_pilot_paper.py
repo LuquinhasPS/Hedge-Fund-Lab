@@ -15,7 +15,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tests")]
 
-import pilot_paper as pilot  # noqa: E402
+import simulation_ledger as pilot  # noqa: E402
 from test_pilot_market_data import cotahist_line, write_fixture  # noqa: E402
 
 b, data = pilot.b, pilot.data

@@ -24,7 +24,7 @@ sys.path[:0] = [str(ROOT / "scripts"), str(ROOT)]
 with patch.object(
     socket.socket, "connect", side_effect=AssertionError("network forbidden")
 ):
-    import pilot_market_data as data
+    import market_dataset as data
 
 SESSIONS = ["2026-04-17", "2026-04-20", "2026-04-22", "2026-04-23", "2026-04-24"]
 SELECTED = SESSIONS[:3]

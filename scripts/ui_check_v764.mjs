@@ -22,11 +22,6 @@ try {
     const check=async(name,expr)=>{const ok=await page.eval(expr);results.push({name,ok:!!ok});assert.ok(ok,name);};
     const wait=async expr=>{for(let n=0;n<300;n++){if(await page.eval(`(()=>{try{return Boolean(${expr})}catch{return false}})()`))return;await sleep(100);}throw Error('wait_timeout: '+expr+' '+JSON.stringify(await page.eval(`({error:document.querySelector('#monitor-error')?.textContent,detail:document.querySelector('#decision-detail')?.textContent})`)));};
     const shot=async name=>{if(shots){await page.eval('window.scrollTo(0,0)');await page.shot(path.join(shots,name+'.png'),true);}};
-    const select=async value=>{
-      const i=await page.eval(`(()=>{let e=document.querySelector('#monitor-wallet');e.focus();return [...e.options].findIndex(o=>o.value===${JSON.stringify(value)})})()`);
-      assert.ok(i>=0);await page.key('Home');for(let n=0;n<i;n++)await page.key('ArrowDown');await page.key('Enter');
-      await wait(`document.querySelector('#monitoring').getAttribute('aria-busy')==='false' && location.search.includes(${JSON.stringify(encodeURIComponent(value))})`);
-    };
     await page.viewport(VIEWPORTS.desktop);
     await page.go(base+'/portfolio',3500);
     await wait(`!document.querySelector('#monitor-content').hidden`);
@@ -66,21 +61,8 @@ try {
     await shot('simulator-v5-v6');
     await page.go(base+'/portfolio#carteira-contabil');
     await check('deep_links:legacy_demo_alias',`!document.querySelector('#simulador').hidden && document.querySelector('.hfl-secondary [aria-current]').textContent==='Simulador demonstrativo'`);
-    await page.go(base+'/paper?wallet=h2%3Aai#acompanhamento');
-    await select('h2:ai');
-    await check('monitoring:selector_keeps_research_separate',`document.querySelector('#monitor-identity').textContent.includes('H2_PAPER_LEDGER') && document.querySelector('#monitor-status').textContent.includes('PENDENTE')`);
-    await check('monitoring:no_implied_fill',`document.querySelectorAll('#monitor-positions tbody tr').length===0 && document.querySelector('#monitor-trades').textContent.includes('Nenhuma compra ou venda')`);
-    await check('monitoring:missing_not_zero',`document.querySelector('#monitor-secondary').textContent.includes('Indisponível') && document.querySelector('#monitor-status').textContent.includes('2026-10-09')`);
-    await select('h2:h2_v6_supervised');
-    await check('monitoring:supervision_status_visible',`/AGUARDANDO_APROVACAO|EXPIRADA/.test(document.querySelector('#monitor-status').textContent) && document.querySelector('#monitor-last').textContent.includes('13/10/2026')`);
-    await check('monitoring:timeline_evidence',`document.querySelector('#monitor-timeline').textContent.includes('Fechamento reconciliado') && document.querySelector('#monitor-timeline a').href.includes('/api/forward/')`);
-    await shot('h2-operation-history');
-    await page.click('#monitor-refresh');await wait(`document.querySelector('#monitoring').getAttribute('aria-busy')==='false' && !document.querySelector('#monitor-content').hidden`);
-    await check('monitoring:refresh_no_financial_action',`document.querySelector('#monitor-status').textContent.includes('Nenhuma') || document.querySelector('#monitor-status').textContent.includes('Sem aprovação')`);
-    await page.go(base+'/paper?wallet=h2%3Aai#acompanhamento',3500);
+    await page.go(base+'/portfolio#visao-geral');
     await wait(`!document.querySelector('#monitor-content').hidden`);
-    await check('paper:h2_only_selector',`document.querySelectorAll('#monitor-wallet option').length===5 && [...document.querySelectorAll('#monitor-wallet option')].every(o=>o.value.startsWith('h2:'))`);
-    await shot('paper-h2-monitoring');
     await page.click('#monitor-summary [data-help="patrimonio"]');
     await check('help:open',`!document.querySelector('#ds-help-popover').hidden`);
     await page.key('Escape');
@@ -104,10 +86,11 @@ try {
     await check('errors:no_stale_financial_data',`document.querySelector('#monitor-content').hidden && document.querySelector('#monitor-error').getAttribute('role')==='alert'`);
     mock=null;await page.click('#monitor-refresh');await wait(`!document.querySelector('#monitor-content').hidden`);
     await check('errors:retry_reads_persisted_source',`document.querySelector('#monitor-error').hidden`);
-    const fixture=await (await fetch(base+'/api/portfolio/monitoring?wallet=h2%3Aai')).json();
+    const wallet=await page.eval("document.querySelector('#monitor-wallet').value");
+    const fixture=await (await fetch(base+'/api/portfolio/monitoring?wallet='+encodeURIComponent(wallet))).json();
     fixture.label='FIXTURE TEMPORÁRIA — execução registrada';
     fixture.positions=[{ticker:'PETR4',quantity:10,market_value:560,weight:0.0056,raw_mark:56}];
-    fixture.trades=[{session:'2026-10-13',ticker:'PETR4',type:'BUY',quantity:10,price:56,cost:1,settlement:'2026-10-15',source:'/api/forward/portfolios',status:'FIXTURE_EXECUTADA'}];
+    fixture.trades=[{session:'2026-10-13',ticker:'PETR4',type:'BUY',quantity:10,price:56,cost:1,settlement:'2026-10-15',source:'/api/portfolio/monitoring',status:'FIXTURE_EXECUTADA'}];
     fixture.curve=[{session:'2026-10-09',equity:100000},{session:'2026-10-14',equity:100009}];
     mock=u=>u.pathname==='/api/portfolio/monitoring'&&u.search?{body:fixture}:null;
     await page.click('#monitor-refresh');await wait(`document.querySelector('#monitor-identity').textContent.includes('FIXTURE TEMPORÁRIA')`);
