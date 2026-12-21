@@ -2,6 +2,8 @@
 
 [Plano do laboratório](README.md) · [Decisões DP-55 e DP-56](decisoes.md) · 21/12/2026
 
+[Modelo de resultados, métricas, replays e auditoria em discussão](resultados.md) · Q27
+
 ## DP-55 · O que o usuário poderá avaliar
 
 O usuário poderá salvar e reutilizar métricas, referências, critérios de classificação e painéis para carteiras, estratégias, experimentos, agentes e gestores. Cada análise deverá identificar o objeto e a versão avaliados, o período, a moeda, a frequência, a cobertura dos dados e as hipóteses de custos.

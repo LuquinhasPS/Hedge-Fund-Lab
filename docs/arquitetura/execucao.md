@@ -49,7 +49,7 @@ Os perfis são pontos de partida para comparar a mesma estratégia. Mostrar as h
 
 ### Motor contábil
 
-[Proposta de livro contábil, posições e saldos](carteiras.md) · Q26
+[Carteiras multiestratégia e livro de lançamentos](carteiras.md) · DP-79
 
 Registrar compras, vendas, reservas e liberações de caixa, liquidações pendentes, aportes, retiradas, custos, dividendos, JCP, desdobramentos e grupamentos. Apurar posição, preço médio e resultados realizados e não realizados. Distinguir caixa disponível, bloqueado e valores a liquidar.
 

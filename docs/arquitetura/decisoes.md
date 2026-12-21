@@ -47,6 +47,7 @@
 | DP-76 · 21/12/2026 | Lucas | Permitir [herança controlada de templates](componentes.md), atualização seletiva em lote, templates compostos, campos condicionais e otimizáveis, múltiplos usos, organização da biblioteca, bancada de testes e comparação de versões. Preservar ajustes locais e consumidores publicados. | Resolve Q23 e complementa DP-75 |
 | DP-77 · 21/12/2026 | Lucas | Adotar [compilação híbrida](modelo-fluxos.md), JSON versionado, layout independente e planos reutilizáveis. Incluir condições, paralelismo, reuniões configuráveis, repetições limitadas, variáveis por escopo, subfluxos aninhados e depuração por componente. | Resolve Q24 e detalha DP-67 |
 | DP-78 · 21/12/2026 | Lucas | Adotar [processamento híbrido dos experimentos](modelo-execucoes.md), lotes, cenários, repetições, checkpoints configuráveis, resultados parciais, reprocessamento com origem, quatro níveis de detalhe e retenção automática por classificação. | Resolve Q25 e complementa DP-68 |
+| DP-79 · 21/12/2026 | Lucas | Adotar [carteiras multiestratégia](carteiras.md), livro por partidas dobradas, saldos incrementais, conciliação automática, remuneração de caixa, perfis de simulação e atribuição por estratégia. Incluir carteiras manuais, simuladas, experimentais e de referência. | Resolve Q26 e detalha DP-51 e DP-52 |
 
 O aceite de uma direção de produto não autoriza novas despesas de IA, migrações de produção ou ordens reais. O histórico de [decisões anteriores](../DIRECAO_DO_PROJETO.md) continua disponível.
 
@@ -58,7 +59,7 @@ O aceite de uma direção de produto não autoriza novas despesas de IA, migraç
 | Q7 | Quais tecnologias e serviços serão adotados? | DP-61, DP-62 e DP-68 fixam ambiente, módulos e fila. Avaliar a [stack proposta](stack.md) e validar volumes e persistência |
 | Q8 | Como publicar estratégias e testar variações? | DP-64 define a personalização. Validar a persistência e a publicação das [variantes](estrategias.md) |
 | Q20 | Como organizar a Central de Dados e consultar revisões históricas? | Validar o [modelo de dados](modelo-dados.md), o corte temporal e a precedência das políticas da DP-73 |
-| Q26 | Como registrar e reconciliar carteiras simuladas? | Avaliar [livro de lançamentos, saldos incrementais e fechamentos](carteiras.md) com uma simulação determinística |
+| Q27 | Como explicar os resultados e reconciliar contribuições por estratégia? | Validar [atribuição, comparação, replay e auditoria](resultados.md) com operações compartilhadas e perfis de retenção |
 
 ## Como registrar a próxima decisão
 

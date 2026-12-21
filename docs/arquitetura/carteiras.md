@@ -1,16 +1,26 @@
 # Carteiras simuladas e contabilidade por eventos
 
-[Plano](README.md) · [Execução e mercados](execucao.md) · [Central](modelo-execucoes.md) · [Q26](decisoes.md) · Proposta para discussão
+[Plano](README.md) · [Execução e mercados](execucao.md) · [Central](modelo-execucoes.md) · [DP-79](decisoes.md) · Escopo aprovado e modelo relacional proposto
 
-## Decisão a tomar
+## Livro contábil e saldos incrementais
 
 Usar um livro de lançamentos imutáveis em partidas dobradas e manter saldos e posições atualizados para consulta rápida. Uma operação confirmada gera lançamentos cujo total de débitos e créditos se equilibra por moeda. Quantidades são controladas por instrumento. O livro explica as mudanças e permite conferir os saldos. A interface lê o resumo atualizado. O exemplo usa uma convenção de simulação, sem pretensão de apuração fiscal.
+
+## Carteiras e vínculos aprovados
+
+- Oferecer carteiras manuais, simuladas com acompanhamento, experimentais isoladas e de referência. Registrar aportes e retiradas separadamente do desempenho. Manter conciliação automática entre livro, posições e fechamentos.
+- Vincular várias estratégias simultaneamente, com versão, vigência, parcela de capital, universo, frequência, limites de exposição, risco e orçamento de IA por estratégia. Preservar a reserva global de caixa. Consolidar propostas e aplicar o risco da carteira antes de gerar ordens. Manter histórico dos vínculos e atribuir o resultado por estratégia.
+- Distinguir caixa disponível e reservado, créditos, obrigações e proventos a receber. Configurar quais saldos rendem, com opção de não remunerar, taxa fixa, percentual de referência ou série personalizada. O saldo remunerado pode ser parte do disponível. Evitar somá-lo duas vezes.
+- Permitir perfis de execução personalizados, reutilizáveis e versionados a partir dos [perfis de referência](execucao.md). Fixar preços, custos, liquidação, deslizamento, liquidez, validade e preenchimento parcial conforme a cobertura dos dados.
+
+A fórmula de divisão de execuções compartilhadas segue em [discussão sobre resultados e auditoria](resultados.md). A otimização automática da distribuição entre estratégias fica para avaliação futura.
 
 ## Modelo mínimo proposto
 
 | Registro | Responsabilidade |
 |---|---|
-| `portfolios` e `portfolio_bindings` | Carteira, workspace, moeda base e versão de estratégia com vigência. Uma carteira acompanhada continua entre ciclos. Cada repetição de backtest recebe estado isolado |
+| `portfolios` e `portfolio_bindings` | Carteira, workspace, moeda base e múltiplas versões de estratégias com vigência e parcela de capital. Uma carteira acompanhada continua entre ciclos. Cada repetição de backtest recebe estado isolado |
+| `execution_profiles` e `execution_profile_versions` | Perfis reutilizáveis e hipóteses de simulação fixadas por execução |
 | `orders` e `fills` | Ordem simulada e suas execuções parciais, com quantidade, preço, instante, custos e origem na decisão |
 | `cash_reservations` e `settlements` | Reservas por ordem, liberações e valores a pagar ou receber por vencimento |
 | `journal_entries` e `journal_lines` | Evento, chave única de origem, data de efeito, data de registro, referência de estorno, conta, moeda, valor e instrumento quando aplicável |
