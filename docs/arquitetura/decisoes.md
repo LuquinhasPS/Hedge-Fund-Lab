@@ -21,6 +21,8 @@
 | DP-50 · 21/12/2026 | Lucas | Criar uma [biblioteca de gestores](gestores.md) versionados e reutilizáveis. Permitir múltiplos gestores, oito métodos de alocação, três formatos de proposta, limites, rebalanceamento e políticas para pareceres parciais. Isso permite dividir o patrimônio ou consolidar propostas. | Resolve Q8 quanto às políticas configuráveis. Complementa DP-40 e mantém a orquestração no nível 3 conforme DP-43 |
 | DP-51 · 21/12/2026 | Lucas | Separar [consolidação, compilação, risco, simulação e contabilidade](execucao.md). Permitir políticas de consolidação, biblioteca de compiladores e perfis de execução configuráveis para comparar o efeito das condições simuladas. | Resolve Q9 no nível de produto. Complementa DP-42 e DP-50 |
 | DP-52 · 21/12/2026 | Lucas | Projetar a [arquitetura multiativos](execucao.md) desde o início e implementar primeiro ações da B3. Separar convenções de mercado para viabilizar novas classes sem duplicar o motor. | Amplia o plano da DP-38. Sem alteração na operação atual |
+| DP-53 · 21/12/2026 | Lucas | Criar a [Central de Dados](dados.md) com cadastro multiativos, universos estáticos, dinâmicos e indexados, múltiplas fontes, importação de séries próprias, indicadores parametrizáveis e processamento incremental. Começar com dados diários de ações da B3 e agregações semanais e mensais. | Resolve o escopo de produto de Q10. Complementa DP-52 |
+| DP-54 · 21/12/2026 | Lucas | Permitir criar e reutilizar [indicadores por expressões matemáticas e lógicas](dados.md) no nível 2. Usar funções e operadores controlados para ampliar a personalização sem exigir programação. | Detalha DP-39. Mantém funções programadas pelo usuário no nível 4 |
 
 O aceite de uma direção de produto não autoriza novas despesas de IA, migrações de produção ou ordens reais. O histórico de [decisões anteriores](../DIRECAO_DO_PROJETO.md) continua disponível.
 
@@ -32,7 +34,7 @@ O aceite de uma direção de produto não autoriza novas despesas de IA, migraç
 | Q5 | Que dados uma estratégia compartilhada leva consigo? | Compartilhar uma cópia da configuração sem carteira, segredo, histórico de uso ou autorização de execução |
 | Q6 | Como mover as estratégias atuais para o motor novo? | Começar por uma regra determinística e comparar por pregão. Mapear as versões multiagentes depois |
 | Q7 | Quais tecnologias e serviços serão adotados? | Avaliar Python modular, PostgreSQL e trabalho assíncrono após definir os contratos. Justificar dependências com uma necessidade medida |
-| Q10 | Quais dados e indicadores sustentam cada modelo de execução? | Definir universo por data, fontes, granularidade, preços brutos e ajustados, eventos e lacunas. Começar pelas ações da B3 e explicitar as limitações de cada série |
+| Q11 | Como avaliar e comparar estratégias, carteiras e experimentos? | Discutir métricas de retorno, risco, custos, benchmarks, aportes e cobertura. Definir como classificar resultados sem esconder as diferenças de período e de condições |
 
 ## Como registrar a próxima decisão
 

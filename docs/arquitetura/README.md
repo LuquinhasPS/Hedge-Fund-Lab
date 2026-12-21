@@ -18,6 +18,7 @@ A pergunta central do laboratório é **o que mudou no resultado quando alterei 
 | Como personalizar e reutilizar agentes, inclusive sua memória | [Biblioteca de agentes](agentes.md) |
 | Como configurar um ou vários gestores | [Biblioteca de gestores](gestores.md) |
 | Como consolidar, compilar e simular ordens em diferentes mercados | [Execução e arquitetura multiativos](execucao.md) |
+| Como selecionar ativos, importar séries e criar indicadores | [Central de Dados](dados.md) |
 | Como as partes da plataforma se relacionam | [Modelo de domínio e arquitetura](arquitetura.md) |
 | Como usar uma chave própria e adicionar provedores | [Integrações de IA](provedores.md) |
 | O que já foi decidido e o que falta resolver | [Registro de decisões](decisoes.md) |
@@ -27,7 +28,7 @@ A pergunta central do laboratório é **o que mudou no resultado quando alterei 
 | Nível | O que a pessoa consegue fazer | Lugar no plano |
 |---|---|---|
 | 1 · Parâmetros | Ajustar pesos, janelas, critérios de consenso, limites de exposição e regras de compra e venda | Etapa interna |
-| 2 · Composição | Escolher e configurar componentes, agentes e regras dentro de uma estrutura já definida | Etapa interna |
+| 2 · Composição | Configurar componentes, agentes e regras em uma estrutura definida. Criar indicadores por expressões | Etapa interna |
 | 3 · Fluxo de decisão | Organizar etapas, conexões e circulação de pareceres no editor visual, inclusive para representar o fluxo do TCC | Obrigatório antes do lançamento |
 | 4 · Programação | Escrever indicadores e estratégias próprios em ambiente isolado | Planejado para depois. Linguagem e modelo de execução em aberto |
 
@@ -35,7 +36,7 @@ Criar uma estratégia por texto é uma forma de preencher o mesmo modelo. Por ex
 
 ## Ordem de trabalho
 
-1. **Agora** — fechar o primeiro experimento, seus requisitos e as regras de composição. A [DP-43](decisoes.md) delimita a composição. Reservar a organização dos fluxos para o nível 3. A [DP-44](consenso.md) define a personalização do consenso. A [DP-45](experimento.md) prevê reprocessamento seletivo por agente. As DP-46 a DP-48 definem experimentos, modos e custos. A [DP-49](agentes.md) define a biblioteca de agentes. A [DP-50](gestores.md) define a biblioteca de gestores. As [DP-51 e DP-52](execucao.md) estabelecem o processo de execução e a arquitetura multiativos, começando por ações da B3. Próxima discussão sugerida sobre [dados e indicadores em Q10](decisoes.md).
+1. **Agora** — fechar o primeiro experimento, seus requisitos e as regras de composição. A [DP-43](decisoes.md) delimita a composição. Reservar a organização dos fluxos para o nível 3. A [DP-44](consenso.md) define a personalização do consenso. A [DP-45](experimento.md) prevê reprocessamento seletivo por agente. As DP-46 a DP-48 definem experimentos, modos e custos. A [DP-49](agentes.md) define a biblioteca de agentes. A [DP-50](gestores.md) define a biblioteca de gestores. As [DP-51 e DP-52](execucao.md) estabelecem o processo de execução e a arquitetura multiativos, começando por ações da B3. As [DP-53 e DP-54](dados.md) definem a Central de Dados e os indicadores por expressões. Próxima discussão sugerida sobre [métricas e comparação em Q11](decisoes.md).
 2. **Desenho técnico** — detalhar domínio, permissões, limites de custo, sequência de execução e histórico. Depois desenhar o banco, os contratos de API e a migração.
 3. **Validação interna** — provar os níveis 1 e 2 em uma estrutura fixa de teste, inicialmente com dados controlados e respostas simuladas. Integrar o Gemini com credenciais individuais se a proposta for aprovada.
 4. **Acompanhamento** — vincular versões a carteiras, agendar ciclos e disponibilizar resultados persistidos. Preservar a consulta de replays. Planejar a interface depois de validar o motor.

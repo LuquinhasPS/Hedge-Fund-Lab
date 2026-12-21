@@ -10,7 +10,7 @@ Ela define o destino do produto; este roadmap define a ordem para chegar lá.
 [Início](../INICIO.md) · [Estado atual](ESTADO_ATUAL.md) ·
 [Documentação e evidências](README.md)
 
-## Próxima versão do fork · DP-38 a DP-52
+## Próxima versão do fork · DP-38 a DP-54
 
 O [plano de produto e arquitetura](arquitetura/README.md) concentra o trabalho
 novo. O [motor de estratégias](arquitetura/motor.md) descreve as composições
@@ -25,7 +25,8 @@ A DP-48 define [orçamentos, políticas de consumo e retomada](arquitetura/custo
 A DP-49 define a [biblioteca de agentes](arquitetura/agentes.md), com memória e reutilização entre estratégias.
 A DP-50 define a [biblioteca de gestores](arquitetura/gestores.md) e as políticas para pareceres parciais.
 As DP-51 e DP-52 definem a [execução simulada e a arquitetura multiativos](arquitetura/execucao.md).
-Começar pelas ações da B3. Discutir [Q10](arquitetura/decisoes.md), sobre dados de mercado e indicadores.
+As DP-53 e DP-54 definem a [Central de Dados](arquitetura/dados.md) e os indicadores por expressões no nível 2.
+Começar pelas ações da B3. Discutir [Q11](arquitetura/decisoes.md), sobre métricas e comparação de desempenho.
 Depois, validar o [primeiro experimento](arquitetura/experimento.md) e desenhar
 os contratos, o banco e a migração. Chaves por usuário estão em avaliação.
 

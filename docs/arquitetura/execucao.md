@@ -68,6 +68,6 @@ No código atual, [rule_portfolios.py](../../dashboard/rule_portfolios.py) usa B
 
 FIIs, ETFs, ações internacionais, criptoativos, renda fixa, futuros e opções são candidatos à expansão, sem ordem de entrega definida. Vendas a descoberto e alavancagem são capacidades adicionais sujeitas a regras próprias. Não presumir suporte ao incluir um ativo no catálogo.
 
-## Próxima discussão sugerida
+## Dados necessários para a simulação
 
-[Q10 · Dados de mercado e indicadores](decisoes.md). Definir universo por data, fontes, granularidade, preços brutos e ajustados, eventos corporativos e tratamento de lacunas. Essas escolhas determinam quais simulações poderão ser oferecidas com dados suficientes.
+A [Central de Dados](dados.md) descreve universos por data, fontes, granularidade, preços brutos e ajustados, eventos corporativos e tratamento de lacunas. Essas escolhas determinam quais simulações poderão ser oferecidas com dados suficientes.
