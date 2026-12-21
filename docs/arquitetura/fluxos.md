@@ -38,7 +38,7 @@ O diagrama ilustra um caminho possível. Uma estratégia matemática pode chegar
 
 ## Validações obrigatórias
 
-- **Compatibilidade.** Declarar tipos de entrada e saída, quantidade de entradas e campos obrigatórios. Uma série numérica pode alimentar um analista. Para ligar essa série a um consenso que espera pareceres, o editor deve indicar qual informação falta.
+- **Compatibilidade.** Aplicar os [contratos extensíveis da DP-65](contratos.md) também às referências em expressões. Declarar tipos de entrada e saída, quantidade de entradas e campos obrigatórios. Uma série numérica pode alimentar um analista. Para ligar essa série a um consenso que espera pareceres, o editor deve indicar qual informação falta.
 - **Integridade do fluxo.** Identificar nós desconectados, dependências ausentes, ramos sem saída e ciclos sem condição de parada. Uma reunião de ramos deve distinguir uma resposta ausente de um caminho ignorado por condição.
 - **Limites de execução.** Exigir limites de rodadas, tempo e orçamento para debates e repetições. Aplicar as [políticas de custos](custos.md) também aos subfluxos, às tentativas adicionais e aos testes que usem inferência.
 - **Segurança e dados.** Verificar permissões, isolamento da memória e disponibilidade dos dados no instante simulado. Proteger credenciais e dados privados ao exibir entradas, saídas e diagnósticos.

@@ -49,7 +49,9 @@ flowchart TD
 
 As setas apresentam alternativas. Uma execução percorre apenas o caminho selecionado na versão. Para um experimento de comparação, cada versão recebe um contexto isolado.
 
-## Contratos mínimos propostos
+## Contratos extensíveis · DP-65
+
+Os [contratos dos componentes](contratos.md) permitem usar saídas compatíveis como variáveis. A tabela propõe os campos básicos de cada etapa.
 
 | Entrada ou saída | O que precisa informar | Responsabilidade |
 |---|---|---|

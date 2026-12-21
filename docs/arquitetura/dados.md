@@ -51,6 +51,8 @@ Persistir resultados compartilháveis. Dez agentes autorizados que pedem a mesma
 
 O usuário pode combinar séries, operadores aritméticos, comparações, lógica e funções de um catálogo controlado. Pode salvar, nomear, versionar e reutilizar a expressão em filtros de universo, regras de risco, gestores, agentes e estratégias. O nível 3 organiza os fluxos. A implementação de funções próprias em código pertence ao nível 4.
 
+A [DP-65](contratos.md) permite usar campos de saída de componentes anteriores como variáveis nas expressões, respeitando o tipo, a unidade e as etapas disponíveis.
+
 **Exemplo numérico.** Distância percentual entre o fechamento e a média móvel de 50 pregões.
 
 ```text
