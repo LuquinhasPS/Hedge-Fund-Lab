@@ -26,6 +26,20 @@ Os números são exemplos. Manter os mesmos ativos, pregões, dados, capital ini
 
 O [teste dos quatro caminhos do motor](motor.md) complementa este experimento e cobre também regras sem IA, agente único e pareceres diretos ao gestor.
 
+## DP-45 · Reprocessamento seletivo por agente
+
+**Decisão de produto.** Ao repetir um experimento, o usuário poderá escolher quais agentes devem emitir novos pareceres. Os pareceres dos demais poderão ser reutilizados quando as entradas continuarem compatíveis. Essa escolha pertence à execução do experimento e preserva as conexões da estratégia.
+
+**Exemplo.** Lucas altera apenas o prompt do analista de volatilidade em uma estratégia com nove agentes. No primeiro pregão, os outros oito recebem as mesmas entradas da execução de referência. O motor reaproveita seus pareceres e recalcula o consenso. Se o novo resultado mudar uma operação, o saldo do dia seguinte pode mudar também. Nesse caso, o analista que consulta o caixa pode precisar de nova chamada, enquanto um analista que só consulta preços ainda pode usar o parecer anterior.
+
+### Comportamento proposto para validação
+
+1. Escolher uma execução de referência acessível ao usuário e criar uma nova execução vinculada a ela. Preservar a original. Se o prompt mudar, registrar a nova versão.
+2. Conferir a compatibilidade por agente e por chamada. Comparar modelo, parâmetros, prompt efetivo, dados disponíveis no instante da decisão e entradas recebidas de outras etapas. Se faltar evidência para a comparação, marcar a resposta como incompatível.
+3. Separar na prévia os agentes selecionados, as respostas reutilizáveis e as chamadas adicionais previstas. Indicar o que dependerá do resultado dos próximos pregões.
+4. Reavaliar as etapas afetadas e respeitar a autorização de gastos. Se uma chamada adicional ficar fora da autorização, a proposta é pausar antes de consumir a API e explicar o motivo. A política final permanece em [Q4](decisoes.md).
+5. No replay, distinguir parecer novo de parecer reutilizado, identificar a origem e mostrar o motivo de cada recálculo. Uma repetição parcial não equivale a uma amostra inteiramente nova.
+
 ## Como saber se funciona
 
 | Dado um cenário | Resultado esperado |
@@ -33,6 +47,8 @@ O [teste dos quatro caminhos do motor](motor.md) complementa este experimento e 
 | Um usuário exige seis votos de cinco agentes | O laboratório explica a incompatibilidade antes de chamar um provedor |
 | Uma compra aumenta a exposição além do limite | O motor registra a restrição aplicada e o efeito sobre a ordem. A regra de reduzir ou rejeitar ainda precisa ser decidida |
 | Uma regra determinística roda com os mesmos dados e versões | Operações e saldos coincidem. A execução dispensa chave de IA |
+| Um agente é selecionado e os outros oito recebem entradas idênticas | Só o selecionado gera nova inferência entre os nove analistas. O consenso usa o novo parecer e a execução original permanece intacta |
+| O caixa muda no pregão seguinte | Uma resposta que dependia do saldo anterior perde a validade. A mudança de caixa por si só não invalida pareceres baseados apenas em preços |
 | Uma repetição exige novas inferências | Uma resposta antiga não conta como nova amostra. O consumo real fica ligado à execução |
 | O usuário abre um replay ou atualiza a tela | A consulta usa resultados existentes, sem gerar inferências ou operações |
 | A versão B é editada depois do experimento | O resultado antigo permanece ligado à configuração original |

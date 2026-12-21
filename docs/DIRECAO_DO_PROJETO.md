@@ -15,7 +15,8 @@ consenso, mantendo os controles obrigatórios de risco e execução. A DP-41
 permite criar e combinar [regras de risco](arquitetura/risco.md) no nível 2. A DP-42 permite
 configurar a resolução de conflitos e o reenquadramento por regra. A DP-43 reserva a
 organização do fluxo de decisão ao nível 3, obrigatório antes do lançamento.
-A DP-44 permite configurar [vários consensos](arquitetura/consenso.md) em uma mesma estratégia. Ver o
+A DP-44 permite configurar [vários consensos](arquitetura/consenso.md) em uma mesma estratégia.
+A DP-45 prevê [escolher quais agentes reprocessar](arquitetura/experimento.md) ao repetir um experimento. Ver o
 [desenho proposto do motor](arquitetura/motor.md). O [plano de produto e arquitetura](arquitetura/README.md) organiza
 essa etapa. O [registro de decisões](arquitetura/decisoes.md) preserva as
 escolhas e perguntas abertas. As seções abaixo documentam a direção anterior

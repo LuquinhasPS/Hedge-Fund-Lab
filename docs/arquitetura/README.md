@@ -31,7 +31,7 @@ Criar uma estratégia por texto é uma forma de preencher o mesmo modelo. Por ex
 
 ## Ordem de trabalho
 
-1. **Agora** — fechar o primeiro experimento, seus requisitos e as regras de composição. A [DP-43](decisoes.md) delimita a composição. Reservar a organização dos fluxos para o nível 3. A [DP-44](consenso.md) define a personalização do consenso. Próxima discussão sugerida em [Q4](decisoes.md), sobre repetições e custos de experimentos.
+1. **Agora** — fechar o primeiro experimento, seus requisitos e as regras de composição. A [DP-43](decisoes.md) delimita a composição. Reservar a organização dos fluxos para o nível 3. A [DP-44](consenso.md) define a personalização do consenso. A [DP-45](experimento.md) prevê reprocessamento seletivo por agente. Definir em [Q4](decisoes.md) os modos de execução e a autorização de custos adicionais.
 2. **Desenho técnico** — detalhar domínio, permissões, limites de custo, sequência de execução e histórico. Depois desenhar o banco, os contratos de API e a migração.
 3. **Validação interna** — provar os níveis 1 e 2 em uma estrutura fixa de teste, inicialmente com dados controlados e respostas simuladas. Integrar o Gemini com credenciais individuais se a proposta for aprovada.
 4. **Acompanhamento** — vincular versões a carteiras, agendar ciclos e disponibilizar resultados persistidos. Preservar a consulta de replays. Planejar a interface depois de validar o motor.
