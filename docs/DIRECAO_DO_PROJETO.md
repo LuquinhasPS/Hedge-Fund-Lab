@@ -29,7 +29,7 @@ A DP-57 inclui o [editor de fluxo livre](arquitetura/fluxos.md) já no lançamen
 obrigatórias, subfluxos reutilizáveis, depuração visual e criação por prompt.
 A DP-58 inclui [workspaces colaborativos](arquitetura/workspaces.md) no lançamento,
 com perfis, compartilhamento por recurso, isolamento e auditoria. A DP-59 define a
-[Central de Conexões](arquitetura/provedores.md), com Gemini no lançamento e modelos locais previstos para depois. Ver o
+[Central de Conexões](arquitetura/provedores.md), com Gemini no lançamento e modelos locais previstos para depois. A DP-60 define a reconstrução web do zero, com desenvolvimento local e publicação da nova versão adiada até estar pronta. Ver o
 [desenho proposto do motor](arquitetura/motor.md). O [plano de produto e arquitetura](arquitetura/README.md) organiza
 essa etapa. O [registro de decisões](arquitetura/decisoes.md) preserva as
 escolhas e perguntas abertas. As seções abaixo documentam a direção anterior

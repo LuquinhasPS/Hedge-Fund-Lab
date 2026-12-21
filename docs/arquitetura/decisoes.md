@@ -28,6 +28,7 @@
 | DP-57 · 21/12/2026 | Lucas | Entregar [fluxo livre no nível 3](fluxos.md) já no lançamento, com entradas e saídas tipadas, validações obrigatórias, subfluxos reutilizáveis, depuração visual e criação e edição por prompt. Permitir que o usuário organize as decisões mantendo os controles de risco, segurança e integridade financeira. | Resolve Q12 e detalha DP-43. A programação de componentes próprios permanece no nível 4 |
 | DP-58 · 21/12/2026 | Lucas | Incluir [workspaces colaborativos](workspaces.md) desde o lançamento, com espaços pessoais e de equipe, cinco perfis, permissões por recurso, compartilhamento granular, versões, clonagem, isolamento e auditoria. Biblioteca pública e marketplace ficam para depois. | Resolve Q5 no escopo de acesso e compartilhamento. Complementa DP-48 e DP-57. Política de credenciais e custeio detalhada na DP-59 |
 | DP-59 · 21/12/2026 | Lucas | Incluir a [Central de Conexões](provedores.md) no lançamento com Gemini, credenciais pessoais, de equipe e patrocinadas, duração temporária ou persistente, catálogo de modelos, controles de gasto, contingência e notificações. Prever outros provedores, modelos locais, servidores próprios e corretoras para o futuro. | Resolve Q3. Complementa DP-48 e DP-58 |
+| DP-60 · 21/12/2026 | Lucas | Reconstruir a aplicação web do zero (opção B) para organizar o código em torno do novo produto. Usar a versão atual como referência, desenvolver localmente e adiar o deploy da nova versão na Railway até ficar pronta. | Define a abordagem de reconstrução. Docker Compose segue em Q7 |
 
 O aceite de uma direção de produto não autoriza novas despesas de IA, migrações de produção ou ordens reais. O histórico de [decisões anteriores](../DIRECAO_DO_PROJETO.md) continua disponível.
 
@@ -35,8 +36,8 @@ O aceite de uma direção de produto não autoriza novas despesas de IA, migraç
 
 | ID | Pergunta | Recomendação inicial, ainda aberta |
 |---|---|---|
-| Q6 | Como mover as estratégias atuais para o motor novo? | Começar por uma regra determinística e comparar por pregão. Mapear as versões multiagentes depois |
-| Q7 | Quais tecnologias e serviços serão adotados? | Discutir a [proposta técnica](tecnica.md) de backend modular com API e execução em processos separados. Validar persistência, concorrência e migração |
+| Q6 | Quais estratégias ou históricos antigos vale importar? | Validar primeiro o motor novo com dados controlados, sem depender de migração |
+| Q7 | Quais tecnologias e serviços serão adotados? | Avaliar a [proposta técnica](tecnica.md) de repositório separado, Docker Compose local e dois volumes persistentes. Validar persistência, concorrência e migração |
 
 ## Como registrar a próxima decisão
 

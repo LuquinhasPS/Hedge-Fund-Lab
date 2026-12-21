@@ -66,9 +66,11 @@ Usar identificadores de execução e de etapa para evitar duplicidade em tentati
 
 A primeira meta proposta é abrir carteira, comparação e replay em até dois segundos. Definir rede, volume, percentil e critério de tela pronta antes de tornar isso um requisito. Em 21/12/2026, duas rodadas de produção em 702bcd9 mostraram médias de 7,40 s na carteira e 3,16 s na comparação. Não usar duas amostras como garantia de desempenho.
 
-## Transição a validar
+## Transição a validar após DP-60
 
-- Inventariar as diferenças de V1, V2 e V3. Mapear parâmetros para configurações e algoritmos diferentes para componentes versionados. Manter os replays existentes legíveis.
+A aplicação nova deve funcionar com banco vazio. As comparações abaixo servem para avaliar compatibilidade caso se decida reproduzir estratégias antigas. Os replays históricos continuam acessíveis na aplicação anterior.
+
+- Inventariar as diferenças de V1, V2 e V3. Mapear parâmetros para configurações e algoritmos diferentes para componentes versionados.
 - Escolher uma regra determinística atual como referência. Comparar lançamentos, custos, caixa e patrimônio por pregão nos dois motores.
 - Para agentes, reproduzir primeiro as respostas registradas e comparar o processamento. Uma nova chamada ao modelo pode devolver outro resultado.
 - Validar em paralelo com dados isolados. Planejar a troca do ciclo diário e o retorno à versão anterior antes de autorizar a mudança em produção.
