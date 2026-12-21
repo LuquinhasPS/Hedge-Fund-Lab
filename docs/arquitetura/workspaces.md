@@ -4,7 +4,7 @@
 
 ## Escopo de lançamento
 
-Cada usuário terá um espaço pessoal e poderá participar de vários espaços de trabalho compartilhados. Lucas e Matheus poderão desenvolver estratégias no mesmo workspace, testar versões e consultar resultados em conjunto. Os recursos pessoais continuam privados até o proprietário decidir compartilhá-los. A biblioteca pública e o marketplace ficam para uma etapa posterior.
+Os [acessos vinculados](identidade.md) da DP-69 usam a mesma identidade interna para verificar permissões. Cada usuário terá um espaço pessoal e poderá participar de vários espaços de trabalho compartilhados. Lucas e Matheus poderão desenvolver estratégias no mesmo workspace, testar versões e consultar resultados em conjunto. Os recursos pessoais continuam privados até o proprietário decidir compartilhá-los. A biblioteca pública e o marketplace ficam para uma etapa posterior.
 
 Um recurso pode ser privado, compartilhado com pessoas específicas ou acessível aos membros autorizados do workspace. Identificar o proprietário, o espaço de origem e a versão em uso. A visibilidade pública fica reservada para a expansão futura.
 

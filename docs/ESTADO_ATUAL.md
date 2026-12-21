@@ -2,7 +2,7 @@
 
 **21/12/2026 — Fork.** A main em `702bcd9` inclui as duas rodadas de desempenho.
 As 15 telas foram medidas em produção. O [plano da próxima versão](arquitetura/README.md)
-registra DP-38 a DP-68 e a proposta de motor configurável. O editor de estratégias e as conexões pessoais de IA
+registra DP-38 a DP-69 e a proposta de motor configurável. O editor de estratégias e as conexões pessoais de IA
 ainda não foram implementados.
 
 **17/12/2026 — Aplicação e material acadêmico.** A monografia, os modelos da faculdade, o roteiro da
