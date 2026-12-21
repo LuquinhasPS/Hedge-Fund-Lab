@@ -20,6 +20,7 @@ A pergunta central do laboratório é **o que mudou no resultado quando alterei 
 | Como consolidar, compilar e simular ordens em diferentes mercados | [Execução e arquitetura multiativos](execucao.md) |
 | Como selecionar ativos, importar séries e criar indicadores | [Central de Dados](dados.md) |
 | Como comparar resultados e selecionar configurações | [Desempenho e otimização](desempenho.md) |
+| Como montar, testar e criar fluxos por prompt | [Orquestração visual de nível 3](fluxos.md) |
 | Como as partes da plataforma se relacionam | [Modelo de domínio e arquitetura](arquitetura.md) |
 | Como usar uma chave própria e adicionar provedores | [Integrações de IA](provedores.md) |
 | O que já foi decidido e o que falta resolver | [Registro de decisões](decisoes.md) |
@@ -33,15 +34,15 @@ A pergunta central do laboratório é **o que mudou no resultado quando alterei 
 | 3 · Fluxo de decisão | Organizar etapas, conexões e circulação de pareceres no editor visual, inclusive para representar o fluxo do TCC | Obrigatório antes do lançamento |
 | 4 · Programação | Escrever indicadores e estratégias próprios em ambiente isolado | Planejado para depois. Linguagem e modelo de execução em aberto |
 
-Criar uma estratégia por texto é uma forma de preencher o mesmo modelo. Por exemplo, “adicione dois analistas e exija quatro votos favoráveis” deve produzir um rascunho que a pessoa possa conferir. A criação por prompt ainda precisa ser priorizada.
+Criar uma estratégia por texto é uma forma de preencher o mesmo modelo. Por exemplo, “adicione dois analistas e exija quatro votos favoráveis” deve produzir um rascunho que a pessoa possa conferir. A [DP-57](fluxos.md) inclui criação e edição por prompt no lançamento, com revisão do rascunho e as mesmas validações da montagem manual.
 
 ## Ordem de trabalho
 
-1. **Agora** — usar o fluxo do TCC para discutir a [orquestração visual de nível 3 em Q12](decisoes.md). As [DP-55 e DP-56](desempenho.md) fecham o escopo de avaliação e seleção de configurações.
+1. **Agora** — definir [usuários, permissões e compartilhamento em Q5](decisoes.md), incluindo o acesso a subfluxos privados e a autorização para executar.
 2. **Desenho técnico** — detalhar domínio, permissões, limites de custo, sequência de execução e histórico. Depois desenhar o banco, os contratos de API e a migração.
 3. **Validação interna** — provar os níveis 1 e 2 em uma estrutura fixa de teste, inicialmente com dados controlados e respostas simuladas. Integrar o Gemini com credenciais individuais se a proposta for aprovada.
 4. **Acompanhamento** — vincular versões a carteiras, agendar ciclos e disponibilizar resultados persistidos. Preservar a consulta de replays. Planejar a interface depois de validar o motor.
-5. **Nível 3 antes do lançamento** — desenhar o editor visual e a execução dos fluxos. Usar o fluxo do TCC como caso de referência. Definir os critérios de aceite, implementar e validar esse nível antes de lançar a plataforma.
+5. **Nível 3 antes do lançamento** — implementar e validar o [editor de fluxo livre](fluxos.md), com subfluxos versionados, depuração visual, criação por prompt e controles obrigatórios. Usar o fluxo do TCC como referência.
 6. **Expansão** — ampliar ativos, provedores e ferramentas de criação. A programação isolada do nível 4 permanece no plano, sem data definida.
 
 Execução de ordens reais, oferta comercial e cobrança dos usuários exigem decisões próprias. O ciclo atual, os custos já autorizados e os arquivos históricos permanecem sob as regras existentes.

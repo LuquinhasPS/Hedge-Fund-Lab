@@ -24,7 +24,9 @@ A DP-50 permite [múltiplos gestores](arquitetura/gestores.md) configuráveis e 
 As DP-51 e DP-52 definem a [execução simulada configurável e a arquitetura multiativos](arquitetura/execucao.md),
 começando pelas ações da B3. As DP-53 e DP-54 definem a [Central de Dados](arquitetura/dados.md)
 e a criação de indicadores por expressões no nível 2. As DP-55 e DP-56 definem
-a [avaliação de desempenho e os objetivos de otimização](arquitetura/desempenho.md). Ver o
+a [avaliação de desempenho e os objetivos de otimização](arquitetura/desempenho.md).
+A DP-57 inclui o [editor de fluxo livre](arquitetura/fluxos.md) já no lançamento, com validações
+obrigatórias, subfluxos reutilizáveis, depuração visual e criação por prompt. Ver o
 [desenho proposto do motor](arquitetura/motor.md). O [plano de produto e arquitetura](arquitetura/README.md) organiza
 essa etapa. O [registro de decisões](arquitetura/decisoes.md) preserva as
 escolhas e perguntas abertas. As seções abaixo documentam a direção anterior

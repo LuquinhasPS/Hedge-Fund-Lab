@@ -12,7 +12,7 @@
 | Encaminhar pareceres diretamente ao gestor ou intercalar uma votação | 3 · Fluxo |
 | Recriar a sequência de analistas, consenso, risco, gestor e compilador do TCC | 3 · Fluxo |
 
-Debates, rodadas de revisão e dependências sequenciais serão discutidos no desenho do nível 3. Não há compromisso de antecipar modelos prontos dessas interações no nível 2. Os controles obrigatórios de risco e execução valem em qualquer fluxo.
+A [DP-57](fluxos.md) inclui fluxos livres com ramos paralelos, condições, sequências e debates limitados no nível 3 desde o lançamento. Os controles obrigatórios de risco e execução valem em qualquer fluxo.
 
 ## Um motor para quatro caminhos
 

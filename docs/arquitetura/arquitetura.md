@@ -56,7 +56,7 @@ Proposta inicial de um monólito modular em Python. O frontend acessa uma API. U
 
 A [composição do motor](motor.md) detalha a DP-40. No nível 2, o usuário escolhe componentes disponíveis e parâmetros válidos em etapas conhecidas. O catálogo descreve o que cada componente recebe e devolve. Ajustar uma janela é uma mudança de parâmetro de nível 1. Combinar funções do catálogo em [expressões matemáticas e lógicas](dados.md) cria indicadores no nível 2. Implementar uma função própria com código fica para o nível 4.
 
-Um fluxo possível é **dados → indicadores → analistas → consenso → gestores → consolidação → compilação → validação de risco → simulação autorizada → contabilização**. Uma regra determinística pode produzir a proposta sem consultar agentes. A validação final de risco permanece central. O editor visual do nível 3 deverá estar pronto antes do lançamento (DP-43). O fluxo do TCC é um exemplo de nível 3. A execução de código do usuário precisa de isolamento próprio, com limites de tempo, memória, rede e acesso a dados.
+Um fluxo possível é **dados → indicadores → analistas → consenso → gestores → consolidação → compilação → validação de risco → simulação autorizada → contabilização**. Uma regra determinística pode produzir a proposta sem consultar agentes. A validação final de risco permanece central. O [editor de fluxo livre](fluxos.md) integra o lançamento com subfluxos, depuração e criação por prompt (DP-43 e DP-57). O fluxo do TCC é um exemplo de nível 3. A execução de código do usuário precisa de isolamento próprio, com limites de tempo, memória, rede e acesso a dados.
 
 ## Persistência e desempenho
 
