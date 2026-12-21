@@ -15,7 +15,7 @@ O Hedge Fund Lab oferece conta própria e entrada por Google e Microsoft. A mesm
 
 O desenho considera [Google OpenID Connect](https://developers.google.com/identity/openid-connect/openid-connect), [identificadores da Microsoft](https://learn.microsoft.com/en-us/entra/identity-platform/id-token-claims-reference) e [vinculação de contas](https://auth0.com/docs/manage-users/user-accounts/user-account-linking).
 
-## Modelo relacional proposto · Q17
+## Modelo relacional proposto
 
 | Tabela | Responsabilidade e restrições |
 |---|---|
@@ -29,8 +29,8 @@ O desenho considera [Google OpenID Connect](https://developers.google.com/identi
 
 Vincular identidades em transação, garantindo unicidade mesmo quando duas solicitações chegam juntas. Permissões usam o identificador interno do usuário. Acesso a recursos específicos continua sujeito às regras da DP-58.
 
-## Próxima decisão sobre propriedade
+## Propriedade por contexto · DP-70
 
-Proponho que cada estratégia, agente, pipeline ou carteira pertença ao workspace em que foi criado. Registrar o autor separadamente. Um recurso pessoal compartilhado continua no espaço de origem. Um recurso criado para a equipe permanece com ela quando o autor sai. Revalidar as dependências privadas e as autorizações de custo antes da próxima execução. Exigir transferência de responsabilidade antes de permitir a saída do último proprietário de uma equipe.
+Cada recurso pertence inicialmente ao workspace em que foi criado. A [transferência](workspaces.md) muda o titular e preserva a autoria. O [modelo de permissões](permissoes.md) segue em discussão. Registrar o autor separadamente. Um recurso pessoal compartilhado continua no espaço de origem. Um recurso criado para a equipe permanece com ela quando o autor sai. Revalidar as dependências privadas e as autorizações de custo antes da próxima execução. Exigir transferência de responsabilidade antes de permitir a saída do último proprietário de uma equipe.
 
 **Teste de referência.** Lucas entra por três métodos e vê um único espaço pessoal. Matheus publica uma estratégia no espaço da equipe que usa uma conexão pessoal dele. Ao sair da equipe, a estratégia preserva autoria e histórico. O agendamento fica bloqueado se perder a autorização e só volta a executar com uma conexão autorizada.

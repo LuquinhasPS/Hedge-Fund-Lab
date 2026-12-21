@@ -8,7 +8,21 @@ Os [acessos vinculados](identidade.md) da DP-69 usam a mesma identidade interna 
 
 Um recurso pode ser privado, compartilhado com pessoas específicas ou acessível aos membros autorizados do workspace. Identificar o proprietário, o espaço de origem e a versão em uso. A visibilidade pública fica reservada para a expansão futura.
 
+## Propriedade por contexto · DP-70
+
+Registrar separadamente o workspace titular, o autor original e quem realizou cada alteração. Recursos criados para a equipe permanecem nela depois da saída do autor. Preservar a autoria e os registros históricos. Revogar o acesso decorrente da participação encerrada e revalidar dependências pessoais antes de novas execuções. Suspender agendamentos que perderem autorização. O último proprietário deve transferir a responsabilidade pelo espaço antes de sair.
+
+| Ação | Efeito |
+|---|---|
+| Compartilhar | Concede acesso delimitado ao original. O workspace de origem mantém a propriedade |
+| Clonar | Cria uma cópia independente no destino com referência à origem e apenas o conteúdo autorizado |
+| Transferir | Altera definitivamente o workspace titular do recurso original. Preserva autoria e histórico da mudança |
+
+Aplicar as três ações a estratégias, agentes, gestores, indicadores, pipelines e outros componentes reutilizáveis. Carteiras e históricos financeiros exigem autorização específica e auditoria. As credenciais pessoais e as autorizações de gasto não acompanham o recurso.
+
 ## Perfis e permissões por recurso
+
+A [proposta de perfis personalizados](permissoes.md) amplia os cinco perfis abaixo e segue em discussão.
 
 A matriz descreve o acesso inicial dentro de um workspace. O proprietário do espaço pode conceder permissões específicas por recurso. A operação efetiva também depende do acesso às dependências, aos dados e, quando houver custo, de autorização para o gasto.
 
@@ -21,7 +35,7 @@ A matriz descreve o acesso inicial dentro de um workspace. O proprietário do es
 | Gerenciar participantes e orçamento do espaço | Sim | Sim | — | — | — |
 | Excluir o workspace | Sim | — | — | — | — |
 
-Separar as permissões de visualizar, usar, clonar, editar, publicar versões, compartilhar novamente, executar, agendar e autorizar gastos. Aplicá-las a estratégias, agentes, gestores, indicadores, subfluxos, regras, compiladores, universos, painéis e experimentos. Conceder acesso a um relatório não abre automaticamente a carteira de origem.
+Separar as permissões de visualizar, usar, clonar, editar, publicar versões, compartilhar novamente, transferir, executar, agendar e autorizar gastos. Aplicá-las a estratégias, agentes, gestores, indicadores, subfluxos, regras, compiladores, universos, painéis e experimentos. Conceder acesso a um relatório não abre automaticamente a carteira de origem.
 
 ## Modalidades de compartilhamento
 
