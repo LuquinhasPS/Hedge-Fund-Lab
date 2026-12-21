@@ -4,6 +4,7 @@ No downloads, adjusted-price substitution, inference or financial event writes.
 """
 
 from functools import lru_cache
+from threading import Lock
 
 import dividends_api as dividends
 import manual_portfolio_api as manual
@@ -14,7 +15,12 @@ import radar_runs as runs
 b, radar = manual.b, runs.radar
 
 
-@lru_cache(maxsize=128)
+# One full scan currently touches ~253 inputs. Bound memory and avoid duplicate
+# cold validations when two pages request the same file at the same time.
+_input_locks = [Lock() for _ in range(32)]
+
+
+@lru_cache(maxsize=512)
 def verified_input(root, ticker, day, input_sha, bars_sha, manifest_sha):
     data = radar.checked_input(root, ticker, day)
     path = radar.folder_for(root, ticker, day)
@@ -24,6 +30,9 @@ def verified_input(root, ticker, day, input_sha, bars_sha, manifest_sha):
         or data["manifest_sha256"] != manifest_sha
     ):
         raise ValueError("reference_changed_during_read")
+    radar.validate_ohlcv(
+        radar.pd.DataFrame([data["raw_bar"]], index=radar.pd.DatetimeIndex([day]))
+    )
     return data
 
 
@@ -45,18 +54,14 @@ def quote_book(symbols, since=None):
             try:
                 input_sha = radar.sha_file(path / "input.json")
                 bars_sha = radar.sha_file(path / "bars.csv")
-                data = verified_input(
-                    root, ticker, day, input_sha, bars_sha, manifest_sha
-                )
+                with _input_locks[hash((root, ticker, day)) % len(_input_locks)]:
+                    data = verified_input(
+                        root, ticker, day, input_sha, bars_sha, manifest_sha
+                    )
                 if data["manifest"]["mode"] != "live" or b.instant(
                     data["prepared_at"]
                 ) > b.instant(at.isoformat()):
                     raise ValueError("reference_not_available")
-                radar.validate_ohlcv(
-                    radar.pd.DataFrame(
-                        [data["raw_bar"]], index=radar.pd.DatetimeIndex([day])
-                    )
-                )
                 price = manual.number(
                     str(data["raw_bar"]["fechamento"]), "price", positive=True
                 )
@@ -431,20 +436,63 @@ def build(wallet, book, issues, *, today, last_closed, calendar):
     }
 
 
+def _history(wallet, books, clock):
+    symbols = tuple(sorted(
+        {t["ticker"] for t in wallet["trades"]}
+        | {p["ticker"] for p in wallet["positions"]}
+    ))
+    key = (symbols, wallet["start_date"])
+    if key not in books:
+        books[key] = quote_book(symbols, wallet["start_date"])
+    book, issues = books[key]
+    return build(wallet, book, issues, **clock)
+
+
+def _clock():
+    at = radar.now()
+    return dict(today=at.date().isoformat(), last_closed=radar.last_closed(at),
+                calendar=observed.calendar())
+
+
 def get(query):
     manual.fields(query, ("wallet",))
     wallet = manual.get({"wallet": query["wallet"]})["selected"]
-    symbols = sorted(
-        {t["ticker"] for t in wallet["trades"]}
-        | {p["ticker"] for p in wallet["positions"]}
-    )
-    book, issues = quote_book(symbols, wallet["start_date"])
-    at = radar.now()
-    return build(
-        wallet,
-        book,
-        issues,
-        today=at.date().isoformat(),
-        last_closed=radar.last_closed(at),
-        calendar=observed.calendar(),
-    )
+    return _history(wallet, {}, _clock())
+
+
+def histories(query):
+    """One catalog snapshot per page. Share quotes, never wallet events or balances."""
+    if query:
+        manual.fields(query, ("wallet",))
+        manual.require(bool(query["wallet"]), "wallet", "Carteira não encontrada.")
+    catalog = manual.get(query)
+    selected = catalog["selected"]
+    group = selected and selected.get("comparison_group")
+    clock, books, results = _clock(), {}, {}
+    for wallet in catalog["wallets"]:
+        wid = wallet["id"]
+        primary = selected and wid == selected["id"]
+        if selected and not primary and (not group or wallet.get("comparison_group") != group):
+            continue
+        try:
+            d = _history(wallet, books, clock)
+            if primary:
+                results[wid] = d
+                continue
+            row = {k: d[k] for k in ("wallet", "wallet_revision", "read_only", "periods")}
+            if not selected:
+                row.update(
+                    initial_capital=d["initial_capital"],
+                    initial_anchor_available=d["initial_anchor_available"],
+                    dividends=bool(d["dividends"]),
+                    daily_history=[
+                        {k: point[k] for k in ("session", "state", "equity")}
+                        for point in d["daily_history"]
+                    ],
+                )
+            results[wid] = row
+        except (ValueError, KeyError, TypeError, OSError, ArithmeticError):
+            if primary:
+                raise
+            results[wid] = None
+    return {"histories": results, "read_only": True}

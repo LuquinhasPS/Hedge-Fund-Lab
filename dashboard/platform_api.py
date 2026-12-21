@@ -1091,6 +1091,19 @@ def get(command, query):
                 else "BLOCKED"
             ),
         }
+    if command == "radar-index" and not query:
+        registry = runs.load()
+        return {
+            "selected": registry["selected"],
+            "runner": (runner() or {}).get("id"),
+            "runs": [
+                {**pick(entry, "id", "mode", "session", "universe"),
+                 "incident": bool(entry.get("incident")),
+                 "selected": entry["id"] == registry["selected"]}
+                for entry in registry["runs"].values()
+            ],
+            "read_only": True,
+        }
     if command == "radar-runs" and not query:
         return {
             **runs.overview(),

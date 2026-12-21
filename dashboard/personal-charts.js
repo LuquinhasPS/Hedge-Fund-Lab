@@ -101,21 +101,19 @@
     }catch(e){if(e.name!=='AbortError')set(external+'Consulta da proposta indisponível.');}
   }
   // Side-by-side only for wallets of the same comparison group with identical inception dates; never summed.
-  async function compare(me,d,catalog,version,signal){
+  function compare(me,d,catalog,histories){
     const others=me.comparison_group?catalog.wallets.filter(w=>w.id!==me.id&&w.comparison_group===me.comparison_group):[];
     const mine=d.periods.find(p=>p.key==='inception');
-    const lines=await Promise.all(others.map(async o=>{
-      try{
-        const r=await fetch('/api/portfolio/history?'+new URLSearchParams({wallet:o.id}),{cache:'no-store',signal});
-        const j=await r.json();if(!r.ok||j.wallet!==o.id||j.read_only!==true)throw Error();
+    const lines=others.map(o=>{
+        const j=histories[o.id];
+        if(j?.wallet!==o.id||j.wallet_revision!==o.revision||j.read_only!==true)return 'Comparação indisponível.';
         const b=j.periods.find(p=>p.key==='inception');
         if(mine?.state!=='AVAILABLE'||b?.state!=='AVAILABLE')return 'Comparação com '+o.name+' indisponível: sem fechamento.';
         if(mine.anchor_session!==b.anchor_session||mine.end_session!==b.end_session)return 'Comparação com '+o.name+' indisponível: datas de fechamento diferentes.';
         const diff=(Number(mine.return_fraction)-Number(b.return_fraction))*100;
         return 'Desde o início ('+short(mine.anchor_session)+' → '+short(mine.end_session)+'): '+me.name+' '+pct(mine.return_fraction)+' · '+o.name+' '+pct(b.return_fraction)+' · diferença '+(diff>0?'+':'')+diff.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' p.p.';
-      }catch(e){return e.name==='AbortError'?null:'Comparação indisponível.';}
-    }));
-    if(version===revision&&!lines.includes(null))el('personal-compare').innerHTML=lines.map(l=>'<p class="product-note">'+esc(l)+'</p>').join('');
+    });
+    el('personal-compare').innerHTML=lines.map(l=>'<p class="product-note">'+esc(l)+'</p>').join('');
   }
   async function load(catalog){
     const selected=catalog.wallets.find(w=>w.id===catalog.selected), version=++revision;
@@ -123,10 +121,11 @@
     if(!selected){el('personal-prices').textContent='Crie ou selecione uma carteira para acompanhar a evolução.';el('routine-mark').textContent='Sem carteira selecionada.';return;}
     el('personal-prices').textContent='Conferindo posições históricas e fechamentos RAW…';
     try{
-      const response=await fetch('/api/portfolio/history?'+new URLSearchParams({wallet:selected.id}),{cache:'no-store',signal:controller.signal});
-      const d=await response.json();if(version!==revision)return;
-      if(!response.ok||d.wallet!==selected.id||d.wallet_revision!==selected.revision||d.read_only!==true)throw Error('A carteira mudou ou o histórico não pôde ser verificado. Use Atualizar consulta.');
-      render(d);routineMark(d);routinePolicy(selected,version,controller.signal,d.last_closed);compare(selected,d,catalog,version,controller.signal);
+      const response=await fetch('/api/portfolio/histories?'+new URLSearchParams({wallet:selected.id}),{cache:'no-store',signal:controller.signal});
+      const {histories}=await response.json();if(version!==revision)return;
+      const d=histories?.[selected.id];
+      if(!response.ok||d?.wallet!==selected.id||d.wallet_revision!==selected.revision||d.read_only!==true)throw Error('A carteira mudou ou o histórico não pôde ser verificado. Use Atualizar consulta.');
+      render(d);routineMark(d);routinePolicy(selected,version,controller.signal,d.last_closed);compare(selected,d,catalog,histories);
     }catch(e){if(e.name==='AbortError'||version!==revision)return;el('personal-chart-error').textContent=e.message;el('personal-chart-error').hidden=false;el('personal-prices').textContent='Histórico indisponível. Nenhum preço foi estimado para preencher lacunas.';el('routine-mark').textContent='Marcação indisponível.';}
   }
   window.addEventListener('hfl:wallets',e=>load(e.detail));

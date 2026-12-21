@@ -12,7 +12,7 @@ const view=()=>({run:run(),items:[],universe:tickers,examples:[],last_closed_ses
 const preflight={ready:true,session:'2026-10-13',identity:'RADAR',confirmation_token:'sealed',items:tickers.map(ticker=>({ticker,ready:true,mode:'live',input_sha256:'hash',estimate:{calls_max:6}})),usd_estimated:.14625,usd_reserved:3.31776,max_usd:3.5,global_budget_used:0,global_budget_cap:5};
 async function fetch(url,options={}){
   requests.push({url,options});let value;
-  if(url.includes('radar-runs'))value={selected:'radar-current',runs:[run()]};
+  if(url.includes('radar-index'))value={selected:'radar-current',runs:[run()]};
   else if(url.includes('radar-view'))value=view();
   else if(url.includes('radar-readiness'))value={items:readinessItems,summary:'inputs',run:'radar-current',session:'2026-10-13'};
   else if(url==='/api/platform/radar-budget-authorization')return new Promise(resolve=>{authorizeReply=()=>{authorized=true;resolve({ok:true,json:async()=>({provider_calls:0})})}});
@@ -23,7 +23,7 @@ async function fetch(url,options={}){
   return {ok:true,json:async()=>value};
 }
 let confirmations=0;
-const ctx=vm.createContext({document:{getElementById:el},fetch,URLSearchParams,AbortController,location:{search:'',hash:''},history:{replaceState(){}},setTimeout,clearTimeout,setInterval(){},clearInterval(){},console});
+const ctx=vm.createContext({document:{getElementById:el},fetch,URLSearchParams,AbortController,location:{search:'?run=radar-current',hash:''},history:{replaceState(){}},setTimeout,clearTimeout,setInterval(){},clearInterval(){},console});
 const cycles=[]; // snapshots sent to the cycle view
 ctx.window=ctx;ctx.addEventListener=()=>{};ctx.dispatchEvent=e=>{if(e.type==='hfl:cycle')cycles.push(e.detail.radar);};ctx.PopStateEvent=class{};ctx.CustomEvent=class{constructor(type,o){this.type=type;this.detail=o.detail;}};
 ctx.HFL={confirmCost:async()=>{confirmations++;return false}};

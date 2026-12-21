@@ -1043,14 +1043,14 @@ const document={getElementById:element};
 function fetch(url,options={}){return new Promise((resolve,reject)=>{const req={url,options,reply:(data,ok=true)=>resolve({ok,json:async()=>data})};options.signal?.addEventListener('abort',()=>reject(Object.assign(new Error('aborted'),{name:'AbortError'})));pending.push(req)})}
 function take(part){const i=pending.findIndex(r=>r.url.includes(part));assert.ok(i>=0,'missing '+part+' in '+pending.map(r=>r.url));return pending.splice(i,1)[0]}
 const tick=()=>new Promise(r=>setImmediate(r));
-const ctx=vm.createContext({document,fetch,URLSearchParams,AbortController,location:{search:'',hash:''},history:{replaceState(){}},setTimeout,clearTimeout,setInterval(){return 1},clearInterval(){},console});
-ctx.window=ctx;ctx.addEventListener=()=>{};ctx.dispatchEvent=()=>{};ctx.PopStateEvent=class {};
+const ctx=vm.createContext({document,fetch,URLSearchParams,AbortController,location:{search:'?run=radar-b',hash:''},history:{replaceState(){}},setTimeout,clearTimeout,setInterval(){return 1},clearInterval(){},console});
+ctx.window=ctx;ctx.addEventListener=()=>{};ctx.dispatchEvent=()=>{};ctx.PopStateEvent=class {};ctx.CustomEvent=class {};
 vm.runInContext(fs.readFileSync(require('node:path').join(require('node:path').dirname(process.argv[1]),'market-ui.js'),'utf8'),ctx);
 vm.runInContext(fs.readFileSync(process.argv[1],'utf8'),ctx);
 const run=(id,mode='CONSULTATIVE_SANDBOX')=>({id,mode,session:'2026-10-09',universe:['PETR4'],state:'INPUTS_READY',reasons:[],opinions:0,incident:null,selected:id==='radar-b',source:'B3',classification:'OFFICIAL',same_treatment_as:null,prepared_at:null,inputs:1,claims:0,failures:0,calls_reserved:0,responses_recorded:0,budget_usd:3.32,usd_reserved:0,usd_reserved_uncertain:0,usd_observed_provider_tokens:0,budget:null,comparison:null});
 const view=id=>({run:run(id),items:[{ticker:'PETR4',session:'2026-10-09',mode:'live',status:'PREPARED',adjusted_close:1,generated_at:null}],universe:['PETR4'],examples:[],last_closed_session:'2026-10-09',job:null,csrf_token:'c',network_isolation:true,mutation_available:id==='radar-b',runner:'radar-b',last_prepare:null});
 (async()=>{
- take('/api/platform/radar-runs').reply({selected:'radar-b',runs:[run('radar-a'),run('radar-b')]});await tick();
+ take('/api/platform/radar-index').reply({selected:'radar-b',runs:[run('radar-a'),run('radar-b')]});await tick();
  const slowB=take('radar-view?run=radar-b');
  element('radar-run').value='radar-a';element('radar-run').listeners.change();await tick();
  assert.equal(slowB.options.signal.aborted,true);

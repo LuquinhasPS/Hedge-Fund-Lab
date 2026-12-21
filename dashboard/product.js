@@ -35,7 +35,11 @@
     const used=inGroup.filter(w=>w.start_date===ref),skipped=inGroup.filter(w=>w.start_date!==ref);
     note.textContent='Conferindo históricos e fechamentos…';box.textContent='';
     try{
-      const hist=Object.fromEntries(await Promise.all(wallets.map(async w=>{try{const h=await getJson('/api/portfolio/history?'+new URLSearchParams({wallet:w.id}),signal);return [w.id,h.wallet===w.id&&h.read_only===true?h:null];}catch(e){if(e.name==='AbortError')throw e;return [w.id,null];}})));
+      const {histories}=await getJson('/api/portfolio/histories',signal);
+      const hist=Object.fromEntries(wallets.map(w=>{
+        const h=histories[w.id];
+        return [w.id,h?.wallet===w.id&&h.wallet_revision===w.revision&&h.read_only===true?h:null];
+      }));
       // ponytail: benchmark is best-effort; any failure only switches the note to "indisponível".
       let bench=null,cd=null;if(ref)try{const b=await getJson('/api/platform/market-base/benchmark?'+new URLSearchParams({since:ref}),signal);if(b.anchor&&b.rows?.length)bench=b;if(b.cdi?.anchor&&b.cdi.rows?.length>1)cd=b.cdi;}catch(e){if(e.name==='AbortError')throw e;}
       if(v!==cmpRev)return;
@@ -107,7 +111,7 @@
     picker.value=selected;picker.disabled=!wallets.length;
     el('product-nature').textContent=wallets.find(w=>w.id===selected)?.nature_label||'';
     carry(selected);
-    if(el('product-comparison')){
+    if(view==='comparison'&&el('product-comparison')){
       compare(wallets,selected);
     }
     if(el('div-tiles')&&view==='dividends')dividends(selected);
@@ -223,7 +227,7 @@
     el('product-data-status').textContent='Conferindo a execução e os dados registrados…';
     el('product-data-error').hidden=true;
     try{
-      const r=await fetch('/api/platform/radar-runs',{cache:'no-store'}),registry=await r.json();if(!r.ok)throw Error(registry.error);
+      const r=await fetch('/api/platform/radar-index',{cache:'no-store'}),registry=await r.json();if(!r.ok)throw Error(registry.error);
       const run=registry.runs.find(x=>x.id===registry.runner);
       if(!run)throw Error('Nenhuma execução operacional disponível. Crie uma análise na área Agentes.');
       const q=new URLSearchParams({run:run.id,session:run.session,tickers:run.universe.join(',')});

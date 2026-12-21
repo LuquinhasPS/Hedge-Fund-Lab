@@ -374,3 +374,64 @@ def test_booking_moves_received_into_ledger_cash_without_double_counting(portfol
         "17.00",
     ]  # from the payment date, via the ledger replay
     assert after["daily_history"][0]["cash"] == before["daily_history"][0]["cash"]
+
+
+def test_batch_reuses_quotes_not_balances(portfolio, monkeypatch):
+    a = dict(portfolio, comparison_group="group")
+    b = dict(a, id="second", revision="other", capital="2000.00", cash="1900.00")
+    other = dict(a, id="outside", comparison_group=None, start_date="2026-10-09")
+    wallets = [a, b, other]
+    calls = []
+
+    def catalog(query):
+        return {"wallets": wallets, "selected": next(
+            (w for w in wallets if w["id"] == query.get("wallet")), None
+        )}
+
+    def quotes(symbols, since):
+        calls.append((symbols, since))
+        return book(), []
+
+    monkeypatch.setattr(h.manual, "get", catalog)
+    monkeypatch.setattr(h, "quote_book", quotes)
+    monkeypatch.setattr(h.radar, "now", lambda: pd.Timestamp("2026-10-15T12:00:00-03:00"))
+    group = h.histories({"wallet": a["id"]})["histories"]
+    assert len(calls) == 1 and set(group) == {a["id"], b["id"]}
+    assert group[a["id"]] == h.get({"wallet": a["id"]})
+    assert group["second"]["periods"] == h.get({"wallet": "second"})["periods"]
+    assert "references" not in group["second"]
+    calls.clear()
+    rows = h.histories({})["histories"]
+    assert len(calls) == 2 and len(rows) == 3
+    assert rows["second"]["wallet_revision"] == "other"
+    assert rows["second"]["initial_capital"] != rows[a["id"]]["initial_capital"]
+    for w in wallets:
+        full = h.get({"wallet": w["id"]})
+        assert rows[w["id"]]["daily_history"] == [
+            {k: point[k] for k in ("session", "state", "equity")}
+            for point in full["daily_history"]
+        ]
+    assert list(h.histories({"wallet": "outside"})["histories"]) == ["outside"]
+    with pytest.raises(ValueError):
+        h.histories({"wallet": ""})
+    with pytest.raises(ValueError):
+        h.histories({"invalid": "query"})
+
+
+def test_parallel_requests_validate_each_input_once(sources, monkeypatch):
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+
+    _, data = sources
+    calls = []
+
+    def check(root, ticker, day):
+        calls.append(root)
+        time.sleep(0.03)
+        return copy.deepcopy(data)
+
+    monkeypatch.setattr(h.radar, "checked_input", check)
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results = list(pool.map(h.quote_book, [["PETR4"]] * 4))
+    assert len(calls) == 2
+    assert all(r == results[0] and not r[1] for r in results)

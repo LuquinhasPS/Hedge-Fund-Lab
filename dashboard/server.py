@@ -399,6 +399,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 )
             if url.path == "/api/portfolio/pilot":
                 return self._send_json(comparison_api.get({k: v[0] for k, v in query.items()}))
+            if url.path == "/api/portfolio/histories":
+                return self._send_json(
+                    portfolio_history_api.histories({k: v[0] for k, v in query.items()})
+                )
             if url.path == "/api/portfolio/history":
                 return self._send_json(
                     portfolio_history_api.get({k: v[0] for k, v in query.items()})

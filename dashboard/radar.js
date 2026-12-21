@@ -40,9 +40,13 @@ const modeLabel = value => value === 'synthetic' ? 'SINTÉTICO · OFFLINE' : 'B3
 const runStates = {INCIDENT_PRESERVED:'Incidente preservado',INPUTS_READY:'Inputs prontos · orçamento agregado exige autorização separada',AWAITING_AUTHORIZATION:'Inputs prontos · aguardando autorização paga',RUNNING:'Em execução',COMPLETED:'Concluída',PARTIAL:'Parcial',RECOVERY_REQUIRED:'Recuperação offline necessária',BLOCKED:'Bloqueada',INTEGRITY_ERROR:'Integridade divergente'};
 const authLabels = {VALID:'autorização de orçamento registrada',ABSENT:'autorização de orçamento ausente',STALE:'autorização anterior não cobre a exposição atual',NOT_REQUIRED:'dentro do limite agregado',INTEGRITY_ERROR:'autorização com integridade divergente'};
 const forensic = value => ({LOCAL_BLOCK_BEFORE_CONNECT_BILLING_UNCONFIRMED:'bloqueio local antes da conexão · cobrança no provedor não confirmada',SETTLED:'liquidada por resultados gravados'}[value] || 'resultado incerto · cobrança desconhecida');
-function runOption(r){ return `${r.id} · ${r.session} · ${runStates[r.state]||r.state} · ${r.opinions}/${r.universe.length} pareceres${r.incident?' · INCIDENTE':''}${r.selected?' · padrão':''}`; }
+function runOption(r){
+  if(!r.state)return `${r.id} · ${r.session} · ${r.universe.length} ativos${r.incident?' · INCIDENTE':''}${r.selected?' · padrão':''}`;
+  return `${r.id} · ${r.session} · ${runStates[r.state]||r.state} · ${r.opinions}/${r.universe.length} pareceres${r.incident?' · INCIDENTE':''}${r.selected?' · padrão':''}`; }
 function renderRun() {
   const r = state.run, money = r.budget;
+  const option=$('radar-run').selectedOptions?.[0];
+  if(option?.value===r.id)option.textContent=runOption(r);
   $('run-card').dataset.state = r.state;
   const others = money ? money.runs.filter(x => x.run !== r.id && x.usd_reserved > 0) : [];
   $('run-card').innerHTML = `<h2>${escape(r.id)}</h2>`
@@ -286,7 +290,7 @@ function choose(id) {
 $('radar-run').addEventListener('change',()=>{ ['asset','signal','risk','final'].forEach(k=>{query.delete(k);$('filter-'+k).value='';}); choose(runId()).catch(error); });
 window.addEventListener('hfl:radar-start',()=>{ if(runId()) choose(runId()).catch(error); });
 async function start() {
-  const response = await fetch('/api/platform/radar-runs', {signal:aborter.signal});
+  const response = await fetch('/api/platform/radar-index', {signal:aborter.signal});
   const value = await response.json();
   if (!response.ok) { $('radar-run').innerHTML='<option value="">Registro indisponível</option>'; $('radar-run').disabled=true; $('prepare').disabled=$('preflight').disabled=true; $('add-form').querySelectorAll('input,button').forEach(e=>e.disabled=true); $('radar-source').textContent='Nenhuma execução selecionada · operações bloqueadas.'; throw Error(value.error || 'registry_unavailable'); }
   runs = value;

@@ -10,6 +10,22 @@ Ela define o destino do produto; este roadmap define a ordem para chegar lá.
 [Início](../INICIO.md) · [Estado atual](ESTADO_ATUAL.md) ·
 [Documentação e evidências](README.md)
 
+## Desempenho das consultas do laboratório
+
+Etapas 1 e 2 implementadas na branch `performance/otimizar-carregamento`.
+A tela ativa pede apenas os dados que usa. A comparação agrupa históricos,
+reaproveita cotações compatíveis e mantém saldos separados. O Radar lista as
+execuções e busca os detalhes sob demanda.
+
+Em processo isolado na Railway, com a base de `f9d3f54`, quatro históricos
+em paralelo levaram 52,97 s. O lote levou 6,34 s com cache vazio e 0,73 s
+na repetição. Os patrimônios dos 47 pregões coincidiram nas quatro carteiras.
+A listagem de 54 execuções passou de 5,07 s para 0,03 s com o índice.
+A medição cobre o processamento no servidor e exclui rede e renderização.
+
+A etapa 3 fica para o desenho da nova arquitetura (DP-28, DP-31 e APP-03).
+Avaliar persistência de resultados e atualização incremental nessa fase.
+
 ## Limpeza do fork antes da nova arquitetura
 
 - DP-16 revisada. O painel multiativos deixou de servir a experiência H2 e seus arquivos estáticos. O controle de sessão passou à plataforma.

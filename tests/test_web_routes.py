@@ -161,3 +161,23 @@ def test_tailnet_host_only_when_named_and_only_with_https_origin(web, monkeypatc
     local = f"127.0.0.1:{web}"
     assert request(web, "/", Host=local, Origin=f"http://{local}")[0] == 200
     assert request(web, "/", Host=local, Origin=f"https://{local}")[0] == 403
+
+
+def test_radar_index_never_opens_an_inventory(web, monkeypatch):
+    api = server.platform_api
+    entry = dict(id="demo", session="2026-10-13", mode="SYNTHETIC_DEMO",
+                 universe=["PETR4"], private="not public")
+    monkeypatch.setattr(api.runs, "load", lambda: {"selected": "demo", "runs": {"demo": entry}})
+    monkeypatch.setattr(api, "runner", lambda: entry)
+    monkeypatch.setattr(api.runs, "inventory", lambda *_: pytest.fail("full scan"))
+    status, body, _ = request(web, "/api/platform/radar-index")
+    assert status == 200
+    index = json.loads(body)
+    assert index["read_only"] and index["runner"] == index["selected"] == "demo"
+    assert index["runs"][0]["selected"] and "private" not in body
+    assert request(web, "/api/platform/radar-index?run=demo")[0] == 400
+
+
+def test_batch_requests_validate_parameters(web):
+    for suffix in ("?wallet=", "?wallet=a&wallet=b", "?unknown=1"):
+        assert request(web, "/api/portfolio/histories" + suffix)[0] == 400

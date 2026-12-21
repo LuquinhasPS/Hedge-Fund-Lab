@@ -118,6 +118,6 @@
   async function refresh(){if(running)return;running=true;el('platform-refresh').disabled=true;el('platform-error').hidden=true;try{const r=await fetch('/api/platform/overview',{cache:'no-store'});if(!r.ok)throw Error('Consulta indisponível; confira o servidor e os registros locais.');render(await r.json());}catch(e){el('platform-error').innerHTML=`<p class="hfl-warning">${esc(e.message)} Use “Atualizar visão” para consultar novamente.</p>`;el('platform-error').hidden=false;el('platform-updated').textContent='Estado indisponível · nenhuma ação foi iniciada.';}finally{running=false;el('platform-refresh').disabled=false;}}
   el('platform-refresh').addEventListener('click',refresh);
   const laboratory=el('home-laboratory');let laboratoryLoaded=false;
-  function labRoute(){const target=location.hash?document.getElementById(location.hash.slice(1)):null;if(target&&laboratory.contains(target)){laboratory.open=true;target.scrollIntoView();}if(laboratory.open&&!laboratoryLoaded){laboratoryLoaded=true;refresh();}}
+  function labRoute(){const target=location.hash?document.getElementById(location.hash.slice(1)):null;if(target&&laboratory.contains(target)){laboratory.open=true;target.scrollIntoView();}if(location.hash==='#audit'&&laboratory.open&&!laboratoryLoaded){laboratoryLoaded=true;refresh();}}
   laboratory.addEventListener('toggle',labRoute);window.addEventListener('hashchange',labRoute);labRoute();
 })();
