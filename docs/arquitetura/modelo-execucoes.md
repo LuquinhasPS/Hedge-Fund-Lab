@@ -1,6 +1,25 @@
 # Modelo da Central de Execuções e dos experimentos
 
-[Plano](README.md) · [Central](central.md) · [Experimentos](experimento.md) · [Fluxos](modelo-fluxos.md) · [Q25](decisoes.md) · Proposta técnica
+[Plano](README.md) · [Central](central.md) · [Experimentos](experimento.md) · [Fluxos](modelo-fluxos.md) · [DP-78](decisoes.md) · Escopo aprovado e desenho físico proposto
+
+## Escopo aprovado · DP-78
+
+Versionar experimentos e agrupar as execuções em lotes, cenários e repetições independentes. Processar cenários em paralelo com tarefas híbridas, checkpoints configuráveis, pausa e retomada. Permitir reprocessamento seletivo com vínculo à execução de origem, resultados parciais e comparações durante o processamento. Indicar cobertura e repetições concluídas nos rankings provisórios.
+
+### Detalhamento e retenção por classificação
+
+| Nível cumulativo | Conteúdo disponível |
+|---|---|
+| Resumido | Configuração, métricas, patrimônio final e custos |
+| Operacional | Evolução diária, saldos, posições, operações e decisões finais |
+| Analítico | Pareceres, indicadores, consensos, regras, justificativas e resultados intermediários |
+| Depuração completa | Entradas e saídas detalhadas, respostas, variáveis, tentativas, caminhos e tempos conforme as permissões |
+
+O usuário pode definir a política antes do lote. Por exemplo, preservar o resumo de todos, os dados operacionais dos 100 melhores, os analíticos dos 20 melhores e a depuração completa dos cinco primeiros. O maior detalhamento aplicável prevalece. Manter o mínimo obrigatório de auditoria, integridade e contabilização em todos os níveis. Proteger dados privados e excluir segredos.
+
+Combinar o critério de classificação com a [avaliação de desempenho](desempenho.md). Estimar o pico de armazenamento temporário antes de iniciar. Manter os detalhes necessários até consolidar a classificação, incluindo respostas que não possam ser reproduzidas. Só aplicar descarte após verificar os vínculos com outros resultados e snapshots. Informar o nível efetivamente retido e quais consultas continuam disponíveis.
+
+**Proposta de validação.** Para cenários com repetições, classificar o cenário pela métrica agregada e aplicar a retenção às repetições correspondentes. Fixar desempate e tratamento de falhas antes do disparo. Simular pausa durante a classificação e conferir que nenhum detalhe é descartado pelo ranking parcial.
 
 ## Da hipótese à execução
 
@@ -36,7 +55,7 @@ Os modos nova execução, reutilização inteligente e reprodução histórica s
 
 ## Fila, pausa e recuperação
 
-Proposta híbrida de granularidade. Usar blocos ajustáveis de pregões para cálculos rápidos e tarefas separadas para operações demoradas ou independentes. Manter ordenação dentro da carteira e paralelizar cenários isolados. Um checkpoint por pregão confirmado e registros duráveis em torno de efeitos externos permitem retomar dentro de um bloco. Medir a sobrecarga antes de fixar tamanhos.
+Granularidade híbrida aprovada. Permitir checkpoints por pregão, bloco, etapa de pipeline, chamada de IA confirmada, pausa ou intervalo configurado, preservando os registros indispensáveis à retomada. Usar blocos ajustáveis de pregões para cálculos rápidos e tarefas separadas para operações demoradas ou independentes. Manter ordenação dentro da carteira e paralelizar cenários isolados. Um checkpoint por pregão confirmado e registros duráveis em torno de efeitos externos permitem retomar dentro de um bloco. Medir a sobrecarga antes de fixar tamanhos.
 
 Os estados propostos são na fila, em execução, aguardando dependência ou autorização, pausando, pausada, concluída, falhou e cancelada. Registrar motivo e estado de cobertura separadamente. Uma pausa preserva a execução. Cancelar impede novas etapas e preserva o que foi confirmado. Tratar conclusões tardias e custos pendentes mesmo após o cancelamento. A falha de um cenário independente não deve invalidar os demais.
 

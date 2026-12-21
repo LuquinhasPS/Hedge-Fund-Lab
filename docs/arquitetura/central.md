@@ -2,7 +2,7 @@
 
 [Plano](README.md) · [DP-68](decisoes.md) · [Pipelines](pipelines.md) · [Custos](custos.md)
 
-[Modelo de execuções e experimentos em discussão](modelo-execucoes.md) · Q25
+[Execuções híbridas e retenção por classificação](modelo-execucoes.md) · DP-78
 
 ## Decisão aprovada
 

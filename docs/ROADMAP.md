@@ -10,7 +10,7 @@ Ela define o destino do produto; este roadmap define a ordem para chegar lá.
 [Início](../INICIO.md) · [Estado atual](ESTADO_ATUAL.md) ·
 [Documentação e evidências](README.md)
 
-## Próxima versão do fork · DP-38 a DP-77
+## Próxima versão do fork · DP-38 a DP-78
 
 O [plano de produto e arquitetura](arquitetura/README.md) concentra o trabalho
 novo. O [motor de estratégias](arquitetura/motor.md) descreve as composições
@@ -35,8 +35,11 @@ A DP-60 define a reconstrução do zero. A DP-61 fixa repositório novo, Docker 
 
 ### Próximas entregas propostas
 
-1. A DP-75 aprova a [biblioteca híbrida e os templates do usuário](arquitetura/componentes.md). A DP-76 aprova herança controlada, templates compostos e bancada de testes. A DP-77 aprova a [compilação híbrida e os recursos dos fluxos](arquitetura/modelo-fluxos.md).
-2. Validar o [modelo de execuções e experimentos](arquitetura/modelo-execucoes.md) em Q25. Integrar o modelo relacional de estratégias, pipelines, execuções, carteiras e resultados. Validar a persistência das variantes (Q8) e a precedência das fontes (Q20).
+A DP-75 aprova a [biblioteca híbrida e os templates do usuário](arquitetura/componentes.md). A DP-76 aprova herança controlada, templates compostos e bancada de testes. A DP-77 aprova a [compilação híbrida e os recursos dos fluxos](arquitetura/modelo-fluxos.md).
+A DP-78 aprova o [processamento híbrido e a retenção por classificação](arquitetura/modelo-execucoes.md).
+
+1. Fechar [carteiras, contabilidade e operações simuladas](arquitetura/carteiras.md) em Q26.
+2. Integrar resultados, métricas, replays e auditoria ao modelo relacional. Validar a persistência das variantes (Q8) e a precedência das fontes (Q20).
 3. Fechar a [stack](arquitetura/stack.md) em Q7, definir contratos de API e do motor e planejar o novo repositório com Docker Compose.
 4. Implementar uma primeira simulação local sem IA, com dados fixos e média móvel. Verificar retomada sem duplicação, caixa e posições por pregão, isolamento e replay sem recálculo.
 5. Ampliar para agentes simulados, integração autorizada com Gemini e editor de nível 3 antes do lançamento. Avaliar importações antigas separadamente em Q6.

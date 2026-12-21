@@ -19,6 +19,7 @@ A pergunta central do laboratório é **o que mudou no resultado quando alterei 
 | Como criar e reutilizar componentes e templates | [Biblioteca de componentes](componentes.md) |
 | Como representar estratégias e pipelines | [Modelo de fluxos](modelo-fluxos.md) |
 | Como modelar lotes, tarefas e retomadas | [Modelo de execuções e experimentos](modelo-execucoes.md) |
+| Como contabilizar operações simuladas | [Carteiras e livro de lançamentos](carteiras.md) |
 | Como coordenar tarefas | [Central de Execuções](central.md) |
 | Quais tecnologias avaliar | [Stack proposta](stack.md) |
 | Como automatizar fontes de dados | [Pipelines e motor compartilhado](pipelines.md) |
@@ -53,7 +54,7 @@ Criar uma estratégia por texto é uma forma de preencher o mesmo modelo. Por ex
 
 ## Ordem de trabalho
 
-1. **Agora** — a DP-77 aprova a [compilação híbrida e os recursos dos fluxos](modelo-fluxos.md). Discutir o [modelo de execuções e experimentos](modelo-execucoes.md) em Q25.
+1. **Agora** — a DP-78 aprova o [processamento híbrido e a retenção por classificação](modelo-execucoes.md). Discutir [carteiras e contabilidade simulada](carteiras.md) em Q26.
 2. **Desenho técnico** — detalhar domínio, permissões, limites de custo, sequência de execução e histórico. Depois desenhar o banco, os contratos de API e eventuais importações (Q6).
 3. **Validação interna** — provar os níveis 1 e 2 em uma estrutura fixa de teste, inicialmente com dados controlados e respostas simuladas. Validar as autorizações de conexão com credenciais fictícias antes dos testes de integração com Gemini.
 4. **Acompanhamento** — vincular versões a carteiras, agendar ciclos e disponibilizar resultados persistidos. Preservar a consulta de replays. Planejar a interface depois de validar o motor.

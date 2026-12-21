@@ -49,6 +49,8 @@ Os perfis são pontos de partida para comparar a mesma estratégia. Mostrar as h
 
 ### Motor contábil
 
+[Proposta de livro contábil, posições e saldos](carteiras.md) · Q26
+
 Registrar compras, vendas, reservas e liberações de caixa, liquidações pendentes, aportes, retiradas, custos, dividendos, JCP, desdobramentos e grupamentos. Apurar posição, preço médio e resultados realizados e não realizados. Distinguir caixa disponível, bloqueado e valores a liquidar.
 
 Vincular cada movimentação à origem. Uma proposta sem execução não altera a posição. Uma ordem de 100 unidades com execução parcial de 40 gera posição pelas 40 executadas. Ao cancelar as outras 60, liberar apenas a reserva remanescente. Retomar a simulação não pode duplicar o lançamento. Calcular saldos e posições incrementalmente e conferir sua reconstrução pelo histórico.

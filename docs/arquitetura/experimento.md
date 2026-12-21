@@ -2,7 +2,7 @@
 
 [Voltar ao plano](README.md) · [Decisões DP-45 a DP-48](decisoes.md) · 21/12/2026
 
-[Modelo de execuções e experimentos em discussão](modelo-execucoes.md) · Q25
+[Execuções híbridas e retenção por classificação](modelo-execucoes.md) · DP-78
 
 ## DP-46 · Cinco tipos de experimento
 
