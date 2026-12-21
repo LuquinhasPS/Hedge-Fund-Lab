@@ -6,7 +6,7 @@
 
 Em Conexões, Lucas escolhe Gemini, dá um nome à conexão, informa a chave e confirma o teste após ver se haverá consumo. A plataforma exibe a situação da conexão e permite substituí-la ou desconectá-la. Ao executar uma estratégia, Lucas escolhe uma das próprias conexões compatíveis com o modelo.
 
-Se Matheus clonar a estratégia, ele recebe a configuração e os prompts compartilháveis. Para fazer chamadas, precisa vincular uma conexão dele. A cópia não transfere permissões, saldo, registros privados ou acesso à chave de Lucas.
+Se Matheus clonar a estratégia, ele recebe a configuração e os prompts compartilháveis. Para fazer chamadas, precisa vincular uma conexão autorizada conforme a política do [workspace](workspaces.md). A cópia não transfere permissões, saldo, registros privados ou acesso à chave de Lucas.
 
 Uma chave de API dá acesso aos recursos do projeto associado no provedor. Explicar ao usuário qual projeto ou conta pode consumir cota e gerar despesas, sem prometer cobertura por assinatura pessoal de chat. Consultar a [documentação de chaves do Gemini](https://ai.google.dev/gemini-api/docs/api-key).
 
@@ -48,6 +48,8 @@ Antes de habilitar outra marca, testar o adaptador com respostas gravadas. Bloqu
 - Estratégias determinísticas e replays existentes continuam funcionando sem chave.
 - O agendamento registra quem autorizou, com qual conexão, até quando e com qual limite. A autorização do ciclo atual não se estende a usuários novos.
 
-## Decisão pendente
+## Decisão pendente · Q3
+
+Definir quando usar a conexão pessoal, uma conexão do workspace ou uma autorização limitada de patrocínio. Distinguir o acesso para executar do acesso para administrar uma conexão.
 
 Guardar chaves para execuções futuras permite agendar tarefas sem a presença do usuário. A alternativa é pedir a chave por sessão e adiar o agendamento de IA individual. Recomenda-se decidir essa questão junto com autenticação, política de gastos e responsabilidade por dados enviados ao provedor.

@@ -43,7 +43,7 @@ Proposta inicial de um monólito modular em Python. O frontend acessa uma API. U
 
 | Módulo | De que cuida |
 |---|---|
-| Identidade e acesso | Usuários, propriedade, permissões e vínculos de credenciais |
+| Identidade e acesso | [Workspaces pessoais e colaborativos](workspaces.md), perfis, propriedade, permissões por recurso, auditoria e vínculos de credenciais |
 | Dados de mercado | Universos, pregões, preços, eventos corporativos, indicadores e versões dos dados. Separar as [convenções de mercado](execucao.md) e iniciar com ações da B3 |
 | Estratégias | Rascunhos, validação, componentes e publicação de versões |
 | Agentes e provedores | Prompts, capacidades de modelos, inferência, limites e medição de uso |

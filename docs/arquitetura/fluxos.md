@@ -71,6 +71,6 @@ O editor gera um rascunho visual editável. Evidenciar os parâmetros assumidos 
 5. Inspecionar e testar apenas um agente com resposta gravada, sem nova cobrança ou alteração da carteira.
 6. Gerar uma estratégia por texto, editar um parâmetro visualmente e validar o rascunho antes de publicá-lo.
 
-## Próxima discussão sugerida
+## Compartilhamento e permissões
 
-[Q5 · Compartilhamento e permissões](decisoes.md). Quando uma estratégia inclui um subfluxo privado, definir quem pode inspecionar seus prompts, copiar seus componentes, alterar versões, executar e assumir os custos.
+A [DP-58](workspaces.md) define o compartilhamento de fluxos e subfluxos. Restringir a inspeção de entradas, prompts e respostas conforme as permissões de cada componente, inclusive em testes parciais, cópias e exportações. Validar a autorização para gastar antes de chamadas pagas.

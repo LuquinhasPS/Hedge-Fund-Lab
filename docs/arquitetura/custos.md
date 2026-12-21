@@ -4,7 +4,7 @@
 
 ## Orçamento da execução
 
-O usuário pode configurar cinco limites simultâneos. Os valores abaixo são ilustrativos. Os gastos com IA ficam separados dos custos simulados de negociação.
+A DP-48 define cinco limites simultâneos. Em [espaços colaborativos](workspaces.md), considerar também o saldo autorizado para a equipe conforme a origem do custeio. Os valores abaixo são ilustrativos. Os gastos com IA ficam separados dos custos simulados de negociação.
 
 | Escopo | Exemplo | Consumo abrangido |
 |---|---:|---|

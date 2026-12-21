@@ -21,6 +21,7 @@ A pergunta central do laboratório é **o que mudou no resultado quando alterei 
 | Como selecionar ativos, importar séries e criar indicadores | [Central de Dados](dados.md) |
 | Como comparar resultados e selecionar configurações | [Desempenho e otimização](desempenho.md) |
 | Como montar, testar e criar fluxos por prompt | [Orquestração visual de nível 3](fluxos.md) |
+| Quem pode acessar, compartilhar e executar recursos | [Workspaces e permissões](workspaces.md) |
 | Como as partes da plataforma se relacionam | [Modelo de domínio e arquitetura](arquitetura.md) |
 | Como usar uma chave própria e adicionar provedores | [Integrações de IA](provedores.md) |
 | O que já foi decidido e o que falta resolver | [Registro de decisões](decisoes.md) |
@@ -38,11 +39,11 @@ Criar uma estratégia por texto é uma forma de preencher o mesmo modelo. Por ex
 
 ## Ordem de trabalho
 
-1. **Agora** — definir [usuários, permissões e compartilhamento em Q5](decisoes.md), incluindo o acesso a subfluxos privados e a autorização para executar.
+1. **Agora** — definir [credenciais, custeio e agendamentos em Q3](decisoes.md) para os espaços pessoais e de equipe.
 2. **Desenho técnico** — detalhar domínio, permissões, limites de custo, sequência de execução e histórico. Depois desenhar o banco, os contratos de API e a migração.
 3. **Validação interna** — provar os níveis 1 e 2 em uma estrutura fixa de teste, inicialmente com dados controlados e respostas simuladas. Integrar o Gemini com credenciais individuais se a proposta for aprovada.
 4. **Acompanhamento** — vincular versões a carteiras, agendar ciclos e disponibilizar resultados persistidos. Preservar a consulta de replays. Planejar a interface depois de validar o motor.
-5. **Nível 3 antes do lançamento** — implementar e validar o [editor de fluxo livre](fluxos.md), com subfluxos versionados, depuração visual, criação por prompt e controles obrigatórios. Usar o fluxo do TCC como referência.
+5. **Requisitos de lançamento** — validar os [workspaces colaborativos](workspaces.md) e o isolamento entre usuários. Implementar e validar o [editor de fluxo livre](fluxos.md), com subfluxos versionados, depuração visual, criação por prompt e controles obrigatórios. Usar o fluxo do TCC como referência.
 6. **Expansão** — ampliar ativos, provedores e ferramentas de criação. A programação isolada do nível 4 permanece no plano, sem data definida.
 
 Execução de ordens reais, oferta comercial e cobrança dos usuários exigem decisões próprias. O ciclo atual, os custos já autorizados e os arquivos históricos permanecem sob as regras existentes.

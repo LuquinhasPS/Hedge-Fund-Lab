@@ -26,6 +26,7 @@
 | DP-55 · 21/12/2026 | Lucas | Permitir [avaliação de desempenho personalizável](desempenho.md) com métricas por expressões, benchmarks compostos, análise de repetições, testes de robustez, atribuição e painéis configuráveis. Comparar resultados com as condições de cada experimento visíveis. | Complementa DP-46, DP-48 e DP-54 |
 | DP-56 · 21/12/2026 | Lucas | Permitir [rankings e objetivos de otimização](desempenho.md) com filtros, pesos, maximização e minimização. Selecionar entre configurações testadas e prever busca automática futura. | Resolve Q11 com DP-55 e preserva DP-48 |
 | DP-57 · 21/12/2026 | Lucas | Entregar [fluxo livre no nível 3](fluxos.md) já no lançamento, com entradas e saídas tipadas, validações obrigatórias, subfluxos reutilizáveis, depuração visual e criação e edição por prompt. Permitir que o usuário organize as decisões mantendo os controles de risco, segurança e integridade financeira. | Resolve Q12 e detalha DP-43. A programação de componentes próprios permanece no nível 4 |
+| DP-58 · 21/12/2026 | Lucas | Incluir [workspaces colaborativos](workspaces.md) desde o lançamento, com espaços pessoais e de equipe, cinco perfis, permissões por recurso, compartilhamento granular, versões, clonagem, isolamento e auditoria. Biblioteca pública e marketplace ficam para depois. | Resolve Q5 no escopo de acesso e compartilhamento. Complementa DP-48 e DP-57. Política de credenciais e custeio em Q3 |
 
 O aceite de uma direção de produto não autoriza novas despesas de IA, migrações de produção ou ordens reais. O histórico de [decisões anteriores](../DIRECAO_DO_PROJETO.md) continua disponível.
 
@@ -33,8 +34,7 @@ O aceite de uma direção de produto não autoriza novas despesas de IA, migraç
 
 | ID | Pergunta | Recomendação inicial, ainda aberta |
 |---|---|---|
-| Q3 | A chave de IA fica disponível para agendamentos? | Começar por Gemini e chave pessoal. Escolher entre credencial por sessão e conexão persistente protegida antes de implementar |
-| Q5 | Quem pode ver, copiar, editar, executar ou compartilhar uma estratégia e seus subfluxos? | Separar permissões por recurso. Definir acesso aos prompts, dependências privadas e responsabilidade pelos custos. Propor cópias sem carteira, credenciais, histórico privado ou autorização de execução |
+| Q3 | Quem autoriza, qual conexão paga e como agendar execuções de IA? | Definir o padrão entre conexão pessoal, conexão da equipe e patrocínio limitado. Avaliar Gemini inicialmente, armazenamento protegido, revogação e impacto nas tarefas agendadas |
 | Q6 | Como mover as estratégias atuais para o motor novo? | Começar por uma regra determinística e comparar por pregão. Mapear as versões multiagentes depois |
 | Q7 | Quais tecnologias e serviços serão adotados? | Avaliar Python modular, PostgreSQL e trabalho assíncrono após definir os contratos. Justificar dependências com uma necessidade medida |
 
