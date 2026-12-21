@@ -2,7 +2,7 @@
 
 [Plano](README.md) · [DP-59](decisoes.md) · 21/12/2026
 
-[Modelo relacional de conexões e consumo de IA em discussão](consumo-ia.md) · Q19
+[Autorização híbrida e limites de consumo](consumo-ia.md) · DP-72
 
 ## Escopo de lançamento
 

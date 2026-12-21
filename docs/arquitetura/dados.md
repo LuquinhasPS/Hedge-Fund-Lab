@@ -2,6 +2,8 @@
 
 [Plano](README.md) · [Decisões DP-53 e DP-54](decisoes.md) · 21/12/2026
 
+[Modelo relacional e consultas históricas em discussão](modelo-dados.md) · Q20
+
 ## DP-53 · Uma base comum para o laboratório
 
 A Central de Dados atende agentes, estratégias, carteiras, gestores, regras de risco e experimentos. O primeiro universo implementado será o de ações da B3, conforme a [arquitetura multiativos](execucao.md). O escopo aprovado contempla as capacidades abaixo. A escolha dos fornecedores, a cobertura contratada e os detalhes técnicos ainda precisam de validação.

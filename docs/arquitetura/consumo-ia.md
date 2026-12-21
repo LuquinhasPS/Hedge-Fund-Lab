@@ -1,6 +1,6 @@
 # Modelo de conexões e autorização de consumo de IA
 
-[Plano](README.md) · [Conexões](provedores.md) · [Custos](custos.md) · [Permissões](permissoes.md) · Proposta para Q19
+[Plano](README.md) · [Conexões](provedores.md) · [Custos](custos.md) · [Permissões](permissoes.md) · DP-72 · Política aprovada, modelo relacional proposto
 
 ## Quem executa, quem autoriza e qual conta assume o custo
 
@@ -44,6 +44,11 @@ Restam US$ 1,00 no teto da equipe. A reserva de US$ 0,70 de A deixa US$ 0,30. B 
 
 Testar com dois workers reais, inverter a ordem de chegada, repetir uma confirmação e revogar a autorização durante uma pausa. Conferir que nenhuma operação duplica a cobrança contabilizada e que o saldo de outra conexão não é utilizado.
 
-## Ponto em discussão
+## DP-72 · Autorização híbrida
 
-Permitir autorização por execução, recorrente com prazo e teto, ou uma combinação das duas? Sugestão inicial de confirmação por execução para testes avulsos e autorização recorrente explícita para rotinas, sempre revogável e com limites.
+Permitir confirmação individual para uma execução ou autorização recorrente explícita com prazo, escopo e teto. Configurar por finalidade e combinar as duas modalidades, inclusive para exigir aprovação adicional acima de um valor. Antes do início, mostrar executor, autorizador, conexão pagadora, estimativa e limites. Um teste avulso pode exigir confirmação individual, enquanto um pipeline diário usa uma autorização recorrente válida.
+
+- Limitar valores monetários por hora, dia, semana e mês, além dos escopos da DP-48. Configurar também limites de tokens, chamadas e tarefas simultâneas.
+- Restringir usuários, perfis, workspaces, estratégias, agentes, pipelines, experimentos, execuções e modelos permitidos. Verificar todas as condições aplicáveis e a validade do acesso.
+- Permitir alertas progressivos, aprovação adicional por valor, suspensão imediata de novas chamadas e revogação a qualquer momento. Preservar a contabilização de chamadas já enviadas. Um alerta ou uma confirmação individual não elimina os demais tetos.
+- Na modelagem física, distinguir contadores por período de vagas simultâneas. Uma chamada finalizada devolve a vaga, preservando o consumo do período. Revalidar antes de cada nova chamada ou retomada.
