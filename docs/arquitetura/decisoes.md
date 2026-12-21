@@ -17,6 +17,7 @@
 | DP-46 · 21/12/2026 | Lucas | Permitir cinco [tipos de experimento](experimento.md) para medir desempenho, consistência e sensibilidade. Backtest simples, comparativo, repetições, variação de parâmetros e walk-forward. | Detalha DP-38 para a próxima versão |
 | DP-47 · 21/12/2026 | Lucas | Oferecer nova execução, reutilização inteligente e reprodução histórica. Separar geração de novas amostras de auditoria de respostas anteriores. | Complementa DP-45 e resolve com DP-48 a Q4 |
 | DP-48 · 21/12/2026 | Lucas | Adotar [orçamentos em cinco níveis](custos.md), alertas, interrupção, pausa, troca autorizada de modelo, painel de consumo e retomada para controlar gastos e preservar progresso. | Complementa DP-47. Mantém autorizações atuais |
+| DP-49 · 21/12/2026 | Lucas | Criar uma [biblioteca de agentes](agentes.md) reutilizáveis e versionados, com personalização do modelo, prompts, entradas, saídas, memória e avaliação individual. Separar as configurações do agente das de cada participação para reutilizá-lo sem alterar outras estratégias. | Complementa DP-40, DP-44 e DP-45. Preserva a DP-43 |
 
 O aceite de uma direção de produto não autoriza novas despesas de IA, migrações de produção ou ordens reais. O histórico de [decisões anteriores](../DIRECAO_DO_PROJETO.md) continua disponível.
 

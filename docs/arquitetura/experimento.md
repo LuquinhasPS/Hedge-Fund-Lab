@@ -61,7 +61,7 @@ O [teste dos quatro caminhos do motor](motor.md) complementa este experimento e 
 ### Comportamento proposto para validação
 
 1. Escolher uma execução de referência acessível ao usuário e criar uma nova execução vinculada a ela. Preservar a original. Se o prompt mudar, registrar a nova versão.
-2. Conferir a compatibilidade por agente e por chamada. Comparar modelo, parâmetros, prompt efetivo, dados disponíveis no instante da decisão e entradas recebidas de outras etapas. Se faltar evidência para a comparação, marcar a resposta como incompatível.
+2. Conferir a compatibilidade por agente e por chamada. Comparar modelo, parâmetros, prompt efetivo, [memória fornecida ao agente](agentes.md), dados disponíveis no instante da decisão e entradas recebidas de outras etapas. Se faltar evidência para a comparação, marcar a resposta como incompatível.
 3. Separar na prévia os agentes selecionados, as respostas reutilizáveis e as chamadas adicionais previstas. Indicar o que dependerá do resultado dos próximos pregões.
 4. Reavaliar as etapas afetadas e respeitar a autorização de gastos. Se uma chamada adicional ficar fora da autorização, impedir o envio e aplicar a [política de custos](custos.md) configurada.
 5. No replay, distinguir parecer novo de parecer reutilizado, identificar a origem e mostrar o motivo de cada recálculo. Uma repetição parcial não equivale a uma amostra inteiramente nova.
