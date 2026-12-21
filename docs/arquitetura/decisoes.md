@@ -36,6 +36,7 @@
 | DP-65 · 21/12/2026 | Lucas | Adotar [contratos padronizados e extensíveis](contratos.md). Permitir que saídas compatíveis alimentem outros componentes como variáveis, inclusive em expressões no nível 2. Preservar campos e controles obrigatórios. | Resolve Q13 |
 | DP-66 · 21/12/2026 | Lucas | Adotar [histórico híbrido](historico.md) com retenção configurável, preservação das evidências e janelas necessárias. Permitir reutilizar séries de agentes entre estratégias com controle de versões, acesso, compatibilidade e corte temporal para evitar inferências repetidas. | Resolve Q14 |
 | DP-67 · 21/12/2026 | Lucas | Criar [pipelines de dados independentes](pipelines.md). Compartilhar motor de fluxos, editor, componentes, agendamento e custos entre pipelines, estratégias e experimentos. Incluir atualização incremental, dependências, vínculos de versão, políticas de falha e monitoramento. | Resolve Q15 e amplia o escopo do motor da DP-62 |
+| DP-68 · 21/12/2026 | Lucas | Adotar a [Central de Execuções](central.md) com fila inicial em PostgreSQL, prioridades configuráveis, paralelismo conforme dependências, perfis de recursos, recuperação, compartilhamento compatível e monitoramento em tempo real. | Resolve Q16 e fixa a fila em Q7 |
 
 O aceite de uma direção de produto não autoriza novas despesas de IA, migrações de produção ou ordens reais. O histórico de [decisões anteriores](../DIRECAO_DO_PROJETO.md) continua disponível.
 
@@ -44,9 +45,8 @@ O aceite de uma direção de produto não autoriza novas despesas de IA, migraç
 | ID | Pergunta | Recomendação inicial, ainda aberta |
 |---|---|---|
 | Q6 | Quais estratégias ou históricos antigos vale importar? | Validar primeiro o motor novo com dados controlados, sem depender de migração |
-| Q7 | Quais tecnologias e serviços serão adotados? | DP-61 e DP-62 fixam ambiente e módulos. Avaliar tecnologias, volumes, persistência e concorrência |
+| Q7 | Quais tecnologias e serviços serão adotados? | DP-61, DP-62 e DP-68 fixam ambiente, módulos e fila. Avaliar a [stack proposta](stack.md) e validar volumes e persistência |
 | Q8 | Como publicar estratégias e testar variações? | DP-64 define a personalização. Validar a persistência e a publicação das [variantes](estrategias.md) |
-| Q16 | Como priorizar tarefas e coordenar pedidos simultâneos da mesma fonte? | Validar [concorrência, prazos e cancelamento](pipelines.md) com duas carteiras e um backtest longo |
 
 ## Como registrar a próxima decisão
 

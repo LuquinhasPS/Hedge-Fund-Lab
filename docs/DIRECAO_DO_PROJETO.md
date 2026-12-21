@@ -32,7 +32,7 @@ com perfis, compartilhamento por recurso, isolamento e auditoria. A DP-59 define
 [Central de Conexões](arquitetura/provedores.md), com Gemini no lançamento e modelos locais previstos para depois. A DP-60 define a reconstrução web do zero, com desenvolvimento local e publicação da nova versão adiada até estar pronta. A DP-61 fixa repositório novo, Docker Compose e armazenamento local inicial.
 A DP-62 aprova o [backend modular](arquitetura/backend.md). A DP-63 combina entidades relacionais reutilizáveis com uma [composição imutável em JSON](arquitetura/estrategias.md) por versão publicada. A DP-64 permite [variantes experimentais](arquitetura/estrategias.md) com alterações de parâmetros, componentes e fluxo vinculadas à versão original.
 A DP-65 aprova [contratos extensíveis](arquitetura/contratos.md) e o uso de saídas compatíveis como variáveis em outros componentes. A DP-66 aprova a [retenção híbrida e o uso de históricos de agentes entre estratégias](arquitetura/historico.md).
-A DP-67 aprova [pipelines independentes e motor compartilhado](arquitetura/pipelines.md) entre pipelines, estratégias e experimentos. Ver o
+A DP-67 aprova [pipelines independentes e motor compartilhado](arquitetura/pipelines.md) entre pipelines, estratégias e experimentos. A DP-68 define a [Central de Execuções](arquitetura/central.md) e o PostgreSQL como primeira fila. Ver o
 [desenho proposto do motor](arquitetura/motor.md). O [plano de produto e arquitetura](arquitetura/README.md) organiza
 essa etapa. O [registro de decisões](arquitetura/decisoes.md) preserva as
 escolhas e perguntas abertas. As seções abaixo documentam a direção anterior

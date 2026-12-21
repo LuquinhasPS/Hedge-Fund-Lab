@@ -11,6 +11,8 @@ A pergunta central do laboratório é **o que mudou no resultado quando alterei 
 | Para consultar | Documento |
 |---|---|
 | O que entra primeiro e como validar | [Primeiro experimento](experimento.md) |
+| Como coordenar tarefas | [Central de Execuções](central.md) |
+| Quais tecnologias avaliar | [Stack proposta](stack.md) |
 | Como automatizar fontes de dados | [Pipelines e motor compartilhado](pipelines.md) |
 | Como reutilizar históricos entre estratégias | [Histórico de variáveis](historico.md) |
 | Como usar saídas como variáveis | [Contratos dos componentes](contratos.md) |
@@ -43,7 +45,7 @@ Criar uma estratégia por texto é uma forma de preencher o mesmo modelo. Por ex
 
 ## Ordem de trabalho
 
-1. **Agora** — discutir prioridades e concorrência em Q16. A DP-67 define os [pipelines e o motor compartilhado](pipelines.md). A DP-66 aprova o [histórico híbrido](historico.md). A DP-65 aprova os [contratos extensíveis](contratos.md). A DP-64 permite [variantes experimentais](estrategias.md) sobre a estrutura aprovada em DP-62 e DP-63. DP-60 e DP-61 definem a reconstrução em repositório novo com [Docker Compose e armazenamento local](tecnica.md).
+1. **Agora** — discutir a [stack proposta](stack.md) em Q7. A DP-68 define a [Central de Execuções](central.md) e a fila inicial em PostgreSQL. A DP-67 define os [pipelines e o motor compartilhado](pipelines.md). A DP-66 aprova o [histórico híbrido](historico.md). A DP-65 aprova os [contratos extensíveis](contratos.md). A DP-64 permite [variantes experimentais](estrategias.md) sobre a estrutura aprovada em DP-62 e DP-63. DP-60 e DP-61 definem a reconstrução em repositório novo com [Docker Compose e armazenamento local](tecnica.md).
 2. **Desenho técnico** — detalhar domínio, permissões, limites de custo, sequência de execução e histórico. Depois desenhar o banco, os contratos de API e eventuais importações (Q6).
 3. **Validação interna** — provar os níveis 1 e 2 em uma estrutura fixa de teste, inicialmente com dados controlados e respostas simuladas. Validar as autorizações de conexão com credenciais fictícias antes dos testes de integração com Gemini.
 4. **Acompanhamento** — vincular versões a carteiras, agendar ciclos e disponibilizar resultados persistidos. Preservar a consulta de replays. Planejar a interface depois de validar o motor.

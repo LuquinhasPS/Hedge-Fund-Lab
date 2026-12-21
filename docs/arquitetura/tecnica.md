@@ -6,7 +6,7 @@
 
 Construir a aplicação web do zero. Usar o laboratório atual como referência de comportamento e manter sua operação independente. Desenvolver localmente e adiar a publicação da nova versão na Railway até que esteja pronta e a troca seja autorizada.
 
-Usar um repositório novo, Docker Compose e armazenamento local nesta primeira etapa. A quantidade de volumes e as tecnologias abaixo continuam em discussão.
+Usar um repositório novo, Docker Compose e armazenamento local nesta primeira etapa. A DP-68 define a [Central de Execuções](central.md) e o PostgreSQL para a primeira fila. A quantidade de volumes e as demais escolhas da [stack](stack.md) continuam em discussão.
 
 ## Organização proposta
 
@@ -38,7 +38,7 @@ flowchart LR
 | PostgreSQL | Registrar workspaces, versões, tarefas, autorizações, reservas, lançamentos e resumos de leitura |
 | Armazenamento de arquivos | Guardar séries e artefatos volumosos com referências verificáveis e acesso por workspace |
 
-A primeira opção a testar é uma tabela de tarefas no PostgreSQL com reserva temporária, recuperação de tarefas abandonadas e restrição de unicidade por agendamento e janela. Medir fila, tempo de espera e concorrência antes de decidir sobre Redis ou outro serviço de mensageria. Prever prioridade para o ciclo diário e limite de paralelismo por workspace. Medir se a prioridade basta ou se o ciclo exige capacidade dedicada.
+A fila inicial usa PostgreSQL. Testar uma tabela de tarefas com reserva temporária, recuperação de tarefas abandonadas e restrição de unicidade por agendamento e janela. Medir fila, tempo de espera e concorrência antes de decidir sobre Redis ou outro serviço de mensageria. Prever prioridade para o ciclo diário e limite de paralelismo por workspace. Medir se a prioridade basta ou se o ciclo exige capacidade dedicada.
 
 ## O que precisa sobreviver a um reinício
 

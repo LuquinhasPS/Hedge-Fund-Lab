@@ -12,7 +12,7 @@ Começar com um monólito modular. A API recebe comandos e consultas. O worker e
 | Conexões e custos | Credenciais, provedores, reservas e consumo | Executar uma chamada autorizada dentro do orçamento |
 | Dados de mercado | Ativos, séries, eventos, indicadores e publicação dos resultados de pipelines | Obter apenas o que estava disponível até o instante simulado |
 | Estratégias | Bibliotecas de componentes, composição, validação e publicação | Fixar as versões de agentes, gestores, regras e subfluxos |
-| Experimentos e execuções | Repetições, agenda, relógio, progresso e retomada | Criar três execuções isoladas para um experimento |
+| Experimentos e execuções | [Central de Execuções](central.md), repetições, agenda, relógio, progresso e retomada | Criar três execuções isoladas para um experimento |
 | Motor de fluxos | Avaliar dependências e componentes de pipelines, estratégias e experimentos. Nas estratégias, resolver conflitos e aplicar regras de risco | Devolver proposta de alocação e justificativas |
 | Carteiras | Simular ordens, aplicar custos e registrar caixa e posições | Registrar uma operação uma única vez |
 | Resultados | Métricas, comparações, replay e exportação | Consultar a decisão de um pregão e suas evidências |

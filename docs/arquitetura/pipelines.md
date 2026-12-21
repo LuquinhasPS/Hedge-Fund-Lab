@@ -41,9 +41,9 @@ Permitir por dependência espera com prazo, novas tentativas limitadas, último 
 
 Cada pipeline tem autorização de uso, limites de custo, histórico de execuções e monitoramento da fonte. Exibir última atualização bem-sucedida, cobertura, atrasos, falhas, tentativas e consumo. Consultar uma série compartilhada não transfere a credencial do produtor nem concede autorização para novas despesas.
 
-## Próxima decisão · Q16
+## Cenário de validação da [Central de Execuções](central.md) · DP-68
 
-Como ordenar tarefas concorrentes e tratar uma atualização solicitada por vários consumidores? Proposta para discussão local:
+Validar localmente a concorrência e o compartilhamento de resultados.
 
 1. Duas carteiras aguardam a mesma série de sentimento enquanto um backtest longo está em andamento. Se fonte, versão, janela, entradas, memória e autorizações forem compatíveis, coordenar uma única atualização com uma reserva de custo.
 2. A atualização herda o prazo mais próximo das carteiras. O backtest cede capacidade entre etapas seguras e retoma do último progresso confirmado. Evitar espera indefinida dos experimentos.
