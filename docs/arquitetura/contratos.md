@@ -33,6 +33,6 @@ Se o valor for 0,72, a regra reduz o limite de exposição de 20% para 10%. Com 
 - Ao trocar um componente em uma variante, destacar todos os consumidores afetados por campos removidos ou incompatíveis. Aplicar as mesmas verificações aos rascunhos gerados por prompt.
 - No replay, mostrar a origem, o valor consumido e a decisão resultante conforme as permissões. Usar referências à evidência original para evitar cópias por consumidor.
 
-## Próxima pergunta · Q14
+## Histórico das variáveis · DP-66
 
-Quais saídas podem formar séries ao longo dos pregões? Discutir janelas, lacunas, isolamento entre execuções e retenção. Por exemplo, comparar a confiança atual com a média dos cinco pregões anteriores, excluindo o atual. Esta proposta de histórico permanece em aberto.
+A [política híbrida](historico.md) permite consultar observações anteriores e reutilizar séries de agentes entre estratégias com controle de origem, acesso e disponibilidade temporal.

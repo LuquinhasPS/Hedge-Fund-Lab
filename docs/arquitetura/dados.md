@@ -25,6 +25,8 @@ Preservar a lista efetiva usada em cada revisão e os motivos de inclusão ou ex
 - **Expansão.** Prever barras de 60, 30, 15, 5 e 1 minuto e, posteriormente, negócios individuais. Exigir fonte compatível com a granularidade escolhida. Uma série diária não determina a ordem dos movimentos dentro do pregão.
 - **Séries do usuário.** Aceitar CSV, Excel, JSON e Parquet. Permitir mapear colunas, instrumento, unidade, fuso, data de referência e instante de disponibilidade. Mostrar prévia, duplicidades, lacunas e erros antes de publicar uma versão privada. O usuário poderá usar a série em indicadores, filtros e entradas de agentes.
 
+- **Séries de agentes.** A [DP-66](historico.md) permite publicar campos de saída como fontes versionadas para outras estratégias autorizadas. Verificar compatibilidade das entradas e disponibilidade de cada observação.
+
 ### Qualidade e reprodução
 
 Guardar origem, versão, instante de coleta, período de referência e momento em que o dado se tornou disponível. Um balanço referente a março divulgado em maio só pode alimentar análises a partir da divulgação. Uma revisão posterior gera outra versão. Manter o histórico que sustentou cada experimento.

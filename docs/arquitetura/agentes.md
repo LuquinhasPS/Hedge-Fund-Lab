@@ -43,6 +43,8 @@ Oferecer formatos de saída predefinidos com campos adicionais. Um analista pode
 
 **Isolamento.** Compartilhar a definição do agente preserva a separação das memórias. Cada participação usa apenas o histórico autorizado do respectivo usuário, estratégia, carteira e execução. Em uma simulação, o corte temporal vale também para resumos. Uma análise de quarta-feira não pode entrar em uma decisão de segunda-feira.
 
+**Histórico compartilhável.** A [DP-66](historico.md) permite publicar uma série de saídas com acesso controlado. A memória do agente continua isolada.
+
 **Reprocessamento.** Se o parecer de segunda mudar, verificar as próximas chamadas que o usaram diretamente ou por meio de um resumo. Mesmo com o mesmo ativo, prompt e preço, a memória pode ter mudado. Aplicar a [DP-45](experimento.md) e informar o impacto estimado antes de autorizar gastos adicionais. Uma pausa preserva o contexto da execução. Uma repetição independente começa sem o histórico de outra tentativa.
 
 ## Painel individual
