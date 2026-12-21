@@ -69,6 +69,8 @@ Cada função declara assinatura, tipos, unidades, frequência, tratamento de la
 
 ## Processamento e persistência propostos
 
+O indicador segue a [estrutura comum da biblioteca de componentes](componentes.md) aprovada na DP-75.
+
 Reutilizar as estruturas de [componentes](estrategias.md) e [séries](modelo-dados.md). Evitar duas fontes de verdade para a versão.
 
 | Registro | Responsabilidade |

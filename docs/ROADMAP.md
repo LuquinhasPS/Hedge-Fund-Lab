@@ -10,7 +10,7 @@ Ela define o destino do produto; este roadmap define a ordem para chegar lá.
 [Início](../INICIO.md) · [Estado atual](ESTADO_ATUAL.md) ·
 [Documentação e evidências](README.md)
 
-## Próxima versão do fork · DP-38 a DP-74
+## Próxima versão do fork · DP-38 a DP-75
 
 O [plano de produto e arquitetura](arquitetura/README.md) concentra o trabalho
 novo. O [motor de estratégias](arquitetura/motor.md) descreve as composições
@@ -35,7 +35,7 @@ A DP-60 define a reconstrução do zero. A DP-61 fixa repositório novo, Docker 
 
 ### Próximas entregas propostas
 
-1. Desenhar a biblioteca de componentes (Q22). Comparar indicador, agente e subfluxo para separar identidade, versão, contratos e parâmetros por uso.
+1. A DP-75 aprova a [biblioteca híbrida e os templates do usuário](arquitetura/componentes.md). Validar em Q23 a atualização de componentes derivados, os vínculos entre versões e as configurações por uso com um indicador, um agente e um subfluxo.
 2. Integrar o modelo relacional de estratégias, pipelines, execuções, carteiras e resultados. Validar a persistência das variantes (Q8) e a precedência das fontes (Q20).
 3. Fechar a [stack](arquitetura/stack.md) em Q7, definir contratos de API e do motor e planejar o novo repositório com Docker Compose.
 4. Implementar uma primeira simulação local sem IA, com dados fixos e média móvel. Verificar retomada sem duplicação, caixa e posições por pregão, isolamento e replay sem recálculo.

@@ -10,7 +10,7 @@ A DP-63 aprova a combinação de dados relacionais com uma composição imutáve
 |---|---|
 | `strategies` | Identidade estável, nome, workspace e proprietário |
 | `strategy_drafts` | Composição editável, versão de origem e revisão para detectar edições concorrentes. Guardar o layout visual separado da lógica |
-| `components` e `component_versions` | Biblioteca de agentes, indicadores, regras, consensos, gestores e subfluxos. Cada versão fixa comportamento, parâmetros permitidos, entradas e saídas |
+| `components` e `component_versions` | [Biblioteca de componentes e templates](componentes.md) para agentes, indicadores, regras, consensos, gestores e subfluxos. Cada versão fixa comportamento, parâmetros permitidos, entradas e saídas |
 | `strategy_versions` | Número da versão por estratégia, autor, data, versão de origem e JSON publicado com parâmetros efetivos e referências exatas |
 | `strategy_dependencies` | Índice derivado do JSON para descobrir quem usa cada versão de componente, inclusive dentro de subfluxos |
 | `runs` | Execução concreta com versão da estratégia, dados, ativos, período, custos, versão do motor e referências às evidências |

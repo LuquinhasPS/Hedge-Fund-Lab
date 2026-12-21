@@ -43,6 +43,7 @@
 | DP-72 · 21/12/2026 | Lucas | Adotar [autorização híbrida de IA](consumo-ia.md) por execução ou recorrente, combinando limites por período, valor, tokens, chamadas, concorrência, escopos, modelos, validade, alertas, aprovação adicional e suspensão. | Resolve Q19 e complementa DP-48 e DP-59 |
 | DP-73 · 21/12/2026 | Lucas | Permitir [políticas personalizadas de fontes](modelo-dados.md) do workspace ao experimento, com prioridade, exclusividade, validação cruzada, tolerâncias, revisão, suspensão, validade e painel de qualidade. | Resolve a política de fontes de Q20 e complementa DP-53 |
 | DP-74 · 21/12/2026 | Lucas | Aprovar a [biblioteca de indicadores](indicadores.md) com personalização, editores guiado e textual, criação por prompt, parâmetros otimizáveis, múltiplas saídas, dependências, prévia, depuração e armazenamento sob demanda, em cache, persistente ou automático. | Resolve Q21 e detalha DP-54 e DP-66 |
+| DP-75 · 21/12/2026 | Lucas | Modelar a [biblioteca de componentes](componentes.md) com tabelas compartilhadas, JSON e extensões por tipo. Permitir templates criados pelo usuário para reutilizar configurações e padronizar componentes. | Resolve Q22 e detalha DP-63 |
 
 O aceite de uma direção de produto não autoriza novas despesas de IA, migrações de produção ou ordens reais. O histórico de [decisões anteriores](../DIRECAO_DO_PROJETO.md) continua disponível.
 
@@ -54,7 +55,7 @@ O aceite de uma direção de produto não autoriza novas despesas de IA, migraç
 | Q7 | Quais tecnologias e serviços serão adotados? | DP-61, DP-62 e DP-68 fixam ambiente, módulos e fila. Avaliar a [stack proposta](stack.md) e validar volumes e persistência |
 | Q8 | Como publicar estratégias e testar variações? | DP-64 define a personalização. Validar a persistência e a publicação das [variantes](estrategias.md) |
 | Q20 | Como organizar a Central de Dados e consultar revisões históricas? | Validar o [modelo de dados](modelo-dados.md), o corte temporal e a precedência das políticas da DP-73 |
-| Q22 | Como representar os componentes reutilizáveis no banco? | Testar identidade e versão comuns, [contratos](contratos.md) e extensões por tipo com um indicador, um agente e um subfluxo. Separar definição publicada e configuração de cada uso |
+| Q23 | Como atualizar componentes derivados de templates? | Avaliar [origem versionada, comparação e aplicação seletiva em rascunho](componentes.md) e validar o desenho relacional |
 
 ## Como registrar a próxima decisão
 
