@@ -10,7 +10,7 @@ Ela define o destino do produto; este roadmap define a ordem para chegar lá.
 [Início](../INICIO.md) · [Estado atual](ESTADO_ATUAL.md) ·
 [Documentação e evidências](README.md)
 
-## Próxima versão do fork · DP-38 a DP-73
+## Próxima versão do fork · DP-38 a DP-74
 
 O [plano de produto e arquitetura](arquitetura/README.md) concentra o trabalho
 novo. O [motor de estratégias](arquitetura/motor.md) descreve as composições
@@ -31,10 +31,17 @@ A DP-57 inclui o [editor de fluxo livre](arquitetura/fluxos.md) no lançamento, 
 subfluxos reutilizáveis, depuração visual e criação por prompt.
 A DP-58 inclui [workspaces colaborativos](arquitetura/workspaces.md) no lançamento, com permissões por recurso e auditoria.
 A DP-59 inclui a [Central de Conexões](arquitetura/provedores.md) com Gemini no lançamento e modelos locais no futuro.
-A DP-60 define a reconstrução do zero. A DP-61 fixa repositório novo, Docker Compose e armazenamento local. A DP-62 define a [divisão do backend](arquitetura/backend.md) e a DP-63 aprova a [representação híbrida](arquitetura/estrategias.md). A DP-64 permite variantes experimentais vinculadas à versão original. A DP-65 define [contratos extensíveis e saídas como variáveis](arquitetura/contratos.md). A DP-66 aprova o [histórico híbrido e as séries de agentes](arquitetura/historico.md). A DP-67 define [pipelines independentes e motor compartilhado](arquitetura/pipelines.md). A DP-68 define a [Central de Execuções](arquitetura/central.md) e a fila inicial em PostgreSQL. A DP-69 define os [acessos vinculados](arquitetura/identidade.md). A DP-70 define a [propriedade por contexto](arquitetura/workspaces.md). A DP-71 aprova [perfis personalizados e permissões granulares](arquitetura/permissoes.md). A DP-72 define [autorizações híbridas de IA](arquitetura/consumo-ia.md). A DP-73 aprova [políticas de fontes](arquitetura/modelo-dados.md). Validar a precedência em Q20 e discutir a [biblioteca de indicadores](arquitetura/indicadores.md) em Q21. Avaliar a [stack](arquitetura/stack.md) em Q7 e validar a persistência em Q8. Importações seguem em Q6.
-Depois, comparar [opções de armazenamento dos replays](arquitetura/tecnica.md) por tamanho, tempo de consulta e fidelidade das evidências.
-Começar pelas ações da B3. Validar o [primeiro experimento](arquitetura/experimento.md)
-e desenhar os contratos, o banco e a migração.
+A DP-60 define a reconstrução do zero. A DP-61 fixa repositório novo, Docker Compose e armazenamento local. A DP-62 define a [divisão do backend](arquitetura/backend.md) e a DP-63 aprova a [representação híbrida](arquitetura/estrategias.md). A DP-64 permite variantes experimentais vinculadas à versão original. A DP-65 define [contratos extensíveis e saídas como variáveis](arquitetura/contratos.md). A DP-66 aprova o [histórico híbrido e as séries de agentes](arquitetura/historico.md). A DP-67 define [pipelines independentes e motor compartilhado](arquitetura/pipelines.md). A DP-68 define a [Central de Execuções](arquitetura/central.md) e a fila inicial em PostgreSQL. A DP-69 define os [acessos vinculados](arquitetura/identidade.md). A DP-70 define a [propriedade por contexto](arquitetura/workspaces.md). A DP-71 aprova [perfis personalizados e permissões granulares](arquitetura/permissoes.md). A DP-72 define [autorizações híbridas de IA](arquitetura/consumo-ia.md). A DP-73 aprova [políticas de fontes](arquitetura/modelo-dados.md). A DP-74 aprova a [biblioteca de indicadores](arquitetura/indicadores.md), incluindo criação por prompt e gerenciamento automático de armazenamento.
+
+### Próximas entregas propostas
+
+1. Desenhar a biblioteca de componentes (Q22). Comparar indicador, agente e subfluxo para separar identidade, versão, contratos e parâmetros por uso.
+2. Integrar o modelo relacional de estratégias, pipelines, execuções, carteiras e resultados. Validar a persistência das variantes (Q8) e a precedência das fontes (Q20).
+3. Fechar a [stack](arquitetura/stack.md) em Q7, definir contratos de API e do motor e planejar o novo repositório com Docker Compose.
+4. Implementar uma primeira simulação local sem IA, com dados fixos e média móvel. Verificar retomada sem duplicação, caixa e posições por pregão, isolamento e replay sem recálculo.
+5. Ampliar para agentes simulados, integração autorizada com Gemini e editor de nível 3 antes do lançamento. Avaliar importações antigas separadamente em Q6.
+
+Na primeira prova com ações da B3, validar o [experimento de referência](arquitetura/experimento.md) e comparar [opções de armazenamento dos replays](arquitetura/tecnica.md) por tamanho, tempo de consulta e fidelidade das evidências.
 
 ## Desempenho das consultas do laboratório
 

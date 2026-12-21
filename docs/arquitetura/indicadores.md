@@ -1,6 +1,29 @@
 # Biblioteca de indicadores e construtor de expressões
 
-[Plano](README.md) · [Dados](dados.md) · [Contratos](contratos.md) · [Q21](decisoes.md) · Proposta técnica
+[Plano](README.md) · [Dados](dados.md) · [Contratos](contratos.md) · [DP-74](decisoes.md) · Escopo aprovado
+
+## Escopo aprovado para o lançamento · DP-74
+
+A biblioteca reúne indicadores nativos, personalizados e compartilhados. Permitir múltiplas entradas e saídas, variáveis intermediárias, dependências entre indicadores, séries de agentes e parâmetros ajustáveis e otimizáveis com limites declarados. Incluir funções matemáticas, estatísticas, temporais e de comparação entre ativos. O catálogo exato, a representação interna e os critérios de desempenho seguem como propostas técnicas.
+
+## Criação por prompt
+
+O usuário pode descrever um indicador em linguagem natural. Gerar um rascunho editável nos modos guiado e textual, com fórmula, entradas, parâmetros, saídas, explicação, exemplo e prévia gráfica. Destacar hipóteses e solicitar informações indispensáveis que faltarem. Aplicar os mesmos controles de acesso, tipos, unidades, dependências e disponibilidade temporal da criação manual.
+
+Respeitar a [autorização de consumo](consumo-ia.md) para gerar o rascunho. A publicação depende de revisão explícita. Gerar uma fórmula não inicia um pipeline, não ativa um agendamento e não autoriza novas inferências.
+
+## Políticas de cálculo e armazenamento
+
+| Modo | Comportamento |
+|---|---|
+| Sob demanda | Calcular quando solicitado e preservar o que for necessário à auditoria |
+| Cache | Reutilizar resultados compatíveis por um período limitado |
+| Persistente | Manter uma série versionada com atualização incremental |
+| Automático | Escolher e revisar a política conforme o uso, dentro das permissões e limites configurados |
+
+No modo automático, avaliar frequência de uso, tempo de cálculo, espaço ocupado, consumidores dependentes, custo de reconstrução e disponibilidade das fontes. Mostrar métricas, política efetiva e motivo da escolha. Permitir ao usuário autorizado fixar outra política. Definir os limiares após medições.
+
+Preservar evidências, dados vinculados a snapshots, janelas necessárias e resultados que não possam ser reconstruídos fielmente. A otimização não concede acesso a dados privados nem autoriza chamadas pagas. Validar que a troca de política mantém os resultados e que um replay continua acessível após a limpeza do cache.
 
 ## O que o usuário salva
 
@@ -56,13 +79,13 @@ Reutilizar as estruturas de [componentes](estrategias.md) e [séries](modelo-dad
 | `series_dependencies` | Dependências resolvidas de séries calculadas. Extrair referências de componentes do mesmo documento para o índice de dependências |
 | `series_versions` e revisões | Vínculos concretos de entradas e saídas persistidas, fonte efetiva, parâmetros, método e blocos de valores |
 
-O servidor converte o texto ou os blocos em uma árvore de expressão validada. Persistir essa árvore como definição executável, derivar as representações visuais dela e rejeitar operações fora do catálogo. Nenhum acesso a código arbitrário, rede ou arquivos pela fórmula. Limitar tamanho, profundidade e custo. Um pedido por prompt, se oferecido, gera um rascunho sujeito às mesmas validações.
+O servidor converte o texto ou os blocos em uma árvore de expressão validada. Persistir essa árvore como definição executável, derivar as representações visuais dela e rejeitar operações fora do catálogo. Nenhum acesso a código arbitrário, rede ou arquivos pela fórmula. Limitar tamanho, profundidade e custo. Um pedido por prompt gera um rascunho sujeito às mesmas validações.
 
 Resolver dependências antes de calcular. Rejeitar ciclos, referências futuras e unidades incompatíveis. Exigir regra explícita de alinhamento quando frequências diferirem. Respeitar o corte de disponibilidade por observação e a [política de fontes](modelo-dados.md). Uma divisão por zero torna a saída afetada indisponível e deve indicar o motivo.
 
 Calcular a janela mínima pelo caminho de dependências. Uma média de três médias móveis de cinco pregões precisa de sete pregões completos. Com uma correção, invalidar os resultados alcançados pela dependência, inclusive os períodos subsequentes das funções recursivas. Preservar os resultados associados a snapshots anteriores.
 
-Reaproveitar cálculos idênticos somente após verificar acesso e compatibilidade de versões, parâmetros, entradas, ativo ou universo, calendário, corte temporal, política de fontes e contexto privado. Oferecer cálculo sob demanda, cache automático e publicação persistente via pipeline. Medir custo e frequência antes de definir o que manter em cache.
+Reaproveitar cálculos idênticos somente após verificar acesso e compatibilidade de versões, parâmetros, entradas, ativo ou universo, calendário, corte temporal, política de fontes e contexto privado.
 
 ## Primeira prova proposta
 

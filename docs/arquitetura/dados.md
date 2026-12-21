@@ -41,7 +41,7 @@ Distinguir preços brutos de ajustados e documentar os eventos incorporados em c
 
 ### Biblioteca de indicadores
 
-A [proposta de biblioteca e construtor](indicadores.md) detalha os editores, o catálogo de funções e a reutilização de cálculos em Q21.
+A DP-74 aprova a [biblioteca e o construtor de indicadores](indicadores.md) com editores sincronizados, criação por prompt e gestão automática de armazenamento.
 
 | Família | Exemplos previstos |
 |---|---|
