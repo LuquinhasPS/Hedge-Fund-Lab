@@ -1,12 +1,21 @@
-# Motor de estratégias · composição no nível 2
+# Motor de estratégias · composição e fluxo de decisão
 
-[Plano](README.md) · [Decisão DP-40](decisoes.md) · 21/12/2026
+[Plano](README.md) · [Decisões DP-40 e DP-43](decisoes.md) · 21/12/2026
 
-**Decidido por Lucas.** O nível 2 inclui estratégias sem IA, um agente que decide sozinho e grupos de analistas com ou sem consenso intermediário. Os controles obrigatórios de risco e execução valem para todas. O desenho técnico abaixo é uma proposta para implementar essa liberdade.
+**DP-43 · Fronteira entre níveis.** No nível 2, o usuário escolhe e configura os componentes disponíveis dentro de uma estrutura definida. No nível 3, decide como eles se conectam, em que ordem trabalham e quem recebe cada resultado. Essa distinção vale mesmo que a configuração seja feita por formulário. O nível 3 deve estar pronto antes do lançamento.
+
+| Exemplo | Nível |
+|---|---|
+| Alterar o percentual de consenso em uma etapa existente | 1 · Parâmetros |
+| Adicionar dois analistas ao mesmo grupo e configurar suas regras | 2 · Composição |
+| Encaminhar pareceres diretamente ao gestor ou intercalar uma votação | 3 · Fluxo |
+| Recriar a sequência de analistas, consenso, risco, gestor e compilador do TCC | 3 · Fluxo |
+
+Debates, rodadas de revisão e dependências sequenciais serão discutidos no desenho do nível 3. Não há compromisso de antecipar modelos prontos dessas interações no nível 2. Os controles obrigatórios de risco e execução valem em qualquer fluxo.
 
 ## Um motor para quatro caminhos
 
-Cada versão declara quem decide e qual resultado entrega. O laboratório monta o caminho ao validar a versão. No nível 2, a pessoa escolhe componentes e preenche parâmetros em um formulário. Desenhar conexões livremente fica para o nível 3.
+A tabela e o diagrama descrevem caminhos que o motor deve comportar. Durante os testes internos, a equipe pode fornecer estruturas fixas. A criação e a alteração desses caminhos pelo usuário pertencem ao nível 3.
 
 | Composição | Quem decide | Como chegar à proposta |
 |---|---|---|

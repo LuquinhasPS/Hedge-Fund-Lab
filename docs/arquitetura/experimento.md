@@ -17,7 +17,7 @@ Os números são exemplos. Manter os mesmos ativos, pregões, dados, capital ini
 ## Caminho da criação à carteira
 
 1. Criar um rascunho a partir de uma estratégia vazia ou clonar uma versão. Escolher uma regra determinística ou uma composição de agentes.
-2. Selecionar componentes compatíveis. Configurar os parâmetros e, para cada agente, a especialidade, o prompt, o modelo, os dados disponíveis e o peso. Definir quando a regra se aplica a compras, vendas ou ambas.
+2. Selecionar componentes compatíveis dentro da estrutura fixa do experimento. Manter as conexões entre etapas iguais nas três versões (DP-43). Configurar os parâmetros e, para cada agente, a especialidade, o prompt, o modelo, os dados disponíveis e o peso. Definir quando a regra se aplica a compras, vendas ou ambas.
 3. Validar a composição. Explicar um erro junto ao parâmetro que o causou. Exibir os valores padrão que serão usados e salvar uma versão identificável.
 4. Montar o experimento com universo, intervalo, frequência, capital, custos, referências e número de repetições. Informar a política de reutilização de respostas. Apresentar estimativa e limite de gasto antes de chamadas pagas.
 5. Rodar em segundo plano. Acompanhar progresso e falhas por execução. Repetir três vezes cada uma das três versões gera nove execuções vinculadas ao mesmo experimento.

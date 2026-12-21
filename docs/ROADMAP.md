@@ -10,11 +10,14 @@ Ela define o destino do produto; este roadmap define a ordem para chegar lá.
 [Início](../INICIO.md) · [Estado atual](ESTADO_ATUAL.md) ·
 [Documentação e evidências](README.md)
 
-## Próxima versão do fork · DP-38 a DP-42
+## Próxima versão do fork · DP-38 a DP-43
 
 O [plano de produto e arquitetura](arquitetura/README.md) concentra o trabalho
 novo. O [motor de estratégias](arquitetura/motor.md) descreve as composições
 aprovadas para o nível 2. A DP-42 define [políticas por regra](arquitetura/risco.md).
+A DP-43 torna o nível 3 obrigatório antes do lançamento. Validar internamente
+os níveis 1 e 2 em estruturas fixas. Projetar a organização dos fluxos, inclusive
+o do TCC, no nível 3. Debate e sequência entre agentes ficam para essa etapa.
 O próximo ponto é [Q8](arquitetura/decisoes.md), sobre quórum, empates,
 abstenções e falhas de agentes com ou sem consenso intermediário.
 Depois, validar o [primeiro experimento](arquitetura/experimento.md) e desenhar
