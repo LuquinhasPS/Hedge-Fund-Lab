@@ -23,6 +23,8 @@
 | DP-52 · 21/12/2026 | Lucas | Projetar a [arquitetura multiativos](execucao.md) desde o início e implementar primeiro ações da B3. Separar convenções de mercado para viabilizar novas classes sem duplicar o motor. | Amplia o plano da DP-38. Sem alteração na operação atual |
 | DP-53 · 21/12/2026 | Lucas | Criar a [Central de Dados](dados.md) com cadastro multiativos, universos estáticos, dinâmicos e indexados, múltiplas fontes, importação de séries próprias, indicadores parametrizáveis e processamento incremental. Começar com dados diários de ações da B3 e agregações semanais e mensais. | Resolve o escopo de produto de Q10. Complementa DP-52 |
 | DP-54 · 21/12/2026 | Lucas | Permitir criar e reutilizar [indicadores por expressões matemáticas e lógicas](dados.md) no nível 2. Usar funções e operadores controlados para ampliar a personalização sem exigir programação. | Detalha DP-39. Mantém funções programadas pelo usuário no nível 4 |
+| DP-55 · 21/12/2026 | Lucas | Permitir [avaliação de desempenho personalizável](desempenho.md) com métricas por expressões, benchmarks compostos, análise de repetições, testes de robustez, atribuição e painéis configuráveis. Comparar resultados com as condições de cada experimento visíveis. | Complementa DP-46, DP-48 e DP-54 |
+| DP-56 · 21/12/2026 | Lucas | Permitir [rankings e objetivos de otimização](desempenho.md) com filtros, pesos, maximização e minimização. Selecionar entre configurações testadas e prever busca automática futura. | Resolve Q11 com DP-55 e preserva DP-48 |
 
 O aceite de uma direção de produto não autoriza novas despesas de IA, migrações de produção ou ordens reais. O histórico de [decisões anteriores](../DIRECAO_DO_PROJETO.md) continua disponível.
 
@@ -34,7 +36,7 @@ O aceite de uma direção de produto não autoriza novas despesas de IA, migraç
 | Q5 | Que dados uma estratégia compartilhada leva consigo? | Compartilhar uma cópia da configuração sem carteira, segredo, histórico de uso ou autorização de execução |
 | Q6 | Como mover as estratégias atuais para o motor novo? | Começar por uma regra determinística e comparar por pregão. Mapear as versões multiagentes depois |
 | Q7 | Quais tecnologias e serviços serão adotados? | Avaliar Python modular, PostgreSQL e trabalho assíncrono após definir os contratos. Justificar dependências com uma necessidade medida |
-| Q11 | Como avaliar e comparar estratégias, carteiras e experimentos? | Discutir métricas de retorno, risco, custos, benchmarks, aportes e cobertura. Definir como classificar resultados sem esconder as diferenças de período e de condições |
+| Q12 | Como organizar o fluxo visual de nível 3? | Usar o fluxo do TCC para discutir blocos, conexões, ramos paralelos, decisões condicionais, tratamento de falhas e limites para rodadas de debate |
 
 ## Como registrar a próxima decisão
 

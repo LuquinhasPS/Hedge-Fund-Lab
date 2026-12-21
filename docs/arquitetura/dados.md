@@ -75,6 +75,6 @@ Neste exemplo, a volatilidade está em fração anualizada e 0,40 representa 40%
 4. Atualizar uma fórmula em uma nova versão e reproduzir o experimento anterior com os valores originais.
 5. Verificar que um usuário sem acesso a uma série privada também não consegue recuperá-la por uma fórmula compartilhada ou por um resultado em cache.
 
-## Próxima discussão sugerida
+## Avaliação de resultados
 
-[Q11 · Desempenho e comparação](decisoes.md). Definir métricas, referências, tratamento de aportes e custos e critérios para comparar estratégias com diferentes níveis de risco e cobertura histórica.
+O [módulo de desempenho](desempenho.md) reutiliza as expressões controladas, as séries versionadas e os dados de cobertura para avaliar e comparar os resultados dos experimentos.

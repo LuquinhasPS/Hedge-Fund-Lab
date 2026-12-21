@@ -50,7 +50,7 @@ Proposta inicial de um monólito modular em Python. O frontend acessa uma API. U
 | Motor | Executar uma versão, validar risco, transformar decisões em propostas e registrar os motivos |
 | Experimentos | Organizar simulações, repetições, cancelamento, evolução e retomada |
 | Carteiras | Lançamentos, posições, caixa, conciliação e ciclos diários |
-| Desempenho e auditoria | Resultados pré-calculados, comparações e reprodução das decisões |
+| Desempenho e auditoria | Resultados pré-calculados, [métricas, rankings e objetivos de otimização](desempenho.md), comparações e reprodução das decisões |
 
 ## Até onde vai a configuração
 
