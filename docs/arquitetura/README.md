@@ -11,6 +11,7 @@ A pergunta central do laboratório é **o que mudou no resultado quando alterei 
 | Para consultar | Documento |
 |---|---|
 | O que entra primeiro e como validar | [Primeiro experimento](experimento.md) |
+| Como compor estratégias com ou sem IA | [Motor de estratégias](motor.md) |
 | Como as partes da plataforma se relacionam | [Modelo de domínio e arquitetura](arquitetura.md) |
 | Como usar uma chave própria e adicionar provedores | [Integrações de IA](provedores.md) |
 | O que já foi decidido e o que falta resolver | [Registro de decisões](decisoes.md) |
@@ -20,7 +21,7 @@ A pergunta central do laboratório é **o que mudou no resultado quando alterei 
 | Nível | O que a pessoa consegue fazer | Lugar no plano |
 |---|---|---|
 | 1 · Parâmetros | Ajustar pesos, janelas, critérios de consenso, limites de exposição e regras de compra e venda | Primeira entrega |
-| 2 · Composição | Incluir, remover e configurar agentes. Escolher gestor, regras e compilador entre os componentes disponíveis | Primeira entrega |
+| 2 · Composição | Incluir, remover e configurar agentes. Usar regras sem IA, um agente ou grupos com ou sem consenso. Escolher gestor e política de alocação quando necessários | Primeira entrega |
 | 3 · Editor visual | Ligar componentes, escolher caminhos condicionais e validar o fluxo antes de rodar | Planejado para depois. Reservar entradas e saídas bem definidas agora |
 | 4 · Programação | Escrever indicadores e estratégias próprios em ambiente isolado | Planejado para depois. Linguagem e modelo de execução em aberto |
 
@@ -28,7 +29,7 @@ Criar uma estratégia por texto é uma forma de preencher o mesmo modelo. Por ex
 
 ## Ordem de trabalho
 
-1. **Agora** — fechar o primeiro experimento, seus requisitos e as regras de composição. Começar pela [pergunta Q1](decisoes.md).
+1. **Agora** — fechar o primeiro experimento, seus requisitos e as regras de composição. A composição foi aprovada em DP-40. Detalhar os [limites e falhas em Q2 e Q8](decisoes.md).
 2. **Desenho técnico** — detalhar domínio, permissões, limites de custo, sequência de execução e histórico. Depois desenhar o banco, os contratos de API e a migração.
 3. **Primeira entrega funcional** — provar os níveis 1 e 2 em um fluxo completo, inicialmente com dados controlados e respostas simuladas. Integrar o Gemini com credenciais individuais se a proposta for aprovada.
 4. **Acompanhamento** — vincular versões a carteiras, agendar ciclos e disponibilizar resultados persistidos. Preservar a consulta de replays. Planejar a interface depois de validar o motor.

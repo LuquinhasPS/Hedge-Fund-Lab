@@ -1,6 +1,6 @@
 # Primeiro experimento com estratégias configuráveis
 
-[Voltar ao plano](README.md) · **Proposta para discussão** · DP-38 e DP-39
+[Voltar ao plano](README.md) · **Proposta para discussão** · DP-38, DP-39 e DP-40
 
 ## Um exemplo que testa os dois níveis
 
@@ -23,6 +23,8 @@ Os números são exemplos. Manter os mesmos ativos, pregões, dados, capital ini
 5. Rodar em segundo plano. Acompanhar progresso e falhas por execução. Repetir três vezes cada uma das três versões gera nove execuções vinculadas ao mesmo experimento.
 6. Comparar retorno, queda máxima, volatilidade, exposição, giro e custos de IA. Mostrar a dispersão entre repetições, falhas e cobertura do período. Consultar um pregão para ver os dados usados, votos, regras, ordens simuladas e saldo.
 7. Escolher explicitamente uma versão para acompanhamento. Alterações futuras geram outra versão. A troca da versão vinculada à carteira deve ser registrada com data de início.
+
+O [teste dos quatro caminhos do motor](motor.md) complementa este experimento e cobre também regras sem IA, agente único e pareceres diretos ao gestor.
 
 ## Como saber se funciona
 

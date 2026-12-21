@@ -52,7 +52,7 @@ Proposta inicial de um monólito modular em Python. O frontend acessa uma API. U
 
 ## Até onde vai a configuração
 
-No nível 2, o usuário escolhe componentes disponíveis e parâmetros válidos em etapas conhecidas. O catálogo descreve o que cada componente recebe e devolve. A implementação de um indicador novo continua exigindo código. Ajustar uma janela já prevista cria outra configuração.
+A [composição do motor](motor.md) detalha a DP-40. No nível 2, o usuário escolhe componentes disponíveis e parâmetros válidos em etapas conhecidas. O catálogo descreve o que cada componente recebe e devolve. A implementação de um indicador novo continua exigindo código. Ajustar uma janela já prevista cria outra configuração.
 
 Um fluxo possível é **dados → indicadores → analistas → consenso → gestor → compilador → validação de risco → proposta**. Uma regra determinística pode produzir a proposta sem consultar agentes. A validação final de risco permanece central. Um editor visual futuro poderá reutilizar os contratos dos componentes. A execução de código do usuário precisa de isolamento próprio, com limites de tempo, memória, rede e acesso a dados.
 
