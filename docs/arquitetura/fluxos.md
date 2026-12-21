@@ -2,6 +2,8 @@
 
 [Plano do laboratório](README.md) · [DP-57](decisoes.md) · 21/12/2026
 
+[Proposta de persistência e execução compartilhada de fluxos](modelo-fluxos.md) · Q24
+
 ## Escopo de lançamento
 
 O nível 3 inclui o editor de fluxo livre, validações obrigatórias, subfluxos reutilizáveis, depuração visual e criação e edição por prompt. O usuário escolhe a ordem das etapas, as conexões e os caminhos de decisão. A plataforma verifica os contratos e protege os limites de execução. O nível 4 permanece reservado à programação de componentes próprios.

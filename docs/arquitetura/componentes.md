@@ -1,10 +1,18 @@
 # Biblioteca de componentes e templates do usuário
 
-[Plano](README.md) · [DP-75](decisoes.md) · [Estratégias](estrategias.md) · [Contratos](contratos.md)
+[Plano](README.md) · [DP-75 e DP-76](decisoes.md) · [Estratégias](estrategias.md) · [Contratos](contratos.md)
 
 ## Decisão aprovada
 
-Usar tabelas compartilhadas para identidade e versões, JSON para configurações variáveis e extensões relacionais específicas por tipo. Permitir ao usuário criar seus próprios templates de componentes. O desenho físico e a política de atualização abaixo são propostas para Q23.
+Usar tabelas compartilhadas para identidade e versões, JSON para configurações variáveis e extensões relacionais específicas por tipo. Permitir ao usuário criar seus próprios templates de componentes. O desenho físico das tabelas permanece como proposta.
+
+## Funcionalidades aprovadas · DP-76
+
+- **Herança controlada.** Comparar a versão de origem, a nova versão do template e os ajustes locais. Escolher campos e componentes individualmente ou em lote. Sinalizar conflitos e preservar as personalizações. Uma atualização gera rascunhos para revisão. Publicação e migração dos consumidores exigem ações explícitas separadas.
+- **Templates compostos.** Combinar componentes e subfluxos versionados. Um template de comitê pode reunir analistas, consenso, gestor, risco e compilador. Expor quantidade de participantes, modelos, pesos e limites conforme o criador. Validar dependências e permissões antes de criar as instâncias.
+- **Campos e reutilização.** Aceitar campos obrigatórios, opcionais, com valor padrão, fixos, condicionais e otimizáveis. Permitir várias utilizações da mesma versão no fluxo, com identificadores, conexões e parâmetros próprios.
+- **Organização.** Oferecer pastas, etiquetas, favoritos, filtros de origem e estado, incluindo itens pessoais, da equipe, compartilhados, nativos, rascunhos e arquivados.
+- **Bancada de testes.** Salvar cenários e repetir testes isolados com dados simulados ou históricos, respostas fictícias ou IA real autorizada. Comparar versões sob as mesmas condições. Mostrar entradas e saídas permitidas, compatibilidade dos contratos, falhas, duração, tokens e custos. Respeitar o modo caixa-preta e as [autorizações de consumo](consumo-ia.md).
 
 ## O que muda em cada etapa
 
@@ -54,6 +62,8 @@ O JSON publicado da estratégia guarda o identificador do nó, a versão do comp
 5. Arquivar um template interrompe novas criações a partir dele. Os componentes já publicados preservam sua definição. Revalidar acesso a recursos externos a cada execução.
 
 ## Primeira prova proposta
+
+- Atualizar em lote dois componentes de um template composto. Manter um conflito local pendente de revisão e verificar que nenhum consumidor migrou automaticamente. Comparar versões na bancada com o mesmo cenário salvo.
 
 - Criar dois agentes a partir do mesmo template e alterar o prompt de apenas um. Conferir a independência do outro e do template.
 - Usar um indicador em duas janelas no mesmo fluxo. Conferir parâmetros por nó e ausência de duplicação da definição.

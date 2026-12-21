@@ -2,6 +2,8 @@
 
 [Plano](README.md) · [DP-67](decisoes.md) · [Central de Dados](dados.md) · [Backend](backend.md)
 
+[Proposta de persistência e execução compartilhada de fluxos](modelo-fluxos.md) · Q24
+
 ## O que cada fluxo entrega
 
 O usuário pode criar, versionar e executar um pipeline na Central de Dados sem criar uma estratégia, carteira ou experimento. As três capacidades compartilham o editor visual, o motor de processamento de fluxos, os [contratos de componentes](contratos.md), o agendamento e o controle de custos.
