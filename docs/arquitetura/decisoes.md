@@ -12,6 +12,7 @@
 | DP-41 · 21/12/2026 | Lucas | No nível 2, permitir criar e combinar regras de risco por métrica, operador, valor, lado da operação, ação, prioridade e ativação. A mesma liberdade vale para estratégias com e sem IA. A resolução de conflitos foi definida depois, na DP-42. | Nenhuma. Detalha DP-39 e mantém os controles da DP-40 |
 | DP-42 · 21/12/2026 | Lucas | Q2 resolvida. Adotar a hierarquia de controles obrigatórios, restrições, preferências e avisos. Permitir configurar por regra as políticas de resolução de conflitos e de reenquadramento para comparar comportamentos sem alterar o motor. Ver [políticas e exemplos](risco.md). | Nenhuma. Complementa DP-41 e preserva DP-40 |
 | DP-43 · 21/12/2026 | Lucas | Organizar o fluxo de decisão pertence ao nível 3, inclusive a estrutura usada no TCC. Concluir o nível 3 antes de lançar a nova plataforma. Os níveis 1 e 2 são etapas internas. Isso permite projetar a comunicação entre agentes com calma, sem antecipar fluxos no nível 2. | Atualiza o marco de lançamento da DP-39 e delimita a composição da DP-40. Preserva os controles das DP-41 e DP-42 |
+| DP-44 · 21/12/2026 | Lucas | Permitir vários [componentes de consenso](consenso.md) independentes na mesma estratégia. Personalizar método, pesos, confiança, quórum, limiares de compra e venda, base de cálculo, empates, abstenções, falhas e vetos por participante e operação. Isso permite comparar critérios distintos na mesma estratégia. | Detalha DP-40 e preserva a DP-43. A ligação entre componentes permanece no nível 3 |
 
 O aceite de uma direção de produto não autoriza novas despesas de IA, migrações de produção ou ordens reais. O histórico de [decisões anteriores](../DIRECAO_DO_PROJETO.md) continua disponível.
 
@@ -24,10 +25,10 @@ O aceite de uma direção de produto não autoriza novas despesas de IA, migraç
 | Q5 | Que dados uma estratégia compartilhada leva consigo? | Compartilhar uma cópia da configuração sem carteira, segredo, histórico de uso ou autorização de execução |
 | Q6 | Como mover as estratégias atuais para o motor novo? | Começar por uma regra determinística e comparar por pregão. Mapear as versões multiagentes depois |
 | Q7 | Quais tecnologias e serviços serão adotados? | Avaliar Python modular, PostgreSQL e trabalho assíncrono após definir os contratos. Justificar dependências com uma necessidade medida |
-| Q8 | Como lidar com pareceres ausentes, empate e abstenção? | Definir o quórum e a regra de cálculo para estratégias com consenso. Para pareceres diretos, definir quando o gestor pode prosseguir com respostas parciais |
+| Q8 | Quando o gestor pode prosseguir com pareceres parciais sem consenso intermediário? | A DP-44 cobre os componentes de consenso. Para o caminho direto, avaliar participantes obrigatórios e política de falha do gestor |
 
 ## Como registrar a próxima decisão
 
 Quando uma pergunta for resolvida, criar o próximo ID livre na série DP, registrar data, autor, escolha, motivo, consequências e eventual ID substituído. Vincular a pergunta ao registro e atualizar o documento afetado. Manter o registro original se houver revisão futura.
 
-**Exemplo para Q8.** Uma estratégia com cinco analistas recebeu dois votos de compra, dois de venda e uma falha. A regra exige 50% para comprar. Dois de quatro votos válidos atingem o limite. Dois de cinco agentes configurados ficam em 40%. Definir o denominador, o quórum mínimo e o tratamento de falha antes de desenhar as tabelas de consenso.
+**Exemplo para a DP-44.** Uma estratégia com cinco analistas recebeu dois votos de compra, dois de venda e uma falha. A regra exige 50% para comprar. Dois de quatro votos válidos atingem o limite. Dois de cinco agentes configurados ficam em 40%. Definir o denominador, o quórum mínimo e o tratamento de falha antes de desenhar as tabelas de consenso.

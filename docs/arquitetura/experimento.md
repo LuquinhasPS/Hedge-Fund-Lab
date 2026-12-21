@@ -12,7 +12,7 @@ Lucas cria “Agentes Financeiros do Lucas” e quer descobrir se dois analistas
 | B | 7 | 85% | A × B mede o efeito de mudar a composição |
 | C | 7 | 70% | B × C mede o efeito de mudar um parâmetro |
 
-Os números são exemplos. Manter os mesmos ativos, pregões, dados, capital inicial, custos, regra de consenso e referência de comparação. Registrar qualquer mudança automática, como a normalização dos pesos ao adicionar agentes. Se o consenso exigir uma quantidade fixa de votos, a inclusão de agentes também muda a proporção necessária. Mostrar isso antes de rodar.
+Os números são exemplos. Manter os mesmos ativos, pregões, dados, capital inicial, custos, configurações de cada [componente de consenso](consenso.md) e referência de comparação. Registrar qualquer mudança automática, como a normalização dos pesos ao adicionar agentes. Se o consenso exigir uma quantidade fixa de votos, a inclusão de agentes também muda a proporção necessária. Mostrar isso antes de rodar.
 
 ## Caminho da criação à carteira
 

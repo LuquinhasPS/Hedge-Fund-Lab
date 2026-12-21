@@ -8,6 +8,7 @@
 |---|---|
 | Alterar o percentual de consenso em uma etapa existente | 1 · Parâmetros |
 | Adicionar dois analistas ao mesmo grupo e configurar suas regras | 2 · Composição |
+| Configurar vários [consensos independentes](consenso.md) na mesma estratégia | 2 · Composição |
 | Encaminhar pareceres diretamente ao gestor ou intercalar uma votação | 3 · Fluxo |
 | Recriar a sequência de analistas, consenso, risco, gestor e compilador do TCC | 3 · Fluxo |
 
