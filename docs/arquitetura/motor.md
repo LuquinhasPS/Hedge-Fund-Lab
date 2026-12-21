@@ -60,7 +60,7 @@ As setas apresentam alternativas. Uma execução percorre apenas o caminho selec
 | Plano validado | Quantidades finais, preço de referência, custo estimado, limites aplicados, motivos e validade | Compilar a cesta e verificar o efeito conjunto sobre a carteira |
 | Resultado | Estado, horário, preços efetivos, custos, identificadores de eventos ou motivo da ausência de execução | Permitir conciliação, comparação e replay |
 
-**Exemplo de compatibilidade.** Um analista que devolve apenas “comprar” precisa de uma etapa que determine quanto comprar. Se ela faltar, o editor impede a publicação e indica como completar a composição. Um agente que já entrega quantidades pode ir direto ao compilador. Com [vários gestores](gestores.md), consolidar as propostas antes de compilar ordens. A política para ativos em comum está em [Q9](decisoes.md).
+**Exemplo de compatibilidade.** Um analista que devolve apenas “comprar” precisa de uma etapa que determine quanto comprar. Se ela faltar, o editor impede a publicação e indica como completar a composição. Um agente que já entrega quantidades pode ir direto ao compilador. Com [vários gestores](gestores.md), consolidar as propostas antes de compilar ordens. A [DP-51](execucao.md) detalha as alternativas para ativos em comum e o tratamento das ordens.
 
 ## Como executar uma versão
 

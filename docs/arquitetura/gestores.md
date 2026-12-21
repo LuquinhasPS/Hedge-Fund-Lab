@@ -61,7 +61,7 @@ Exemplo com nove agentes e quórum de sete. Se dois opcionais falharem, o gestor
 ## Múltiplos gestores
 
 - **Divisão do patrimônio.** Um gestor administra 60%, outro 30% e um terceiro 10%. Registrar a base de cada parcela e impedir que dois gestores comprometam o mesmo caixa.
-- **Consolidação de propostas.** Vários gestores propõem carteiras sobre uma base comum. Uma etapa superior produz a intenção conjunta. O método de consolidação e o tratamento de divergências permanecem em [Q9](decisoes.md).
+- **Consolidação de propostas.** Vários gestores propõem carteiras sobre uma base comum. Uma etapa superior produz a intenção conjunta. A [DP-51](execucao.md) prevê métodos configuráveis de consolidação e compensação.
 - **Comparação experimental.** Para medir a contribuição de cada gestor, fornecer os mesmos pareceres compatíveis a carteiras simuladas independentes. Esse teste preserva resultados separados de cada gestor.
 
 ## Validações propostas para o desenho técnico

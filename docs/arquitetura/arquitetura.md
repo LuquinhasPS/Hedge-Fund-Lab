@@ -44,7 +44,7 @@ Proposta inicial de um monólito modular em Python. O frontend acessa uma API. U
 | Módulo | De que cuida |
 |---|---|
 | Identidade e acesso | Usuários, propriedade, permissões e vínculos de credenciais |
-| Dados de mercado | Universos, pregões, preços, eventos corporativos, indicadores e versões dos dados |
+| Dados de mercado | Universos, pregões, preços, eventos corporativos, indicadores e versões dos dados. Separar as [convenções de mercado](execucao.md) e iniciar com ações da B3 |
 | Estratégias | Rascunhos, validação, componentes e publicação de versões |
 | Agentes e provedores | Prompts, capacidades de modelos, inferência, limites e medição de uso |
 | Motor | Executar uma versão, validar risco, transformar decisões em propostas e registrar os motivos |
@@ -56,7 +56,7 @@ Proposta inicial de um monólito modular em Python. O frontend acessa uma API. U
 
 A [composição do motor](motor.md) detalha a DP-40. No nível 2, o usuário escolhe componentes disponíveis e parâmetros válidos em etapas conhecidas. O catálogo descreve o que cada componente recebe e devolve. A implementação de um indicador novo continua exigindo código. Ajustar uma janela já prevista cria outra configuração.
 
-Um fluxo possível é **dados → indicadores → analistas → consenso → gestor → compilador → validação de risco → proposta**. Uma regra determinística pode produzir a proposta sem consultar agentes. A validação final de risco permanece central. O editor visual do nível 3 deverá estar pronto antes do lançamento (DP-43). O fluxo do TCC é um exemplo de nível 3. A execução de código do usuário precisa de isolamento próprio, com limites de tempo, memória, rede e acesso a dados.
+Um fluxo possível é **dados → indicadores → analistas → consenso → gestores → consolidação → compilação → validação de risco → simulação autorizada → contabilização**. Uma regra determinística pode produzir a proposta sem consultar agentes. A validação final de risco permanece central. O editor visual do nível 3 deverá estar pronto antes do lançamento (DP-43). O fluxo do TCC é um exemplo de nível 3. A execução de código do usuário precisa de isolamento próprio, com limites de tempo, memória, rede e acesso a dados.
 
 ## Persistência e desempenho
 

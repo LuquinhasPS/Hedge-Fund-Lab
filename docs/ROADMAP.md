@@ -10,7 +10,7 @@ Ela define o destino do produto; este roadmap define a ordem para chegar lá.
 [Início](../INICIO.md) · [Estado atual](ESTADO_ATUAL.md) ·
 [Documentação e evidências](README.md)
 
-## Próxima versão do fork · DP-38 a DP-50
+## Próxima versão do fork · DP-38 a DP-52
 
 O [plano de produto e arquitetura](arquitetura/README.md) concentra o trabalho
 novo. O [motor de estratégias](arquitetura/motor.md) descreve as composições
@@ -24,7 +24,8 @@ As DP-46 e DP-47 definem cinco tipos de experimento e três modos de execução.
 A DP-48 define [orçamentos, políticas de consumo e retomada](arquitetura/custos.md).
 A DP-49 define a [biblioteca de agentes](arquitetura/agentes.md), com memória e reutilização entre estratégias.
 A DP-50 define a [biblioteca de gestores](arquitetura/gestores.md) e as políticas para pareceres parciais.
-Próxima discussão sugerida em [Q9](arquitetura/decisoes.md), sobre consolidação de propostas e compilação de ordens simuladas.
+As DP-51 e DP-52 definem a [execução simulada e a arquitetura multiativos](arquitetura/execucao.md).
+Começar pelas ações da B3. Discutir [Q10](arquitetura/decisoes.md), sobre dados de mercado e indicadores.
 Depois, validar o [primeiro experimento](arquitetura/experimento.md) e desenhar
 os contratos, o banco e a migração. Chaves por usuário estão em avaliação.
 
