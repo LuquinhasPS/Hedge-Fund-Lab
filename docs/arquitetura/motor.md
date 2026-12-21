@@ -21,7 +21,7 @@ A tabela e o diagrama descrevem caminhos que o motor deve comportar. Durante os 
 | Composição | Quem decide | Como chegar à proposta |
 |---|---|---|
 | Regra matemática, como SMA | A regra produz sinais de compra, venda ou manutenção | Uma política de alocação calcula quantidades usando a carteira e os preços permitidos |
-| Agente único | Um agente recebe os dados autorizados e a carteira | Se já fornece quantidades, seguir para validação. Se fornece só sinais, selecionar uma política de alocação |
+| Agente único | Um agente recebe os dados autorizados e a carteira | Se já fornece uma alocação, seguir para validação. Se fornece só sinais, selecionar uma política de alocação |
 | Três analistas e um gestor | O gestor recebe os três pareceres identificados, inclusive divergências | O gestor propõe a cesta diretamente, sem votação intermediária |
 | Comitê com consenso | O agregador combina votos segundo a política configurada | Um gestor ou uma regra determinística transforma o resultado em proposta |
 
@@ -38,7 +38,7 @@ flowchart TD
     C --> P[Política de alocação]
     R --> P
     U -->|Sinais| P
-    U -->|Quantidades| I[Proposta padronizada]
+    U -->|Alocação| I[Proposta padronizada]
     G --> I
     P --> I
     I --> K[Compilação e controles obrigatórios]
@@ -56,11 +56,11 @@ As setas apresentam alternativas. Uma execução percorre apenas o caminho selec
 | Contexto | Instante de decisão, dados disponíveis até esse instante, ativos, posições, caixa, revisão da carteira e versão da estratégia | O motor prepara uma visão consistente e dá a cada componente somente os dados permitidos |
 | Parecer | Autor, ativo, posição sugerida, justificativa e estado da análise | Distinguir divergência, abstenção, falha e ausência de resposta |
 | Sinal | Ativo, direção e referência temporal | Informar a direção. A política de alocação decide o tamanho quando necessário |
-| Proposta | Ações por ativo, lado, quantidade, justificativa e referências às evidências | Expressar a intenção antes de custos, arredondamentos e controles finais |
+| Proposta | Ativo, gestor de origem, base de capital, peso-alvo ou movimento por quantidade ou valor, lado quando aplicável, justificativa e evidências | Expressar a intenção antes de custos, arredondamentos e controles finais |
 | Plano validado | Quantidades finais, preço de referência, custo estimado, limites aplicados, motivos e validade | Compilar a cesta e verificar o efeito conjunto sobre a carteira |
 | Resultado | Estado, horário, preços efetivos, custos, identificadores de eventos ou motivo da ausência de execução | Permitir conciliação, comparação e replay |
 
-**Exemplo de compatibilidade.** Um analista que devolve apenas “comprar” precisa de uma etapa que determine quanto comprar. Se ela faltar, o editor impede a publicação e indica como completar a composição. Um agente que já entrega quantidades pode ir direto ao compilador. Duas fontes que decidem sobre o mesmo ativo precisam de uma regra explícita para resolver conflitos.
+**Exemplo de compatibilidade.** Um analista que devolve apenas “comprar” precisa de uma etapa que determine quanto comprar. Se ela faltar, o editor impede a publicação e indica como completar a composição. Um agente que já entrega quantidades pode ir direto ao compilador. Com [vários gestores](gestores.md), consolidar as propostas antes de compilar ordens. A política para ativos em comum está em [Q9](decisoes.md).
 
 ## Como executar uma versão
 

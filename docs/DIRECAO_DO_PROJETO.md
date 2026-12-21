@@ -19,7 +19,8 @@ A DP-44 permite configurar [vários consensos](arquitetura/consenso.md) em uma m
 A DP-45 prevê [escolher quais agentes reprocessar](arquitetura/experimento.md) ao repetir um experimento.
 As DP-46 a DP-48 definem os tipos e modos de execução e a [gestão de custos](arquitetura/custos.md)
 da próxima versão. A DP-49 define a [biblioteca de agentes](arquitetura/agentes.md)
-com versões, memória, avaliação individual e reutilização em estratégias. Ver o
+com versões, memória, avaliação individual e reutilização em estratégias.
+A DP-50 permite [múltiplos gestores](arquitetura/gestores.md) configuráveis e versionados na mesma estratégia. Ver o
 [desenho proposto do motor](arquitetura/motor.md). O [plano de produto e arquitetura](arquitetura/README.md) organiza
 essa etapa. O [registro de decisões](arquitetura/decisoes.md) preserva as
 escolhas e perguntas abertas. As seções abaixo documentam a direção anterior

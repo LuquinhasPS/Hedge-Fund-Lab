@@ -64,4 +64,4 @@ Permitir separar os resultados por versão, estratégia e período. Os horizonte
 
 ## Decisões pendentes
 
-A [Q8](decisoes.md) trata do gestor que recebe pareceres diretamente. Ainda é preciso decidir como ele age quando um agente opcional falha, quando falta um parecer obrigatório e quando a resposta chega fora do prazo. Também falta definir a continuidade da memória entre pregões de uma carteira agendada e o tratamento de uma troca de versão.
+A [DP-50](gestores.md) permite configurar o tratamento de pareceres parciais. Falta detalhar os prazos e a resposta tardia, a continuidade da memória entre pregões de uma carteira agendada e o tratamento de uma troca de versão.

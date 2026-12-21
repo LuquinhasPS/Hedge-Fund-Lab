@@ -47,4 +47,4 @@ Guardar por execução a versão do componente, os participantes esperados, os v
 
 Antes de publicar uma versão, detectar combinações impossíveis, como exigir seis respostas de cinco participantes. Ao consolidar grupos no nível 3, explicitar se cada grupo vale um voto ou se os votos individuais são recalculados. Sinalizar uma mesma origem que possa ser contada duas vezes.
 
-Os valores dos exemplos não definem padrões. A DP-44 aprova a personalização. A política para um gestor que recebe pareceres diretamente, sem componente de consenso, continua em [Q8](decisoes.md).
+Os valores dos exemplos não definem padrões. A DP-44 aprova a personalização. A [DP-50](gestores.md) define as políticas para um gestor que recebe pareceres diretamente.

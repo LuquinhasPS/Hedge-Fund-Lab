@@ -8,6 +8,7 @@
 |---|---|---|
 | Estratégia | Identidade, nome, proprietário e linhagem | Agentes Financeiros do Lucas |
 | Versão da estratégia | Composição publicada, regras, parâmetros, prompts e versões dos componentes | Sete analistas, consenso de 60% e exposição de até 70% |
+| Gestor e participação | A [biblioteca de gestores](gestores.md) oferece métodos de alocação versionados. A estratégia define o capital de cada gestor | Dois gestores propõem pesos sobre parcelas distintas |
 | Agente e participação | A [biblioteca](agentes.md) mantém versões reutilizáveis. Cada estratégia fixa a versão do agente e configura a participação | Mesmo analista com pesos diferentes em duas estratégias |
 | Componente | Uma capacidade implementada com entradas, saídas e parâmetros definidos | Indicador, agente, regra de risco, gestor ou compilador |
 | Experimento | Condições comuns e versões a comparar | Testar A, B e C nos mesmos ativos, com três repetições |
