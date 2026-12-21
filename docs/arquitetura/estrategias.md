@@ -4,7 +4,7 @@
 
 A DP-63 aprova a combinação de dados relacionais com uma composição imutável em JSON. Os nomes, campos e regras de publicação abaixo continuam como proposta técnica.
 
-[Proposta de persistência e execução compartilhada de fluxos](modelo-fluxos.md) · Q24
+[Fluxos compartilhados e compilação híbrida](modelo-fluxos.md) · DP-77
 
 ## Quem guarda cada informação
 

@@ -2,6 +2,8 @@
 
 [Plano](README.md) · [DP-68](decisoes.md) · [Pipelines](pipelines.md) · [Custos](custos.md)
 
+[Modelo de execuções e experimentos em discussão](modelo-execucoes.md) · Q25
+
 ## Decisão aprovada
 
 A Central coordena pipelines, estratégias e experimentos, incluindo tarefas manuais e agendadas. Ela integra o módulo de Experimentos e execuções. A primeira fila persistente usa PostgreSQL. O worker executa tarefas em segundo plano e o motor determina quais etapas têm dependências satisfeitas.

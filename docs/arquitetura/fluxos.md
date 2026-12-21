@@ -2,7 +2,7 @@
 
 [Plano do laboratório](README.md) · [DP-57](decisoes.md) · 21/12/2026
 
-[Proposta de persistência e execução compartilhada de fluxos](modelo-fluxos.md) · Q24
+[Fluxos compartilhados e compilação híbrida](modelo-fluxos.md) · DP-77
 
 ## Escopo de lançamento
 

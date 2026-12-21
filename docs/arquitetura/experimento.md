@@ -2,6 +2,8 @@
 
 [Voltar ao plano](README.md) · [Decisões DP-45 a DP-48](decisoes.md) · 21/12/2026
 
+[Modelo de execuções e experimentos em discussão](modelo-execucoes.md) · Q25
+
 ## DP-46 · Cinco tipos de experimento
 
 O tipo define a pergunta a investigar. O modo de execução define de onde vêm as respostas dos agentes. O mesmo experimento pode combinar, por exemplo, comparação de versões e repetições.

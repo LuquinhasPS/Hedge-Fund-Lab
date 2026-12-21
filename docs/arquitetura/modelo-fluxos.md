@@ -1,6 +1,19 @@
 # Modelo de estratégias e pipelines no motor compartilhado
 
-[Plano](README.md) · [Editor](fluxos.md) · [Componentes](componentes.md) · [Q24](decisoes.md) · Proposta técnica
+[Plano](README.md) · [Editor](fluxos.md) · [Componentes](componentes.md) · [DP-77](decisoes.md) · Escopo aprovado e esquema relacional proposto
+
+## Compilação híbrida e recursos aprovados · DP-77
+
+Estratégias e pipelines compartilham a definição JSON versionada. O layout visual é independente. Ao publicar, validar a definição e preparar um plano reutilizável. Preservar o JSON original como fonte de verdade. A compilação do fluxo organiza etapas e dependências. O componente que transforma alocações em planos de ordens continua sendo uma etapa de negócio distinta.
+
+- **Preparação.** Resolver contratos, tipos, dependências, histórico mínimo, ordem possível, ramos independentes, cálculos compartilháveis, limites de repetição e estimativas de custo. Identificar o plano pela definição, versões de componentes e subfluxos, opções que mudam o plano e versões do motor e compilador. Recompilar se houver incompatibilidade. Registrar o plano efetivo usado em cada execução.
+- **Execução.** Resolver condições simples ou múltiplas, entradas, disponibilidade temporal, permissões, orçamento e concorrência no instante adequado. O plano reutilizado nunca carrega credenciais, autorizações antigas ou memória de outra execução.
+- **Reunião de ramos.** Permitir aguardar todos os ramos ativos, quórum absoluto ou percentual, participantes obrigatórios, primeiro resultado válido e prazo máximo. Combinar políticas compatíveis. Registrar ordem de chegada, participantes aceitos, descartes e respostas tardias para permitir reprodução.
+- **Repetições.** Aceitar quantidade fixa, enquanto uma condição valer, até atingir uma condição e para cada elemento. Declarar limites de rodadas, duração e custo, além da saída ao atingir o limite.
+- **Variáveis.** Declarar tipo, valor inicial, regra de atualização e escopo de componente, rodada, pregão, execução, carteira ou pipeline. Exigir regra de combinação explícita para escritas paralelas concorrentes. Isolar memória de experimentos e persistir apenas o estado autorizado entre ciclos.
+- **Subfluxos e depuração.** Permitir aninhamento limitado por profundidade, complexidade e orçamento. Inspecionar cada ocorrência, parâmetros, entradas, saídas, condições, duração, tentativas, custo e versões de acordo com as permissões.
+
+O esquema físico de tabelas e as otimizações concretas seguem em validação. Ver a [proposta para execuções e experimentos](modelo-execucoes.md).
 
 ## Um formato de fluxo com finalidades distintas
 

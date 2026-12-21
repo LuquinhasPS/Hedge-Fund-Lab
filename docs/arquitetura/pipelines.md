@@ -2,7 +2,7 @@
 
 [Plano](README.md) · [DP-67](decisoes.md) · [Central de Dados](dados.md) · [Backend](backend.md)
 
-[Proposta de persistência e execução compartilhada de fluxos](modelo-fluxos.md) · Q24
+[Fluxos compartilhados e compilação híbrida](modelo-fluxos.md) · DP-77
 
 ## O que cada fluxo entrega
 
