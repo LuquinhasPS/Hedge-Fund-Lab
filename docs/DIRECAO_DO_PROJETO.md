@@ -11,7 +11,8 @@ caminho e o [estado atual](ESTADO_ATUAL.md) registra o que já existe.
 Lucas aprovou a evolução para um laboratório de estratégias versionadas (DP-38)
 e os quatro níveis de personalização, com os níveis 1 e 2 na primeira entrega
 (DP-39). A DP-40 permite regras sem IA, um agente ou grupos com ou sem
-consenso, mantendo os controles obrigatórios de risco e execução. Ver o
+consenso, mantendo os controles obrigatórios de risco e execução. A DP-41
+permite criar e combinar [regras de risco](arquitetura/risco.md) no nível 2. Ver o
 [desenho proposto do motor](arquitetura/motor.md). O [plano de produto e arquitetura](arquitetura/README.md) organiza
 essa etapa. O [registro de decisões](arquitetura/decisoes.md) preserva as
 escolhas e perguntas abertas. As seções abaixo documentam a direção anterior

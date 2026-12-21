@@ -61,7 +61,7 @@ As setas apresentam alternativas. Uma execução percorre apenas o caminho selec
 5. **Encaminhar.** Em modo consultivo, mostrar o resultado sem alterar a carteira. Em simulação autorizada, aguardar o preço elegível e revalidar saldo, custos, limites e revisão da carteira. Se o contexto ficou inválido, interromper e registrar o motivo. Não há conexão a corretoras nesta entrega.
 6. **Registrar.** Usar uma identificação estável por execução e etapa para evitar lançamentos duplicados em retomadas. Uma nova repetição recebe outro identificador. Separar “manter posição”, “falhou”, “bloqueado” e “aguardando preço”. Consultar o replay não chama o provedor.
 
-**Exemplo de risco.** Com patrimônio de R$ 10.000 e exposição de R$ 7.000, duas compras de R$ 700 parecem válidas isoladamente sob um teto de 80%. Juntas, levariam a exposição a 84%, antes de custos. O motor precisa avaliar a cesta inteira. Rejeitar, reduzir ou priorizar ordens continua em [Q2](decisoes.md).
+**Exemplo de risco.** Com patrimônio de R$ 10.000 e exposição de R$ 7.000, duas compras de R$ 700 parecem válidas isoladamente sob um teto de 80%. Juntas, levariam a exposição a 84%, antes de custos. O motor precisa avaliar a cesta inteira. A DP-41 permite combinar regras no nível 2. A [proposta de resolução de conflitos](risco.md) calcula a distribuição dessa cesta. Rejeitar, reduzir ou priorizar ordens continua em [Q2](decisoes.md).
 
 ## O que reaproveitar do sistema atual
 
