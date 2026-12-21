@@ -15,6 +15,7 @@ A pergunta central do laboratório é **o que mudou no resultado quando alterei 
 | Como combinar perfis e exceções | [Permissões granulares](permissoes.md) |
 | Como autorizar consumo de IA | [Conexões, credenciais e reservas](consumo-ia.md) |
 | Como representar séries e revisões | [Modelo da Central de Dados](modelo-dados.md) |
+| Como criar indicadores e fórmulas | [Biblioteca e construtor](indicadores.md) |
 | Como coordenar tarefas | [Central de Execuções](central.md) |
 | Quais tecnologias avaliar | [Stack proposta](stack.md) |
 | Como automatizar fontes de dados | [Pipelines e motor compartilhado](pipelines.md) |
@@ -49,7 +50,7 @@ Criar uma estratégia por texto é uma forma de preencher o mesmo modelo. Por ex
 
 ## Ordem de trabalho
 
-1. **Agora** — discutir o [modelo da Central de Dados](modelo-dados.md) em Q20. A DP-72 aprova a [autorização híbrida de IA](consumo-ia.md). A DP-71 aprova [perfis e permissões granulares](permissoes.md). A DP-70 define a propriedade por workspace. A DP-69 define os acessos vinculados. A [stack proposta](stack.md) permanece em Q7. A DP-68 define a [Central de Execuções](central.md) e a fila inicial em PostgreSQL. A DP-67 define os [pipelines e o motor compartilhado](pipelines.md). A DP-66 aprova o [histórico híbrido](historico.md). A DP-65 aprova os [contratos extensíveis](contratos.md). A DP-64 permite [variantes experimentais](estrategias.md) sobre a estrutura aprovada em DP-62 e DP-63. DP-60 e DP-61 definem a reconstrução em repositório novo com [Docker Compose e armazenamento local](tecnica.md).
+1. **Agora** — discutir a [biblioteca de indicadores e o construtor de expressões](indicadores.md) em Q21. A DP-73 aprova as [políticas de fontes](modelo-dados.md). A DP-72 aprova a [autorização híbrida de IA](consumo-ia.md). A DP-71 aprova [perfis e permissões granulares](permissoes.md). A DP-70 define a propriedade por workspace. A DP-69 define os acessos vinculados. A [stack proposta](stack.md) permanece em Q7. A DP-68 define a [Central de Execuções](central.md) e a fila inicial em PostgreSQL. A DP-67 define os [pipelines e o motor compartilhado](pipelines.md). A DP-66 aprova o [histórico híbrido](historico.md). A DP-65 aprova os [contratos extensíveis](contratos.md). A DP-64 permite [variantes experimentais](estrategias.md) sobre a estrutura aprovada em DP-62 e DP-63. DP-60 e DP-61 definem a reconstrução em repositório novo com [Docker Compose e armazenamento local](tecnica.md).
 2. **Desenho técnico** — detalhar domínio, permissões, limites de custo, sequência de execução e histórico. Depois desenhar o banco, os contratos de API e eventuais importações (Q6).
 3. **Validação interna** — provar os níveis 1 e 2 em uma estrutura fixa de teste, inicialmente com dados controlados e respostas simuladas. Validar as autorizações de conexão com credenciais fictícias antes dos testes de integração com Gemini.
 4. **Acompanhamento** — vincular versões a carteiras, agendar ciclos e disponibilizar resultados persistidos. Preservar a consulta de replays. Planejar a interface depois de validar o motor.

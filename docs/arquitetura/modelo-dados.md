@@ -45,8 +45,14 @@ Exemplo fictício de um indicador referente a março, em horário local.
 
 Na consulta, restringir às revisões do snapshot e filtrar pela disponibilidade antes de escolher a revisão mais recente de cada observação. No modo operacional, exigir também ingestão até o corte. Sem data confiável de divulgação, usar a primeira ingestão comprovada como limite conservador. Marcar lacunas explicitamente.
 
-## Fontes divergentes e prova inicial
+## Políticas de fontes · DP-73
 
-Propor uma fonte preferencial por série e substitutos permitidos. Uma substituição exige compatibilidade de instrumento, unidade, calendário, frequência e ajuste. Registrar o motivo e a origem efetiva. Permitir fixar uma única fonte no experimento. Se houver divergência além do limite configurado, sinalizar para revisão e bloquear o uso afetado quando necessário.
+Configurar por workspace, classe de ativo, mercado, instrumento, série, estratégia e experimento. Permitir fonte exclusiva, ordem de prioridade com substituição automática, validação cruzada, tolerância de divergência, aprovação manual, suspensão e último valor válido com validade máxima. Combinar política de seleção, validação e resposta a falhas. Uma política não pode contornar restrições de acesso, disponibilidade temporal ou controles obrigatórios de risco.
+
+Antes de substituir uma observação, verificar instrumento, unidade, frequência, calendário, metodologia e ajustes. Registrar a política efetiva, origem, revisão, horário, motivo da troca, antiguidade do dado e divergências. Exibir cobertura, lacunas, duplicidades, divergências, atrasos e estado das atualizações no painel de qualidade. Preservar os dados usados em cada replay.
+
+**Precedência proposta para Q20.** Aplicar padrões do workspace e especializações por classe, mercado, instrumento e série, nessa ordem. Permitir ajustes explícitos da estratégia e depois do experimento dentro dos limites autorizados. Mostrar a política resultante antes da execução. Se uma fonte obrigatória estiver indisponível, sinalizar o conflito em vez de trocar silenciosamente. Distinguir tolerâncias absolutas e relativas e indicar a referência da comparação.
+
+## Prova inicial
 
 Começar com barras diárias de ações da B3, uma média móvel, um evento corporativo e uma série fictícia revisada. Verificar mudança de ticker, inclusão de ativo posteriormente deslistado, ausência de informação futura, ausência de crédito duplo de dividendos e reprodução do resultado após correção do fornecedor. Testar leitura de uma janela sem reconstruir o histórico completo.

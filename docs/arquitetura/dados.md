@@ -24,6 +24,8 @@ Preservar a lista efetiva usada em cada revisão e os motivos de inclusão ou ex
 
 ### Fontes, frequências e importação
 
+A [DP-73](modelo-dados.md) permite personalizar seleção, validação e substituição de fontes em sete escopos, com rastreabilidade e painel de qualidade.
+
 - **Fontes.** Integrar fornecedores por adaptadores. B3, Yahoo Finance e Banco Central são candidatos conforme a série. Prever credenciais individuais de dados quando o fornecedor permitir. Avaliar cobertura, direitos de uso e redistribuição antes de disponibilizar cada fonte.
 - **Primeira etapa.** Armazenar séries diárias e derivar períodos semanais e mensais pelo calendário do instrumento. Uma barra ainda em formação deve ser identificada.
 - **Expansão.** Prever barras de 60, 30, 15, 5 e 1 minuto e, posteriormente, negócios individuais. Exigir fonte compatível com a granularidade escolhida. Uma série diária não determina a ordem dos movimentos dentro do pregão.
@@ -38,6 +40,8 @@ Guardar origem, versão, instante de coleta, período de referência e momento e
 Distinguir preços brutos de ajustados e documentar os eventos incorporados em cada série. Evitar contar o mesmo provento no retorno ajustado e em um segundo crédito de caixa. Separar ausência de pregão, falta de dado e histórico insuficiente. Sinalizar o impacto na cobertura antes de iniciar uma simulação.
 
 ### Biblioteca de indicadores
+
+A [proposta de biblioteca e construtor](indicadores.md) detalha os editores, o catálogo de funções e a reutilização de cálculos em Q21.
 
 | Família | Exemplos previstos |
 |---|---|
