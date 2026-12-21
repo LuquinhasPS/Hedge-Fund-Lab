@@ -32,6 +32,7 @@
 | DP-61 · 21/12/2026 | Lucas | Usar repositório novo, Docker Compose e armazenamento local inicialmente. Isolar a reconstrução do sistema em produção e adiar infraestrutura externa. Planejar a otimização dos replays antes de definir a retenção. | Fecha parte de Q7 após DP-60 |
 | DP-62 · 21/12/2026 | Lucas | Adotar o [monólito modular com oito módulos](backend.md), API e worker separados e regras de negócio independentes de adaptadores externos. Cada módulo controla a escrita dos próprios dados. | Fecha a divisão do backend em Q7 |
 | DP-63 · 21/12/2026 | Lucas | Adotar a [representação híbrida](estrategias.md) com entidades reutilizáveis relacionais e composição publicada imutável em JSON para preservar versões e reutilizar componentes. | Define a abordagem de persistência das estratégias |
+| DP-64 · 21/12/2026 | Lucas | Permitir [variantes experimentais](estrategias.md) vinculadas à estratégia e à versão de origem. Ajustar parâmetros, trocar, adicionar ou remover componentes e alterar o fluxo conforme nível e permissões. Testar sem alterar a versão publicada ou a carteira. Publicação opcional e explícita. | Resolve a liberdade de personalização em Q8 |
 
 O aceite de uma direção de produto não autoriza novas despesas de IA, migrações de produção ou ordens reais. O histórico de [decisões anteriores](../DIRECAO_DO_PROJETO.md) continua disponível.
 
@@ -41,7 +42,8 @@ O aceite de uma direção de produto não autoriza novas despesas de IA, migraç
 |---|---|---|
 | Q6 | Quais estratégias ou históricos antigos vale importar? | Validar primeiro o motor novo com dados controlados, sem depender de migração |
 | Q7 | Quais tecnologias e serviços serão adotados? | DP-61 e DP-62 fixam ambiente e módulos. Avaliar tecnologias, volumes, persistência e concorrência |
-| Q8 | Como publicar estratégias e testar variações? | Validar o [formato proposto](estrategias.md) e os limites de personalização por execução |
+| Q8 | Como publicar estratégias e testar variações? | DP-64 define a personalização. Validar a persistência e a publicação das [variantes](estrategias.md) |
+| Q13 | Como validar a compatibilidade dos componentes? | Detalhar entradas, saídas, parâmetros, tipos e mensagens de erro a partir dos [contratos do motor](motor.md) |
 
 ## Como registrar a próxima decisão
 

@@ -30,7 +30,7 @@ obrigatórias, subfluxos reutilizáveis, depuração visual e criação por prom
 A DP-58 inclui [workspaces colaborativos](arquitetura/workspaces.md) no lançamento,
 com perfis, compartilhamento por recurso, isolamento e auditoria. A DP-59 define a
 [Central de Conexões](arquitetura/provedores.md), com Gemini no lançamento e modelos locais previstos para depois. A DP-60 define a reconstrução web do zero, com desenvolvimento local e publicação da nova versão adiada até estar pronta. A DP-61 fixa repositório novo, Docker Compose e armazenamento local inicial.
-A DP-62 aprova o [backend modular](arquitetura/backend.md). A DP-63 combina entidades relacionais reutilizáveis com uma [composição imutável em JSON](arquitetura/estrategias.md) por versão publicada. Ver o
+A DP-62 aprova o [backend modular](arquitetura/backend.md). A DP-63 combina entidades relacionais reutilizáveis com uma [composição imutável em JSON](arquitetura/estrategias.md) por versão publicada. A DP-64 permite [variantes experimentais](arquitetura/estrategias.md) com alterações de parâmetros, componentes e fluxo vinculadas à versão original. Ver o
 [desenho proposto do motor](arquitetura/motor.md). O [plano de produto e arquitetura](arquitetura/README.md) organiza
 essa etapa. O [registro de decisões](arquitetura/decisoes.md) preserva as
 escolhas e perguntas abertas. As seções abaixo documentam a direção anterior

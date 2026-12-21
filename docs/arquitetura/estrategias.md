@@ -1,8 +1,8 @@
 # Como representar uma estratégia publicada
 
-[Plano](README.md) · [Backend](backend.md) · [DP-63 e Q8](decisoes.md)
+[Plano](README.md) · [Backend](backend.md) · [DP-63 e DP-64](decisoes.md)
 
-A DP-63 aprova a combinação de dados relacionais com uma composição imutável em JSON. Os nomes, campos e regras de publicação abaixo são uma proposta para Q8.
+A DP-63 aprova a combinação de dados relacionais com uma composição imutável em JSON. Os nomes, campos e regras de publicação abaixo continuam como proposta técnica.
 
 ## Quem guarda cada informação
 
@@ -62,6 +62,20 @@ Se o analista técnico evoluir da versão 2 para a 3, listar as estratégias afe
 4. Rodar o exemplo com séries crescentes e decrescentes após o aquecimento e conferir os alvos de 10% e zero. Rejeitar janela curta maior que a longa e saída inexistente. Verificar que mover um bloco visual não altera a decisão.
 5. Confirmar que editar o agente não altera o replay anterior. Reabrir o replay consulta evidências gravadas. Repetir uma chamada de IA pode produzir outra resposta, mesmo com a mesma configuração.
 
-## Decisão pendente
+## Variantes experimentais · DP-64
 
-Quais parâmetros podem variar em experimentos sem publicar uma nova versão? Sugiro permitir apenas parâmetros declarados como ajustáveis, com tipo, unidade e limites. Guardar cada combinação efetiva na execução. Para adotar a combinação em carteira, publicá-la como versão e criar o vínculo explicitamente.
+O usuário pode ajustar parâmetros, trocar, adicionar ou remover componentes e reorganizar o fluxo dentro do nível de personalização e das permissões disponíveis. No nível 1, ajusta valores expostos. No nível 2, altera a composição nas etapas previstas. No nível 3, também edita conexões e subfluxos. As validações obrigatórias continuam valendo.
+
+Cada configuração testada recebe uma identidade vinculada à estratégia original e à versão exata que serviu de base. Congelar a composição efetiva antes de executar, incluindo versões dos componentes, parâmetros resolvidos e conexões. Uma edição posterior gera outra variante. Repetições da mesma variante geram execuções distintas. A configuração pode ser reproduzida mesmo que novas respostas de IA variem.
+
+A publicação é opcional e explícita. Quem tiver permissão pode revisar a diferença e publicar a variante como nova versão da estratégia original. Preservar o vínculo com a variante e as evidências do teste. Trocar a versão de uma carteira exige uma ação separada.
+
+### Persistência proposta
+
+Uma tabela `strategy_variants` ligaria a versão de origem à composição congelada. Registrar autor, data e, quando aplicável, a variante anterior. Associar as execuções à variante testada. Gerar a comparação a partir das composições, evitando duplicar o JSON a cada repetição. Manter resultados, dados de mercado e respostas fora da composição.
+
+### Como validar
+
+- Testar a referência e duas variantes com três repetições cada. Conferir nove execuções, duas variantes e nenhuma publicação automática.
+- Bloquear uma variante com entrada obrigatória desconectada antes de gastar com IA. Ao trocar um componente, reavaliar as entradas das etapas dependentes conforme o [reprocessamento seletivo](experimento.md).
+- Publicar uma variante e confirmar que a carteira, a versão de origem e os replays anteriores permanecem intactos.

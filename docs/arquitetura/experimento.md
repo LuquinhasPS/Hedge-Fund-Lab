@@ -28,11 +28,13 @@ A reprodução histórica exige uma referência compatível. Solicitar uma nova 
 
 Para medir a variabilidade de um analista, exigir novas respostas dele em cada repetição. Mostrar quais respostas os ensaios compartilham. Repetir uma reprodução histórica não aumenta o número de amostras independentes. Em walk-forward, manter o corte temporal de cada etapa inclusive ao reutilizar respostas.
 
-## Um exemplo que testa os dois níveis
+## Comparar a referência com duas variantes · DP-64
+
+A é uma versão publicada. B e C são [variantes experimentais](estrategias.md) da mesma origem. A variante define o que testar e pode participar dos tipos de experimento da DP-46. O modo de execução continua regido pela DP-47.
 
 Lucas cria “Agentes Financeiros do Lucas” e quer descobrir se dois analistas adicionais mudam o comportamento da estratégia. Antes de combinar alterações, ele testa cada mudança separadamente.
 
-| Versão | Agentes | Exposição máxima | Comparação pretendida |
+| Configuração | Agentes | Exposição máxima | Comparação pretendida |
 |---|---:|---:|---|
 | A | 5 | 85% | Referência |
 | B | 7 | 85% | A × B mede o efeito de mudar a composição |
@@ -43,12 +45,12 @@ Os números são exemplos. Manter os mesmos ativos, pregões, dados, capital ini
 ## Caminho da criação à carteira
 
 1. Criar um rascunho a partir de uma estratégia vazia ou clonar uma versão. Escolher uma regra determinística ou uma composição de agentes.
-2. Selecionar componentes compatíveis dentro da estrutura fixa do experimento. Manter as conexões entre etapas iguais nas três versões (DP-43). Configurar os parâmetros e, para cada agente, a especialidade, o prompt, o modelo, os dados disponíveis e o peso. Definir quando a regra se aplica a compras, vendas ou ambas.
-3. Validar a composição. Explicar um erro junto ao parâmetro que o causou. Exibir os valores padrão que serão usados e salvar uma versão identificável.
+2. Neste exemplo de nível 2, manter as conexões entre etapas iguais nas três configurações. No nível 3, também é possível alterar o fluxo. Configurar os parâmetros e, para cada agente, a especialidade, o prompt, o modelo, os dados disponíveis e o peso. Definir quando a regra se aplica a compras, vendas ou ambas.
+3. Validar a composição. Explicar um erro junto ao parâmetro que o causou. Exibir os valores padrão que serão usados e identificar cada variante antes de executar.
 4. Montar o experimento com universo, intervalo, frequência, capital, custos, referências e número de repetições. Informar a política de reutilização de respostas. Apresentar estimativa e limite de gasto antes de chamadas pagas.
-5. Rodar em segundo plano. Acompanhar progresso e falhas por execução. Repetir três vezes cada uma das três versões gera nove execuções vinculadas ao mesmo experimento.
+5. Rodar em segundo plano. Acompanhar progresso e falhas por execução. Repetir três vezes cada uma das três configurações gera nove execuções vinculadas ao mesmo experimento.
 6. Comparar retorno, queda máxima, volatilidade, exposição, giro e custos de IA. Mostrar a dispersão entre repetições, falhas e cobertura do período. Consultar um pregão para ver os dados usados, votos, regras, ordens simuladas e saldo.
-7. Escolher explicitamente uma versão para acompanhamento. Alterações futuras geram outra versão. A troca da versão vinculada à carteira deve ser registrada com data de início.
+7. Para acompanhar uma variante, publicá-la como nova versão e escolher explicitamente o vínculo com a carteira. Alterações futuras geram outra versão. A troca da versão vinculada à carteira deve ser registrada com data de início.
 
 O [teste dos quatro caminhos do motor](motor.md) complementa este experimento e cobre também regras sem IA, agente único e pareceres diretos ao gestor.
 
