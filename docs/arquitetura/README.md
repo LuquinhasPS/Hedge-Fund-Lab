@@ -30,7 +30,7 @@ Criar uma estratégia por texto é uma forma de preencher o mesmo modelo. Por ex
 
 ## Ordem de trabalho
 
-1. **Agora** — fechar o primeiro experimento, seus requisitos e as regras de composição. A composição e a personalização das regras foram aprovadas em DP-40 e DP-41. Resolver [conflitos e falhas em Q2 e Q8](decisoes.md).
+1. **Agora** — fechar o primeiro experimento, seus requisitos e as regras de composição. As decisões DP-40 a DP-42 cobrem composição, regras e políticas por regra. Definir [quórum, empate, abstenção e falhas de agentes em Q8](decisoes.md).
 2. **Desenho técnico** — detalhar domínio, permissões, limites de custo, sequência de execução e histórico. Depois desenhar o banco, os contratos de API e a migração.
 3. **Primeira entrega funcional** — provar os níveis 1 e 2 em um fluxo completo, inicialmente com dados controlados e respostas simuladas. Integrar o Gemini com credenciais individuais se a proposta for aprovada.
 4. **Acompanhamento** — vincular versões a carteiras, agendar ciclos e disponibilizar resultados persistidos. Preservar a consulta de replays. Planejar a interface depois de validar o motor.

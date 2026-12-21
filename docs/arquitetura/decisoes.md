@@ -9,7 +9,8 @@
 | DP-38 · 21/12/2026 | Lucas | Evoluir o fork para criação, teste, comparação e acompanhamento de estratégias versionadas. Começar pelo domínio e pelo planejamento técnico para evitar que cada nova estratégia exija outra tela e outro motor. A reformulação visual vem depois. | Nenhuma. Amplia a direção do fork e mantém as regras operacionais atuais |
 | DP-39 · 21/12/2026 | Lucas | Planejar quatro níveis de personalização. Entregar primeiro parâmetros e composição. Manter o editor visual e a programação no plano para evitar assumir agora a complexidade desses dois níveis. | Nenhuma |
 | DP-40 · 21/12/2026 | Lucas | Q1 resolvida. Permitir no nível 2 regras sem IA, agente único e múltiplos agentes com ou sem consenso intermediário, inclusive pareceres diretos ao gestor. Manter controles obrigatórios de risco e execução em todos os caminhos. Assim, uma estratégia não precisa simular etapas que não usa. Ver [motor](motor.md). | Nenhuma. Detalha DP-39 |
-| DP-41 · 21/12/2026 | Lucas | No nível 2, permitir criar e combinar regras de risco por métrica, operador, valor, lado da operação, ação, prioridade e ativação. A mesma liberdade vale para estratégias com e sem IA. A política de conflitos continua em [Q2](risco.md). | Nenhuma. Detalha DP-39 e mantém os controles da DP-40 |
+| DP-41 · 21/12/2026 | Lucas | No nível 2, permitir criar e combinar regras de risco por métrica, operador, valor, lado da operação, ação, prioridade e ativação. A mesma liberdade vale para estratégias com e sem IA. A resolução de conflitos foi definida depois, na DP-42. | Nenhuma. Detalha DP-39 e mantém os controles da DP-40 |
+| DP-42 · 21/12/2026 | Lucas | Q2 resolvida. Adotar a hierarquia de controles obrigatórios, restrições, preferências e avisos. Permitir configurar por regra as políticas de resolução de conflitos e de reenquadramento para comparar comportamentos sem alterar o motor. Ver [políticas e exemplos](risco.md). | Nenhuma. Complementa DP-41 e preserva DP-40 |
 
 O aceite de uma direção de produto não autoriza novas despesas de IA, migrações de produção ou ordens reais. O histórico de [decisões anteriores](../DIRECAO_DO_PROJETO.md) continua disponível.
 
@@ -17,7 +18,6 @@ O aceite de uma direção de produto não autoriza novas despesas de IA, migraç
 
 | ID | Pergunta | Recomendação inicial, ainda aberta |
 |---|---|---|
-| Q2 | Como resolver regras conflitantes, inclusive quando uma ordem excede o limite de exposição? | [Proposta de resolução](risco.md) para bloqueios, prioridades, empates, redução parcial e limites já ultrapassados. Falta aprovar essa política |
 | Q3 | A chave de IA fica disponível para agendamentos? | Começar por Gemini e chave pessoal. Escolher entre credencial por sessão e conexão persistente protegida antes de implementar |
 | Q4 | Quais execuções usam inferência nova, respostas gravadas ou regras? | Iniciar a validação por regras e respostas gravadas. Prever estimativa, teto de gasto e autorização para novas inferências |
 | Q5 | Que dados uma estratégia compartilhada leva consigo? | Compartilhar uma cópia da configuração sem carteira, segredo, histórico de uso ou autorização de execução |
