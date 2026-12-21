@@ -6,6 +6,15 @@ caminho e o [estado atual](ESTADO_ATUAL.md) registra o que já existe.
 
 [Início](../INICIO.md) · [Documentação](README.md).
 
+## Próxima versão do fork · 21/12/2026
+
+Lucas aprovou a evolução para um laboratório de estratégias versionadas (DP-38)
+e os quatro níveis de personalização, com os níveis 1 e 2 na primeira entrega
+(DP-39). O [plano de produto e arquitetura](arquitetura/README.md) organiza
+essa etapa. O [registro de decisões](arquitetura/decisoes.md) preserva as
+escolhas e perguntas abertas. As seções abaixo documentam a direção anterior
+e as regras da aplicação em operação.
+
 ## Revisão da DP-16 no fork
 
 O experimento independente H2/PETR4 sai da aplicação junto com a pesquisa e

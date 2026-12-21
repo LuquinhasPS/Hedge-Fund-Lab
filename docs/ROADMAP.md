@@ -1,6 +1,6 @@
 # Roadmap do Hedge-Fund-Lab
 
-Atualizado em **17/12/2026**. Plano de trabalho a partir da V7.6.5.
+Atualizado em **21/12/2026**. Plano de trabalho a partir da V7.6.5.
 Este é o planejamento ativo. Especificações científicas, aprovações e autorizações
 continuam em seus documentos próprios; um checkbox aqui não as substitui.
 
@@ -9,6 +9,14 @@ Ela define o destino do produto; este roadmap define a ordem para chegar lá.
 
 [Início](../INICIO.md) · [Estado atual](ESTADO_ATUAL.md) ·
 [Documentação e evidências](README.md)
+
+## Próxima versão do fork · DP-38 e DP-39
+
+O [plano de produto e arquitetura](arquitetura/README.md) concentra o trabalho
+novo. O primeiro passo é decidir como os componentes de uma estratégia se
+combinam e tratar falhas de agentes. Ver [Q1 e demais decisões](arquitetura/decisoes.md).
+Depois, validar o [primeiro experimento](arquitetura/experimento.md) e desenhar
+os contratos, o banco e a migração. Chaves por usuário estão em avaliação.
 
 ## Desempenho das consultas do laboratório
 
@@ -28,7 +36,7 @@ Avaliar persistência de resultados e atualização incremental nessa fase.
 
 ### Segunda rodada de desempenho (DP-23, DP-28, DP-37 e APP-03)
 
-Na branch `performance/otimizar-catalogo-votos-replays`, Voto por agente usa
+Desde o deploy de `702bcd9` na main, Voto por agente usa
 o índice leve antes de validar a execução selecionada. O catálogo envia os
 lançamentos completos apenas da carteira aberta. Os replays servem decisões,
 operações e proventos por aba, vinculados à versão do arquivo original.
@@ -41,7 +49,8 @@ O catálogo das quatro carteiras caiu de 577 KB para 1,5 KB nos seletores e
 Em Chrome local com 100 ms de latência e 750 KB/s, os três replays reais
 abriram em 1,04–1,10 s contra 5,90–5,97 s. O primeiro acesso a uma aba
 pode levar tempo adicional, especialmente para decisões de médias móveis.
-Repetir as medições ponta a ponta após publicação.
+Em produção, duas rodadas em 21/12/2026 reduziram a média observada das 15 telas
+de 6,26 s para 3,76 s. A latência variou entre rodadas.
 
 ## Limpeza do fork antes da nova arquitetura
 

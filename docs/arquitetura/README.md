@@ -1,0 +1,41 @@
+# Hedge Fund Lab · produto e arquitetura
+
+**21/12/2026 · Fase de definição.** Este é o ponto de partida da próxima versão no fork. Para saber o que funciona hoje, consulte o [estado da aplicação](../ESTADO_ATUAL.md). As decisões anteriores continuam na [direção do projeto](../DIRECAO_DO_PROJETO.md).
+
+## Onde queremos chegar
+
+Uma pessoa cria uma estratégia, testa versões em condições comparáveis, inspeciona as decisões e escolhe qual versão acompanhar em uma carteira. A mesma estratégia pode gerar uma opinião ou movimentar uma carteira simulada. O usuário mantém o histórico das versões anteriores e consegue explicar como cada resultado foi obtido.
+
+A pergunta central do laboratório é **o que mudou no resultado quando alterei uma regra, um agente ou um parâmetro?**
+
+| Para consultar | Documento |
+|---|---|
+| O que entra primeiro e como validar | [Primeiro experimento](experimento.md) |
+| Como as partes da plataforma se relacionam | [Modelo de domínio e arquitetura](arquitetura.md) |
+| Como usar uma chave própria e adicionar provedores | [Integrações de IA](provedores.md) |
+| O que já foi decidido e o que falta resolver | [Registro de decisões](decisoes.md) |
+
+## Quatro níveis de personalização
+
+| Nível | O que a pessoa consegue fazer | Lugar no plano |
+|---|---|---|
+| 1 · Parâmetros | Ajustar pesos, janelas, critérios de consenso, limites de exposição e regras de compra e venda | Primeira entrega |
+| 2 · Composição | Incluir, remover e configurar agentes. Escolher gestor, regras e compilador entre os componentes disponíveis | Primeira entrega |
+| 3 · Editor visual | Ligar componentes, escolher caminhos condicionais e validar o fluxo antes de rodar | Planejado para depois. Reservar entradas e saídas bem definidas agora |
+| 4 · Programação | Escrever indicadores e estratégias próprios em ambiente isolado | Planejado para depois. Linguagem e modelo de execução em aberto |
+
+Criar uma estratégia por texto é uma forma de preencher o mesmo modelo. Por exemplo, “adicione dois analistas e exija quatro votos favoráveis” deve produzir um rascunho que a pessoa possa conferir. A criação por prompt ainda precisa ser priorizada.
+
+## Ordem de trabalho
+
+1. **Agora** — fechar o primeiro experimento, seus requisitos e as regras de composição. Começar pela [pergunta Q1](decisoes.md).
+2. **Desenho técnico** — detalhar domínio, permissões, limites de custo, sequência de execução e histórico. Depois desenhar o banco, os contratos de API e a migração.
+3. **Primeira entrega funcional** — provar os níveis 1 e 2 em um fluxo completo, inicialmente com dados controlados e respostas simuladas. Integrar o Gemini com credenciais individuais se a proposta for aprovada.
+4. **Acompanhamento** — vincular versões a carteiras, agendar ciclos e disponibilizar resultados persistidos. Preservar a consulta de replays. Planejar a interface depois de validar o motor.
+5. **Expansão** — ampliar ativos, provedores e ferramentas de criação. Reavaliar os requisitos do editor visual e da programação isolada antes de começar cada um.
+
+Execução de ordens reais, oferta comercial e cobrança dos usuários exigem decisões próprias. O ciclo atual, os custos já autorizados e os arquivos históricos permanecem sob as regras existentes.
+
+## Como manter esta documentação
+
+A cada conversa que mudar escopo, registrar a decisão com data e motivo em [decisões](decisoes.md). Atualizar o documento afetado e o [roadmap](../ROADMAP.md) se a prioridade mudar. Uma hipótese permanece em aberto até ser confirmada. Quando houver implementação, registrar a versão, os testes e os limites em [estado atual](../ESTADO_ATUAL.md). Manter o histórico de decisões substituídas.

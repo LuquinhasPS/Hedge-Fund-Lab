@@ -9,6 +9,8 @@ os documentos permanecem em `docs`, sem cópias paralelas.
 
 ## Direção e estado
 
+[Planejamento da próxima versão](docs/arquitetura/README.md) · [Decisões em aberto](docs/arquitetura/decisoes.md)
+
 - [Direção e decisões aceitas](docs/DIRECAO_DO_PROJETO.md): carteira como tela
   inicial, seletor, evolução diária, D0 em 13/10 e referência inicial 20% por ativo.
 - [Roadmap](docs/ROADMAP.md): sequência de implementação e critérios de saída.

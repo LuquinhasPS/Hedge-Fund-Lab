@@ -1,5 +1,10 @@
 # Estado atual do Hedge-Fund-Lab
 
+**21/12/2026 — Fork.** A main em `702bcd9` inclui as duas rodadas de desempenho.
+As 15 telas foram medidas em produção. O [plano da próxima versão](arquitetura/README.md)
+registra DP-38 e DP-39. O editor de estratégias e as conexões pessoais de IA
+ainda não foram implementados.
+
 **17/12/2026 — Aplicação e material acadêmico.** A monografia, os modelos da faculdade, o roteiro da
 defesa e o utilitário de preparação do repositório acadêmico ficaram fora
 desta árvore de desenvolvimento. Os caminhos acadêmicos abaixo referem-se

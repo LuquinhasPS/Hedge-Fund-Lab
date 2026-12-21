@@ -8,6 +8,8 @@ Registros diários: [14/10 — dados e diagnóstico](daily/2026-10-14.md) ·
 
 ## Ler primeiro
 
+[Nova arquitetura do fork](arquitetura/README.md) · [Decisões e questões abertas](arquitetura/decisoes.md)
+
 | Documento | Pergunta que responde |
 |---|---|
 | [Direção do projeto](DIRECAO_DO_PROJETO.md) | Onde queremos chegar e o que já decidimos? |
