@@ -10,7 +10,7 @@ Ela define o destino do produto; este roadmap define a ordem para chegar lá.
 [Início](../INICIO.md) · [Estado atual](ESTADO_ATUAL.md) ·
 [Documentação e evidências](README.md)
 
-## Próxima versão do fork · DP-38 a DP-45
+## Próxima versão do fork · DP-38 a DP-48
 
 O [plano de produto e arquitetura](arquitetura/README.md) concentra o trabalho
 novo. O [motor de estratégias](arquitetura/motor.md) descreve as composições
@@ -20,9 +20,10 @@ os níveis 1 e 2 em estruturas fixas. Projetar a organização dos fluxos, inclu
 o do TCC, no nível 3. Debate e sequência entre agentes ficam para essa etapa.
 A DP-44 permite [consensos independentes](arquitetura/consenso.md) na mesma estratégia.
 A DP-45 prevê [reprocessamento seletivo por agente](arquitetura/experimento.md).
-Próxima discussão sugerida em [Q4](arquitetura/decisoes.md), sobre respostas gravadas,
-novas inferências e orçamento por experimento. Q8 permanece aberta para o gestor
-que recebe pareceres diretamente.
+As DP-46 e DP-47 definem cinco tipos de experimento e três modos de execução.
+A DP-48 define [orçamentos, políticas de consumo e retomada](arquitetura/custos.md).
+Próxima discussão sugerida sobre configuração individual dos agentes e
+[Q8](arquitetura/decisoes.md), para gestores que recebem pareceres parciais.
 Depois, validar o [primeiro experimento](arquitetura/experimento.md) e desenhar
 os contratos, o banco e a migração. Chaves por usuário estão em avaliação.
 

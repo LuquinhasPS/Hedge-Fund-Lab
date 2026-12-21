@@ -1,6 +1,32 @@
-# Primeiro experimento com estratégias configuráveis
+# Experimentos e modos de execução
 
-[Voltar ao plano](README.md) · **Proposta para discussão** · DP-38, DP-39 e DP-40
+[Voltar ao plano](README.md) · [Decisões DP-45 a DP-48](decisoes.md) · 21/12/2026
+
+## DP-46 · Cinco tipos de experimento
+
+O tipo define a pergunta a investigar. O modo de execução define de onde vêm as respostas dos agentes. O mesmo experimento pode combinar, por exemplo, comparação de versões e repetições.
+
+| Tipo | O que o usuário configura | O que observar |
+|---|---|---|
+| Backtest simples | Uma versão, um intervalo histórico, ativos, capital e custos | Evolução patrimonial, operações e decisões por pregão |
+| Comparativo | Estratégias ou versões sob condições comuns | Diferenças por período, cobertura e custos frente às referências |
+| Repetições | Número de tentativas com a mesma configuração | Dispersão dos resultados e frequência de decisões diferentes |
+| Variação de parâmetros | Valores a testar para cada parâmetro | Sensibilidade dos resultados. Sinalizar combinações inválidas ou equivalentes antes de estimar chamadas |
+| Walk-forward | Janelas sucessivas de ajuste e avaliação, avanço e critério de escolha | Em cada janela, escolher com dados anteriores e avaliar no intervalo seguinte. Relatar separadamente os resultados fora da amostra |
+
+**Exemplo.** Três limites de exposição, três percentuais de consenso, três limites de volatilidade e duas reservas de caixa geram até 54 combinações. Com três repetições, são até 162 execuções antes de excluir combinações redundantes ou incompatíveis. Mostrar o total efetivo e a [estimativa de custo](custos.md) antes de iniciar.
+
+## DP-47 · Três modos de execução
+
+| Modo | Como tratar as respostas | Quando usar |
+|---|---|---|
+| Nova execução | Gerar novas respostas para todas as chamadas de IA previstas. Preservar o histórico anterior | Investigar a variação entre inferências |
+| Reutilização inteligente | Reaproveitar respostas compatíveis e recalcular chamadas afetadas ou selecionadas pelo usuário, conforme DP-45 | Comparar duas políticas de risco ou isolar uma alteração de prompt |
+| Reprodução histórica | Reproduzir a execução com as respostas gravadas, sem chamar provedores. Se faltar uma resposta necessária, apontar a lacuna e marcar a reprodução como incompleta | Auditar ou conferir um resultado anterior |
+
+A reprodução histórica exige uma referência compatível. Solicitar uma nova resposta de um agente requer mudar de modo. Consultar um replay apenas exibe os registros existentes. Estratégias determinísticas dispensam chamadas de IA em qualquer execução.
+
+Para medir a variabilidade de um analista, exigir novas respostas dele em cada repetição. Mostrar quais respostas os ensaios compartilham. Repetir uma reprodução histórica não aumenta o número de amostras independentes. Em walk-forward, manter o corte temporal de cada etapa inclusive ao reutilizar respostas.
 
 ## Um exemplo que testa os dois níveis
 
@@ -37,7 +63,7 @@ O [teste dos quatro caminhos do motor](motor.md) complementa este experimento e 
 1. Escolher uma execução de referência acessível ao usuário e criar uma nova execução vinculada a ela. Preservar a original. Se o prompt mudar, registrar a nova versão.
 2. Conferir a compatibilidade por agente e por chamada. Comparar modelo, parâmetros, prompt efetivo, dados disponíveis no instante da decisão e entradas recebidas de outras etapas. Se faltar evidência para a comparação, marcar a resposta como incompatível.
 3. Separar na prévia os agentes selecionados, as respostas reutilizáveis e as chamadas adicionais previstas. Indicar o que dependerá do resultado dos próximos pregões.
-4. Reavaliar as etapas afetadas e respeitar a autorização de gastos. Se uma chamada adicional ficar fora da autorização, a proposta é pausar antes de consumir a API e explicar o motivo. A política final permanece em [Q4](decisoes.md).
+4. Reavaliar as etapas afetadas e respeitar a autorização de gastos. Se uma chamada adicional ficar fora da autorização, impedir o envio e aplicar a [política de custos](custos.md) configurada.
 5. No replay, distinguir parecer novo de parecer reutilizado, identificar a origem e mostrar o motivo de cada recálculo. Uma repetição parcial não equivale a uma amostra inteiramente nova.
 
 ## Como saber se funciona

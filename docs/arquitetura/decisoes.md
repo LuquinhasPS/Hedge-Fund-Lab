@@ -13,7 +13,10 @@
 | DP-42 · 21/12/2026 | Lucas | Q2 resolvida. Adotar a hierarquia de controles obrigatórios, restrições, preferências e avisos. Permitir configurar por regra as políticas de resolução de conflitos e de reenquadramento para comparar comportamentos sem alterar o motor. Ver [políticas e exemplos](risco.md). | Nenhuma. Complementa DP-41 e preserva DP-40 |
 | DP-43 · 21/12/2026 | Lucas | Organizar o fluxo de decisão pertence ao nível 3, inclusive a estrutura usada no TCC. Concluir o nível 3 antes de lançar a nova plataforma. Os níveis 1 e 2 são etapas internas. Isso permite projetar a comunicação entre agentes com calma, sem antecipar fluxos no nível 2. | Atualiza o marco de lançamento da DP-39 e delimita a composição da DP-40. Preserva os controles das DP-41 e DP-42 |
 | DP-44 · 21/12/2026 | Lucas | Permitir vários [componentes de consenso](consenso.md) independentes na mesma estratégia. Personalizar método, pesos, confiança, quórum, limiares de compra e venda, base de cálculo, empates, abstenções, falhas e vetos por participante e operação. Isso permite comparar critérios distintos na mesma estratégia. | Detalha DP-40 e preserva a DP-43. A ligação entre componentes permanece no nível 3 |
-| DP-45 · 21/12/2026 | Lucas | Incluir no planejamento dos [experimentos](experimento.md) a seleção de um ou mais agentes para reprocessamento. Reaproveitar pareceres compatíveis dos demais para investigar o efeito da mudança e evitar chamadas desnecessárias. | Detalha DP-38. A política de custos e os modos de execução seguem em Q4 |
+| DP-45 · 21/12/2026 | Lucas | Incluir no planejamento dos [experimentos](experimento.md) a seleção de um ou mais agentes para reprocessamento. Reaproveitar pareceres compatíveis dos demais para investigar o efeito da mudança e evitar chamadas desnecessárias. | Detalha DP-38. Modos e custos detalhados em DP-47 e DP-48 |
+| DP-46 · 21/12/2026 | Lucas | Permitir cinco [tipos de experimento](experimento.md) para medir desempenho, consistência e sensibilidade. Backtest simples, comparativo, repetições, variação de parâmetros e walk-forward. | Detalha DP-38 para a próxima versão |
+| DP-47 · 21/12/2026 | Lucas | Oferecer nova execução, reutilização inteligente e reprodução histórica. Separar geração de novas amostras de auditoria de respostas anteriores. | Complementa DP-45 e resolve com DP-48 a Q4 |
+| DP-48 · 21/12/2026 | Lucas | Adotar [orçamentos em cinco níveis](custos.md), alertas, interrupção, pausa, troca autorizada de modelo, painel de consumo e retomada para controlar gastos e preservar progresso. | Complementa DP-47. Mantém autorizações atuais |
 
 O aceite de uma direção de produto não autoriza novas despesas de IA, migrações de produção ou ordens reais. O histórico de [decisões anteriores](../DIRECAO_DO_PROJETO.md) continua disponível.
 
@@ -22,7 +25,6 @@ O aceite de uma direção de produto não autoriza novas despesas de IA, migraç
 | ID | Pergunta | Recomendação inicial, ainda aberta |
 |---|---|---|
 | Q3 | A chave de IA fica disponível para agendamentos? | Começar por Gemini e chave pessoal. Escolher entre credencial por sessão e conexão persistente protegida antes de implementar |
-| Q4 | Quais execuções usam inferência nova, respostas gravadas ou regras? | A DP-45 cobre a seleção de agentes. Definir os modos de execução, o teto de gasto e o que fazer se outros agentes precisarem de novas chamadas durante a simulação |
 | Q5 | Que dados uma estratégia compartilhada leva consigo? | Compartilhar uma cópia da configuração sem carteira, segredo, histórico de uso ou autorização de execução |
 | Q6 | Como mover as estratégias atuais para o motor novo? | Começar por uma regra determinística e comparar por pregão. Mapear as versões multiagentes depois |
 | Q7 | Quais tecnologias e serviços serão adotados? | Avaliar Python modular, PostgreSQL e trabalho assíncrono após definir os contratos. Justificar dependências com uma necessidade medida |
