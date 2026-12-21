@@ -72,6 +72,22 @@ class ManualCheck(unittest.TestCase):
         payload = confirmation(r, cid, p["preview_token"])
         return m.post("confirm", payload), payload
 
+    def test_compact_catalog_keeps_only_the_active_ledger(self):
+        first = self.create("first")
+        second = self.create("second")
+        self.record(operation(second["id"]), "buy")
+        summary = m.wallet_catalog({"view": "catalog"})["wallets"]
+        self.assertEqual([w["trade_count"] for w in summary], [0, 1])
+        self.assertTrue(all("audit" not in w and "trades" not in w for w in summary))
+        full = m.get({})["wallets"]
+        active = m.wallet_catalog({"view": "active", "wallet": second["id"]})
+        self.assertEqual(active["wallets"], [summary[0], full[1]])
+        fallback = m.wallet_catalog({"view": "active", "wallet": "missing"})
+        self.assertEqual(fallback["wallets"], [full[0], summary[1]])
+        self.assertEqual(first["id"], full[0]["id"])
+        with self.assertRaises(m.Invalid):
+            m.wallet_catalog({"view": "invalid"})
+
     def test_full_accounting_history_correction_idempotency_and_isolation(self):
         self.assertEqual(m.get({})["wallets"], [])
         self.assertFalse(m.path().exists())  # GET never initializes a store.

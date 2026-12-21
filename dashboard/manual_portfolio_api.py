@@ -507,6 +507,23 @@ def catalog(conn):
     ]
 
 
+def wallet_catalog(query):
+    """Return one full wallet only when the page displays its ledger."""
+    view = query.get("view")
+    require(view in ("catalog", "active") and set(query) <= {"view", "wallet"}
+            and (view == "active" or "wallet" not in query), "form", "Consulta inválida.")
+    wallets = get({})["wallets"]
+    active = None
+    if view == "active" and wallets:
+        active = next((w for w in wallets if w["id"] == query.get("wallet")), wallets[0])
+    fields = ("id", "name", "nature_label", "revision", "strategy", "comparison_group",
+              "start_date", "equity", "cash", "costs")
+    return {"wallets": [
+        w if w is active else {**{k: w[k] for k in fields if k in w}, "trade_count": len(w["trades"])}
+        for w in wallets
+    ]}
+
+
 def get(query):
     require(set(query) <= {"wallet"}, "form", "Consulta inválida.")
     wallets = []

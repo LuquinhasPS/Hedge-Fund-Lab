@@ -162,6 +162,7 @@
       catch (e) { return {error: 'rede indisponível'}; }
     };
     const view = await get('radar-view?' + new URLSearchParams({run: runId}));
+    if (els.run.value !== runId) return;
     if (view.error) {
       showError('Run indisponível nesta instância', 'O registro selado de runs não respondeu (' + view.error + '). Nenhum run é carregado de outra fonte.');
       state = {items: [], runId};
@@ -178,7 +179,7 @@
     els.run.disabled = true;
     let runs;
     try {
-      const r = await fetch('/api/platform/radar-runs', {cache: 'no-store'});
+      const r = await fetch('/api/platform/radar-index', {cache: 'no-store'});
       runs = await r.json();
       if (!r.ok) runs = {error: runs.error || 'http_' + r.status};
     } catch (e) { runs = {error: 'rede indisponível'}; }

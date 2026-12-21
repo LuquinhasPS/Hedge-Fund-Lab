@@ -12,7 +12,7 @@ Ela define o destino do produto; este roadmap define a ordem para chegar lá.
 
 ## Desempenho das consultas do laboratório
 
-Etapas 1 e 2 implementadas na branch `performance/otimizar-carregamento`.
+Etapas 1 e 2 publicadas na `main` em `6b92161`.
 A tela ativa pede apenas os dados que usa. A comparação agrupa históricos,
 reaproveita cotações compatíveis e mantém saldos separados. O Radar lista as
 execuções e busca os detalhes sob demanda.
@@ -25,6 +25,23 @@ A medição cobre o processamento no servidor e exclui rede e renderização.
 
 A etapa 3 fica para o desenho da nova arquitetura (DP-28, DP-31 e APP-03).
 Avaliar persistência de resultados e atualização incremental nessa fase.
+
+### Segunda rodada de desempenho (DP-23, DP-28, DP-37 e APP-03)
+
+Na branch `performance/otimizar-catalogo-votos-replays`, Voto por agente usa
+o índice leve antes de validar a execução selecionada. O catálogo envia os
+lançamentos completos apenas da carteira aberta. Os replays servem decisões,
+operações e proventos por aba, vinculados à versão do arquivo original.
+
+Em 21/12/2026, no processo isolado da Railway, listar as 54 execuções levou
+33–45 ms contra 4,39–5,05 s. A consulta detalhada ainda levou cerca de 5 s.
+O catálogo das quatro carteiras caiu de 577 KB para 1,5 KB nos seletores e
+6,9 KB com a carteira padrão. A leitura ainda reconstrói o histórico no servidor.
+
+Em Chrome local com 100 ms de latência e 750 KB/s, os três replays reais
+abriram em 1,04–1,10 s contra 5,90–5,97 s. O primeiro acesso a uma aba
+pode levar tempo adicional, especialmente para decisões de médias móveis.
+Repetir as medições ponta a ponta após publicação.
 
 ## Limpeza do fork antes da nova arquitetura
 

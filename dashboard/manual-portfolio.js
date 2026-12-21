@@ -82,14 +82,18 @@
   }
   async function load(message) {
     dismiss(); resetCorrection(); el('personal-detail').hidden=true;
-    const d=await api(); csrf=d.csrf_token; wallets=d.wallets;
+    const detail=!['/comparison','/dividends','/wallets/new'].includes(location.pathname);
+    const query=new URLSearchParams({view:detail?'active':'catalog'});
+    if(detail&&selected)query.set('wallet',selected);
+    const d=await api('?'+query); csrf=d.csrf_token; wallets=d.wallets;
     const baseline=wallets.find(w=>w.strategy==='BUY_HOLD'&&w.comparison_group&&wallets.some(other=>other.strategy==='MULTIAGENT'&&other.comparison_group===w.comparison_group));
     if(baseline)el('personal-pilot').textContent='Base inicial comum cadastrada para Buy & Hold e Multiagentes. Consulte as operações e posições no seletor. Em Agentes → Resultados, o gestor propõe quantidades e permite aprovar uma cesta simulada aos preços de referência. O piloto prospectivo continua pendente.';
     const missing=Boolean(selected&&!wallets.some(w=>w.id===selected));
     if(missing)selected='';
     selected=selected || wallets[0]?.id || '';
     el('personal-wallet').innerHTML=wallets.length?wallets.map(w=>`<option value="${esc(w.id)}">${esc(w.name)} · ${esc(w.nature_label)}</option>`).join(''):'<option value="">Nenhuma carteira cadastrada</option>';
-    el('personal-wallet').value=selected; render(wallets.find(w=>w.id===selected));
+    el('personal-wallet').value=selected; wallet=wallets.find(w=>w.id===selected);
+    if(detail)render(wallet);
     el('personal-create').hidden=location.pathname!=='/wallets/new'&&Boolean(wallets.length);
     el('personal-status').textContent=message || (missing&&selected?'Carteira anterior indisponível. Exibindo '+wallet.name+'.':wallets.length?'Carteira consultada dos registros persistidos.':'Nenhuma carteira. Preencha o cadastro para começar.');
     if (selected) history.replaceState(null,'',location.pathname+'?'+new URLSearchParams({wallet:selected})+location.hash);

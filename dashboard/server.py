@@ -12,6 +12,7 @@ Acessar: http://localhost:8081 (ou porta especificada)
 """
 
 import gzip
+import hashlib
 import html
 import http.server
 import json
@@ -143,6 +144,52 @@ def strict_json(body):
         object_pairs_hook=unique,
         parse_constant=lambda _: (_ for _ in ()).throw(ValueError("nonfinite")),
     )
+
+
+REPLAY_TABS = {"decisions.json": "RULE_DECISION", "operations.json": "TRADE",
+               "dividends.json": "DIVIDEND"}
+
+
+def replay_page(raw, name, query):
+    """Split only the known explorer format. Keep archived exports untouched."""
+    marker = b'<script id="replay-bundle" type="application/json">'
+    before, found, rest = raw.partition(marker)
+    payload, end, after = rest.partition(b"</script>")
+    hook = b"if(state.tab==='positions')renderPositions();"
+    if not found or not end or hook not in after or b"function renderDetails(){" not in after:
+        return raw if name == "index.html" else None
+    version = hashlib.sha256(payload).hexdigest()
+    if name in REPLAY_TABS:
+        params = parse_qs(query, keep_blank_values=True)
+        if params.pop("bundle", None) != [version]:
+            return None
+        portfolio = params.pop("portfolio", []) if name == "decisions.json" else []
+        if params or (name == "decisions.json" and len(portfolio) != 1):
+            return None
+    try:
+        bundle = json.loads(payload)
+        data = bundle["replay"]
+        if not all(isinstance(data.get(k), dict) for k in ("events", "analyses", "managers", "entitlements")):
+            return raw if name == "index.html" else None
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return raw if name == "index.html" else None
+    if name in REPLAY_TABS:
+        events = {wallet: [e for e in rows if e["request"]["kind"] == REPLAY_TABS[name]]
+                  for wallet, rows in data["events"].items() if not portfolio or wallet in portfolio}
+        part = {"events": events}
+        if portfolio == ["MULTIAGENT"]:
+            part.update(analyses=data["analyses"], managers=data["managers"])
+        elif name == "dividends.json":
+            part["entitlements"] = data["entitlements"]
+        return json.dumps(part, ensure_ascii=False, separators=(",", ":")).encode()
+    for field in ("events", "analyses", "managers", "entitlements"):
+        data.pop(field)
+    bundle["version"] = version
+    compact = json.dumps(bundle, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+    loader = (DIR / "replay-details.js").read_bytes()
+    after = after.replace(b"function renderDetails(){", loader + b"function renderDetails(){", 1)
+    after = after.replace(hook, b"if(!readyForTab(state.tab))return;" + hook, 1)
+    return before + marker + compact.encode() + end + after
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -431,7 +478,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 query = parse_qs(url.query, keep_blank_values=True)
                 if any(len(v) != 1 for v in query.values()):
                     raise ValueError("invalid_query")
-                result = manual_portfolio_api.get({k: v[0] for k, v in query.items()})
+                read = manual_portfolio_api.wallet_catalog if "view" in query else manual_portfolio_api.get
+                result = read({k: v[0] for k, v in query.items()})
                 result["csrf_token"] = platform_api.CSRF_TOKEN
                 return self._send_json(result)
             if (
@@ -701,9 +749,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self.end_headers()
             return
         name = path.removeprefix(route) or "index.html"
-        if name not in REPLAY_FILES:
+        if name not in REPLAY_FILES and name not in REPLAY_TABS:
             return self.send_error(404)
-        source = root / name
+        source = root / ("index.html" if name in REPLAY_TABS else name)
         if not source.resolve().is_relative_to(root.resolve()):
             return self.send_error(404)
         try:
@@ -713,8 +761,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         with stream:
             prefix = b""
             delta = 0
-            if name == "index.html":
-                prefix = stream.read(8192)
+            if source.name == "index.html":
+                prefix = replay_page(stream.read(), name, urlsplit(self.path).query)
+                if prefix is None:
+                    return self.send_error(404)
+                delta = len(prefix) - os.fstat(stream.fileno()).st_size
                 if b"</head>" in prefix and b"<body>" in prefix:
                     injected = (
                         '<link rel="stylesheet" href="/shell.css?v=762">'
@@ -727,10 +778,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                         if b"</head>\r\n<body>" in prefix
                         else prefix.replace(b"</head>\n<body>", injected, 1)
                     ).replace(b"<main>", b'<main id="main">', 1)
-                    delta = len(updated) - len(prefix)
+                    delta += len(updated) - len(prefix)
                     prefix = updated
             self.send_response(200)
-            content_type = {".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".csv": "text/csv"}[source.suffix]
+            content_type = {".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".csv": "text/csv"}[Path(name).suffix]
             self.send_header("Content-Type", content_type + "; charset=utf-8")
             compressed = False
             for item in self.headers.get("Accept-Encoding", "").lower().split(","):

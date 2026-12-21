@@ -1,6 +1,7 @@
 """DP-37 read-only replay boundary; run with Python, no external network or real data."""
 import http.client
 import gzip
+import json
 import os
 import sys
 import tempfile
@@ -72,6 +73,33 @@ def check(version="v1"):
                     for target in (server.REPLAY_ROUTE, server.REPLAY_V2_ROUTE, server.REPLAY_V3_ROUTE):
                         assert f'href="{target}"'.encode() in body
                     assert headers["Content-Length"] == str(len(body))
+                    bundle = {"replay": {
+                        "events": {"A": [{"request": {"kind": kind}} for kind in
+                                         ("TRADE", "DIVIDEND", "RULE_DECISION")]},
+                        "analyses": {"day": 1}, "managers": {}, "entitlements": {},
+                        "labels": {"A": "<example>"},
+                    }}
+                    sample = ('<script id="replay-bundle" type="application/json">' +
+                              json.dumps(bundle) + "</script><script>function renderDetails(){"
+                              "if(state.tab==='positions')renderPositions();}</script>").encode()
+                    (exports / "index.html").write_bytes(sample)
+                    status, body, headers = request(route)
+                    assert status == 200 and b"readyForTab" in body and b"<example>" not in body
+                    compact = json.loads(body.split(b">", 1)[1].split(b"</script>")[0])
+                    assert compact["replay"] == {"labels": {"A": "<example>"}}
+                    version = "?bundle=" + compact["version"]
+                    for name, kind in server.REPLAY_TABS.items():
+                        url = route + name + version
+                        if name == "decisions.json":
+                            assert request(url)[0] == 404
+                            ai = json.loads(request(url + "&portfolio=MULTIAGENT")[1])
+                            assert ai["analyses"] == {"day": 1}
+                            url += "&portfolio=A"
+                        status, body, headers = request(url)
+                        assert status == 200 and headers["Content-Type"].startswith("application/json")
+                        assert json.loads(body)["events"]["A"] == [{"request": {"kind": kind}}]
+                        assert request(route + name + "?bundle=stale")[0] == 404
+                    assert (exports / "index.html").read_bytes() == sample
                     (exports / "index.html").write_bytes(raw)
                     for method in ("GET", "HEAD"):
                         status, body, headers = request(route[:-1], method)
