@@ -6,6 +6,8 @@
 
 A Central de Dados atende agentes, estratégias, carteiras, gestores, regras de risco e experimentos. O primeiro universo implementado será o de ações da B3, conforme a [arquitetura multiativos](execucao.md). O escopo aprovado contempla as capacidades abaixo. A escolha dos fornecedores, a cobertura contratada e os detalhes técnicos ainda precisam de validação.
 
+Os [pipelines independentes](pipelines.md) da DP-67 produzem e atualizam séries na Central de Dados, com controle de versões, custos e disponibilidade.
+
 ### Cadastro e universos de investimento
 
 Identificar cada instrumento por uma chave estável. Registrar nome, classe, mercado, país, moeda, setor, calendário, lotes, negociação fracionária e situação. Manter a vigência de códigos de negociação, mudanças de nome, incorporações e deslistagens.

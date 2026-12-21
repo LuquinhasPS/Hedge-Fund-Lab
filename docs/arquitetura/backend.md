@@ -10,12 +10,16 @@ Começar com um monólito modular. A API recebe comandos e consultas. O worker e
 |---|---|---|
 | Workspaces | Membros, permissões e compartilhamento | Autorizar o uso de uma estratégia |
 | Conexões e custos | Credenciais, provedores, reservas e consumo | Executar uma chamada autorizada dentro do orçamento |
-| Dados de mercado | Ativos, séries, eventos e indicadores | Obter apenas o que estava disponível até o instante simulado |
+| Dados de mercado | Ativos, séries, eventos, indicadores e publicação dos resultados de pipelines | Obter apenas o que estava disponível até o instante simulado |
 | Estratégias | Bibliotecas de componentes, composição, validação e publicação | Fixar as versões de agentes, gestores, regras e subfluxos |
 | Experimentos e execuções | Repetições, agenda, relógio, progresso e retomada | Criar três execuções isoladas para um experimento |
-| Motor de decisão | Avaliar o fluxo, resolver conflitos e aplicar regras de risco | Devolver proposta de alocação e justificativas |
+| Motor de fluxos | Avaliar dependências e componentes de pipelines, estratégias e experimentos. Nas estratégias, resolver conflitos e aplicar regras de risco | Devolver proposta de alocação e justificativas |
 | Carteiras | Simular ordens, aplicar custos e registrar caixa e posições | Registrar uma operação uma única vez |
 | Resultados | Métricas, comparações, replay e exportação | Consultar a decisão de um pregão e suas evidências |
+
+## Responsabilidades compartilhadas · DP-67
+
+O motor interpreta os [três tipos de fluxo](pipelines.md). Experimentos e execuções coordena a agenda, a espera por dependências e a retomada. Conexões e custos controla as chamadas externas. Dados de mercado gerencia as definições de pipelines e as revisões das séries. O estado de cada execução permanece isolado.
 
 ## Como um backtest atravessa os módulos
 

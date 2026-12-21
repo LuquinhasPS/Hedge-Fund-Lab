@@ -19,7 +19,7 @@ flowchart LR
     U[Interface e editor] --> A[API Python]
     A --> D[(PostgreSQL)]
     W[Processo de execução e agendamento] --> D
-    W --> M[Motor de estratégias]
+    W --> M[Motor de fluxos compartilhado]
     W --> C[Adaptadores de conexões]
     C --> S[Serviço de segredos]
     C --> P[Gemini, dados e notificações]
@@ -34,7 +34,7 @@ flowchart LR
 | Interface em React e TypeScript | Montar e inspecionar fluxos, acompanhar o progresso e consultar resultados |
 | API em FastAPI | Validar acesso, configuração e comandos. Registrar a execução e devolver seu identificador |
 | Processo de execução | Reivindicar tarefas, coordenar etapas, reservar orçamento, acionar provedores e salvar progresso |
-| Motor em Python | Calcular decisões com dados e relógio explícitos. Usar os mesmos contratos no backtest e no ciclo diário |
+| Motor em Python | Processar pipelines, estratégias e experimentos com dados e relógio explícitos. Usar os mesmos contratos no backtest e no ciclo diário |
 | PostgreSQL | Registrar workspaces, versões, tarefas, autorizações, reservas, lançamentos e resumos de leitura |
 | Armazenamento de arquivos | Guardar séries e artefatos volumosos com referências verificáveis e acesso por workspace |
 

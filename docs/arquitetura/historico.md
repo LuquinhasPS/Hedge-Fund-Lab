@@ -32,6 +32,6 @@ O usuário pode publicar uma saída histórica de um agente como série versiona
 2. Repetir com uma carteira incompatível, permissão revogada e observação futura. Bloquear cada uso indevido e explicar o motivo.
 3. Publicar uma correção e conferir que o replay anterior continua ligado à versão original. Testar uma janela maior que a retenção opcional e verificar o aviso de cobertura.
 
-## Próxima decisão · Q15
+## Atualização compartilhada · DP-67
 
-Como atualizar séries compartilhadas no ciclo diário? Avaliar versões fixas para experimentos e atualização incremental opcional para acompanhamento. Definir quem autoriza o custo, como coordenar consumidores da mesma série e como tratar atrasos e correções.
+Os [pipelines independentes](pipelines.md) atualizam as séries de forma incremental. Cada consumidor escolhe como acompanhar versões e tratar atrasos.

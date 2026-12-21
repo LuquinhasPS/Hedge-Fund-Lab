@@ -2,6 +2,8 @@
 
 [Plano](README.md) · [Decisões DP-40 e DP-43](decisoes.md) · 21/12/2026
 
+O [motor de fluxos compartilhado](pipelines.md) atende pipelines, estratégias e experimentos (DP-67). Este documento detalha o processamento das estratégias.
+
 **DP-43 · Fronteira entre níveis.** No nível 2, o usuário escolhe e configura os componentes disponíveis dentro de uma estrutura definida. No nível 3, decide como eles se conectam, em que ordem trabalham e quem recebe cada resultado. Essa distinção vale mesmo que a configuração seja feita por formulário. O nível 3 deve estar pronto antes do lançamento.
 
 | Exemplo | Nível |
