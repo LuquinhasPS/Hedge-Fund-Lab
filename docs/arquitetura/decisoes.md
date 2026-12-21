@@ -39,6 +39,7 @@
 | DP-68 · 21/12/2026 | Lucas | Adotar a [Central de Execuções](central.md) com fila inicial em PostgreSQL, prioridades configuráveis, paralelismo conforme dependências, perfis de recursos, recuperação, compartilhamento compatível e monitoramento em tempo real. | Resolve Q16 e fixa a fila em Q7 |
 | DP-69 · 21/12/2026 | Lucas | Oferecer [conta própria, Google e Microsoft](identidade.md), permitindo vincular os dois provedores ao mesmo usuário para manter espaços e permissões comuns. | Define métodos de acesso no escopo da DP-58 |
 | DP-70 · 21/12/2026 | Lucas | Adotar [propriedade por contexto](workspaces.md). Separar autoria e titularidade pelo workspace, permitindo compartilhar, clonar e transferir recursos com preservação do histórico e das restrições de acesso. | Resolve Q17 e complementa DP-58 |
+| DP-71 · 21/12/2026 | Lucas | Adotar [um perfil principal por participante em cada workspace](permissoes.md), padrão ou personalizado, com exceções por recurso, validade opcional, bloqueios explícitos, prévia e auditoria do acesso efetivo. | Resolve Q18 e detalha DP-58 |
 
 O aceite de uma direção de produto não autoriza novas despesas de IA, migrações de produção ou ordens reais. O histórico de [decisões anteriores](../DIRECAO_DO_PROJETO.md) continua disponível.
 
@@ -49,7 +50,7 @@ O aceite de uma direção de produto não autoriza novas despesas de IA, migraç
 | Q6 | Quais estratégias ou históricos antigos vale importar? | Validar primeiro o motor novo com dados controlados, sem depender de migração |
 | Q7 | Quais tecnologias e serviços serão adotados? | DP-61, DP-62 e DP-68 fixam ambiente, módulos e fila. Avaliar a [stack proposta](stack.md) e validar volumes e persistência |
 | Q8 | Como publicar estratégias e testar variações? | DP-64 define a personalização. Validar a persistência e a publicação das [variantes](estrategias.md) |
-| Q18 | Como combinar perfis personalizados e exceções por recurso? | Avaliar [um perfil por participação, ações e restrições específicas](permissoes.md) |
+| Q19 | Como autorizar e contabilizar consumo de IA? | Avaliar [vínculos, reservas concorrentes e conciliação](consumo-ia.md) por execução e por período |
 
 ## Como registrar a próxima decisão
 

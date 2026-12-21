@@ -22,7 +22,7 @@ Aplicar as três ações a estratégias, agentes, gestores, indicadores, pipelin
 
 ## Perfis e permissões por recurso
 
-A [proposta de perfis personalizados](permissoes.md) amplia os cinco perfis abaixo e segue em discussão.
+A DP-71 mantém os cinco perfis abaixo e permite [perfis personalizados e exceções por recurso](permissoes.md). Cada participante tem um único perfil principal por workspace.
 
 A matriz descreve o acesso inicial dentro de um workspace. O proprietário do espaço pode conceder permissões específicas por recurso. A operação efetiva também depende do acesso às dependências, aos dados e, quando houver custo, de autorização para o gasto.
 

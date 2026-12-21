@@ -1,12 +1,14 @@
 # Permissões por recurso e perfis personalizados
 
-[Plano](README.md) · [Workspaces](workspaces.md) · [Decisões](decisoes.md) · Proposta para Q18
+[Plano](README.md) · [Workspaces](workspaces.md) · [Decisões](decisoes.md) · DP-71 · Modelo de permissões aprovado, desenho relacional proposto
 
 ## Um perfil por participação e exceções por recurso
 
 Manter os cinco perfis da DP-58. Cada membro recebe um perfil ativo por workspace, padrão ou personalizado. A mesma pessoa pode ser proprietária no espaço pessoal, editora em uma equipe e leitora em outra. Convidados externos com acesso a um recurso específico não ganham acesso ao restante do workspace.
 
 Criar perfis a partir de uma lista vazia ou de uma cópia independente de um modelo. O usuário escolhe ações de um catálogo mantido pela plataforma. Novas ações começam desmarcadas. Exibir o impacto sobre os membros antes de salvar. Exigir a troca dos membros para outro perfil antes de excluir o atual.
+
+Permitir perfis personalizados sem limite fixo, exceções temporárias por recurso e prévia do acesso de um perfil sem executar ações em nome de outra pessoa. Na edição de uma exceção, oferecer permitir, bloquear ou herdar. Mostrar de onde vem cada permissão efetiva e auditar o estado anterior e posterior das alterações.
 
 ## Catálogo de ações
 
@@ -29,7 +31,7 @@ O catálogo admite apenas combinações aplicáveis ao tipo de recurso. Um perfi
 4. Para executar, validar dependências, autorização de conexão e orçamento separadamente. Reavaliar no backend em cada pedido e no worker antes de iniciar ou retomar tarefas e de autorizar novas despesas. Seguir as [orientações de autorização da OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html).
 5. Registrar alterações e explicar a origem da permissão efetiva a quem administra o recurso. Revalidar acessos após uma transferência. Não herdar automaticamente permissões da equipe anterior.
 
-## Primeiro desenho relacional
+## Primeiro desenho relacional proposto
 
 | Registro | Função |
 |---|---|

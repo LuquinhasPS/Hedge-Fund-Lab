@@ -2,6 +2,8 @@
 
 [Plano](README.md) · [DP-59](decisoes.md) · 21/12/2026
 
+[Modelo relacional de conexões e consumo de IA em discussão](consumo-ia.md) · Q19
+
 ## Escopo de lançamento
 
 Centralizar as conexões de IA, dados de mercado e notificações. Começar com Gemini e as fontes de dados já usadas pela aplicação. Permitir várias conexões do mesmo fornecedor, identificadas por nome e proprietário. Uma estratégia declara o modelo necessário. A execução indica qual conexão está autorizada a usá-lo.

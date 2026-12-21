@@ -2,6 +2,8 @@
 
 [Plano](README.md) · [Experimentos](experimento.md) · [Provedores](provedores.md) · [DP-48](decisoes.md) · 21/12/2026
 
+[Modelo relacional de conexões e consumo de IA em discussão](consumo-ia.md) · Q19
+
 ## Orçamento da execução
 
 A DP-48 define cinco limites simultâneos. Em [espaços colaborativos](workspaces.md), considerar também o saldo autorizado para a equipe conforme a origem do custeio. Os valores abaixo são ilustrativos. Os gastos com IA ficam separados dos custos simulados de negociação.
