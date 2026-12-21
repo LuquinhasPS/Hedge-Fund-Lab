@@ -2,13 +2,15 @@
 
 [Plano](README.md) · [Domínio](arquitetura.md) · [Q7 e Q6](decisoes.md) · **Em discussão**
 
-## Direção aprovada em DP-60
+## Direção aprovada em DP-60 e DP-61
 
 Construir a aplicação web do zero. Usar o laboratório atual como referência de comportamento e manter sua operação independente. Desenvolver localmente e adiar a publicação da nova versão na Railway até que esteja pronta e a troca seja autorizada.
 
+Usar um repositório novo, Docker Compose e armazenamento local nesta primeira etapa. A quantidade de volumes e as tecnologias abaixo continuam em discussão.
+
 ## Organização proposta
 
-Criar um repositório separado do atual com um backend modular em Python. Separar o atendimento HTTP da execução de tarefas em dois processos que compartilham os mesmos módulos e o mesmo esquema de dados. O editor visual consome a API. A definição publicada de um fluxo é versionada e validada também no servidor.
+Organizar o [backend em módulos](backend.md) em Python. Separar o atendimento HTTP da execução de tarefas em dois processos que compartilham os mesmos módulos e o mesmo esquema de dados. O editor visual consome a API. A definição publicada de um fluxo é versionada e validada também no servidor.
 
 Hoje o [servidor](../../dashboard/server.py) inicia o ciclo diário e o processamento de ordens junto com o serviço HTTP. O [ciclo diário](../../dashboard/daily_cycle.py) usa uma thread do processo. O [catálogo de carteiras](../../dashboard/manual_portfolio_api.py) reconstrói as carteiras com eventos do SQLite. Essa organização acopla reinícios da interface às rotinas em andamento e repete trabalho nas consultas.
 
@@ -45,7 +47,7 @@ A primeira opção a testar é uma tabela de tarefas no PostgreSQL com reserva t
 3. Cada etapa registra o resultado e o progresso. Repetir a gravação de um evento já confirmado não duplica uma operação. Se uma chamada externa ficar sem confirmação, reconciliar antes de considerar nova tentativa.
 4. A interface consulta resultados persistidos e a data da última atualização. Uma consulta de saldo não deve disparar análise de agentes ou reconstrução integral da carteira.
 
-## Ambiente web local proposto para Q7
+## Proposta de serviços para o ambiente local
 
 Com Docker Compose, cada desenvolvedor sobe quatro serviços com `docker compose up --build` e acessa a aplicação no navegador em localhost. A interface, a API, o worker com agendador e o PostgreSQL rodam em contêineres. API e worker usam a mesma imagem com comandos distintos. O motor é um módulo do backend. Para desenvolver sem rede após a instalação, usar séries de teste e provedores simulados. Chamadas reais ao Gemini continuam externas.
 
@@ -63,6 +65,12 @@ O motor solicita arquivos por identificador a uma interface de armazenamento. A 
 Avaliar um serviço de armazenamento de objetos como S3 quando API e workers precisarem compartilhar arquivos entre máquinas ou quando a capacidade local se tornar um limite. O número de experimentos aumenta os bytes armazenados, sem exigir um volume por experimento.
 
 Em 21/12/2026, a cópia local do projeto anterior tinha 504,2 MB em 40 arquivos de `data/replays` (V1 a V3, abril a novembro) e 3,88 GB em 8.596 arquivos de `data/cache/continuous-replay`. São tamanhos lógicos em unidades decimais. As pastas incluem diferentes representações dos resultados e dados intermediários. Esses números não estimam o consumo da nova versão. Medir separadamente dados compartilhados, resultados por execução e temporários. Só expirar automaticamente o que for comprovadamente regenerável.
+
+## Otimização futura dos replays
+
+Em 21/12/2026, a compressão individual em memória com gzip nível 1 reduziu os 40 arquivos de 504.174.024 para 105.092.123 bytes (79,2%). A descompressão recuperou cada original byte por byte. O teste excluiu o cache. Só na V3, calls.json, calls-data.js e calls.csv somam 118,0 MB de um total de 160,8 MB.
+
+Comparar a compressão com uma representação única das chamadas e exportações geradas sob demanda. Medir espaço por execução, tempo para abrir um pregão e custo de exportação. Verificar se todas as evidências permanecem acessíveis antes de eliminar qualquer representação.
 
 ## Primeira prova local proposta
 

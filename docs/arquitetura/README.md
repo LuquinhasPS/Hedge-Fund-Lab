@@ -40,7 +40,7 @@ Criar uma estratégia por texto é uma forma de preencher o mesmo modelo. Por ex
 
 ## Ordem de trabalho
 
-1. **Agora** — discutir a [arquitetura técnica](tecnica.md) e o ambiente local (Q7). A DP-60 define a reconstrução do zero.
+1. **Agora** — discutir a [divisão do backend](backend.md) em Q7. DP-60 e DP-61 definem a reconstrução em repositório novo com [Docker Compose e armazenamento local](tecnica.md).
 2. **Desenho técnico** — detalhar domínio, permissões, limites de custo, sequência de execução e histórico. Depois desenhar o banco, os contratos de API e eventuais importações (Q6).
 3. **Validação interna** — provar os níveis 1 e 2 em uma estrutura fixa de teste, inicialmente com dados controlados e respostas simuladas. Validar as autorizações de conexão com credenciais fictícias antes dos testes de integração com Gemini.
 4. **Acompanhamento** — vincular versões a carteiras, agendar ciclos e disponibilizar resultados persistidos. Preservar a consulta de replays. Planejar a interface depois de validar o motor.
